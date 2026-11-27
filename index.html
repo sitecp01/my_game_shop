@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>فروشگاه گیم‌جم | خرید جم و سی‌پی</title>
+<style>
+  :root{
+    --bg:#0b1220; --card:#131c2e; --card2:#1a2437; --text:#e6edf7;
+    --muted:#8ea0bf; --accent:#22c55e; --accent2:#16a34a;
+    --blue:#3b82f6; --danger:#ef4444; --warn:#f59e0b;
+    --border:#243049;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+  a{color:var(--accent);text-decoration:none}
+  header{background:#0e1626;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:50}
+  .nav{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:14px 20px;gap:12px;flex-wrap:wrap}
+  .logo{font-weight:bold;font-size:20px;display:flex;align-items:center;gap:8px}
+  .logo span{color:var(--accent)}
+  .nav-links{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .nav-links a, .nav-links button{background:none;border:0;color:var(--text);cursor:pointer;font-size:14px;padding:6px 10px;border-radius:8px;font-family:inherit}
+  .nav-links a:hover, .nav-links button:hover{background:var(--card2)}
+  .cart-badge{background:var(--accent);color:#052e16;border-radius:20px;padding:1px 8px;font-size:12px;font-weight:bold;margin-right:4px}
+
+  main{max-width:1200px;margin:auto;padding:20px}
+  h2{margin:0 0 14px;font-size:20px}
+
+  /* Products */
+  .products{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;display:flex;flex-direction:column}
+  .card h3{margin:0 0 4px;font-size:16px}
+  .card .game{color:var(--muted);font-size:12px;margin-bottom:8px}
+  .card .price{color:var(--accent);font-weight:bold;margin-top:auto;margin-bottom:10px}
+  .btn{background:var(--accent);color:#052e16;border:0;border-radius:10px;padding:9px 12px;cursor:pointer;font-family:inherit;font-size:14px;font-weight:bold}
+  .btn:hover{background:var(--accent2);color:#fff}
+  .btn-blue{background:var(--blue);color:#fff}
+  .btn-outline{background:transparent;border:1px solid var(--border);color:var(--text);font-weight:normal}
+  .btn-danger{background:var(--danger);color:#fff}
+
+  /* Auth */
+  .auth-box{max-width:420px;margin:40px auto;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px}
+  .auth-box h2{margin-top:0}
+  .field{margin-bottom:12px}
+  .field label{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+  input,select,textarea{width:100%;padding:10px;border-radius:10px;border:1px solid var(--border);background:#0b1220;color:var(--text);font-family:inherit;font-size:14px}
+  .switch{text-align:center;margin-top:10px;font-size:13px;color:var(--muted)}
+
+  /* Cart drawer */
+  .drawer{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;z-index:100}
+  .drawer.open{display:block}
+  .drawer-inner{position:absolute;left:0;top:0;bottom:0;width:min(420px,90%);background:var(--card);padding:20px;overflow:auto;display:flex;flex-direction:column;gap:12px}
+  .cart-item{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px dashed var(--border);font-size:14px}
+  .qty{display:inline-flex;align-items:center;gap:6px}
+  .qty button{background:var(--card2);color:var(--text);border:0;border-radius:6px;width:26px;height:26px;cursor:pointer}
+  .cart-total{font-weight:bold;color:var(--accent);margin-top:auto;padding-top:10px}
+
+  /* Admin */
+  .tabs{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap}
+  .tabs button{background:var(--card);border:1px solid var(--border);color:var(--text);padding:8px 14px;border-radius:10px;cursor:pointer;font-family:inherit;font-size:14px}
+  .tabs button.active{background:var(--accent);color:#052e16;font-weight:bold;border-color:var(--accent)}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{padding:8px;border-bottom:1px solid var(--border);text-align:right}
+  th{color:var(--muted);font-weight:normal}
+  .status-pill{padding:2px 8px;border-radius:20px;font-size:12px}
+  .st-pending{background:#78350f;color:#fde68a}
+  .st-done{background:#14532d;color:#bbf7d0}
+
+  /* Footer */
+  footer{background:#0e1626;border-top:1px solid var(--border);margin-top:40px;padding:30px 20px 20px}
+  .footer-inner{max-width:1200px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px}
+  .footer-col h4{color:var(--accent);font-size:14px;margin:0 0 12px}
+  .footer-col ul{list-style:none;padding:0;margin:0;font-size:13px;line-height:2}
+  .footer-col ul a{color:var(--muted)}
+  .footer-col ul a:hover{color:var(--accent)}
+  .pay-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+  .pay-box{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:8px 12px;display:flex;align-items:center;gap:6px;font-size:13px}
+  .pay-box .zp{color:#ffcb05;font-weight:bold}
+  .pay-box .idp{color:#00b8d9;font-weight:bold}
+  .footer-bottom{max-width:1200px;margin:20px auto 0;border-top:1px solid var(--border);padding-top:14px;text-align:center;color:var(--muted);font-size:12px}
+
+  .hidden{display:none!important}
+  .toast{position:fixed;bottom:20px;left:20px;background:var(--accent);color:#052e16;padding:10px 18px;border-radius:10px;font-weight:bold;font-size:14px;z-index:200;opacity:0;transform:translateY(20px);transition:.3s}
+  .toast.show{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo">🎮 گیم<span>جم</span></div>
+    <nav class="nav-links">
+      <a href="#" onclick="show('store');return false">فروشگاه</a>
+      <a href="#" onclick="show('contact');return false">تماس</a>
+      <button onclick="openCart()">🛒 سبد <span class="cart-badge" id="cartCount">0</span></button>
+      <span id="userArea"></span>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ============ STORE ============ -->
+  <section id="page-store">
+    <h2>محصولات پرطرفدار</h2>
+    <div class="products" id="productsGrid"></div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="page-contact" class="hidden">
+    <div class="auth-box">
+      <h2>تماس با ما</h2>
+      <p style="color:var(--muted);font-size:14px">برای پیگیری سفارش یا مشکل در تحویل، از راه‌های زیر با ما در ارتباط باشید:</p>
+      <div class="field"><label>تلگرام</label><input value="@gamegem_support" readonly/></div>
+      <div class="field"><label>ایمیل</label><input value="support@gamegem.example" readonly/></div>
+      <div class="field"><label>ساعات پاسخگویی</label><input value="هر روز ۱۰ تا ۲۳" readonly/></div>
+    </div>
+  </section>
+
+  <!-- ============ LOGIN ============ -->
+  <section id="page-login" class="hidden">
+    <div class="auth-box">
+      <h2>ورود به حساب</h2>
+      <form id="loginForm">
+        <div class="field"><label>ایمیل</label><input name="email" type="email" required/></div>
+        <div class="field"><label>رمز عبور</label><input name="password" type="password" required/></div>
+        <button class="btn" style="width:100%" type="submit">ورود</button>
+      </form>
+      <div class="switch">حساب نداری؟ <a href="#" onclick="show('register');return false">ثبت‌نام کن</a></div>
+    </div>
+  </section>
+
+  <!-- ============ REGISTER ============ -->
+  <section id="page-register" class="hidden">
+    <div class="auth-box">
+      <h2>ساخت حساب جدید</h2>
+      <form id="registerForm">
+        <div class="field"><label>نام و نام خانوادگی</label><input name="name" required/></div>
+        <div class="field"><label>ایمیل</label><input name="email" type="email" required/></div>
+        <div class="field"><label>شماره تماس</label><input name="phone" required placeholder="09xxxxxxxxx"/></div>
+        <div class="field"><label>رمز عبور (حداقل ۶ کاراکتر)</label><input name="password" type="password" minlength="6" required/></div>
+        <button class="btn" style="width:100%" type="submit">ثبت‌نام</button>
+      </form>
+      <div class="switch">قبلاً ثبت‌نام کردی؟ <a href="#" onclick="show('login');return false">وارد شو</a></div>
+    </div>
+  </section>
+
+  <!-- ============ ADMIN ============ -->
+  <section id="page-admin" class="hidden">
+    <h2>پنل ادمین</h2>
+    <div class="tabs">
+      <button data-tab="orders" onclick="switchAdminTab('orders',this)" class="active">سفارش‌ها</button>
+      <button data-tab="products" onclick="switchAdminTab('products',this)">محصولات</button>
+      <button data-tab="users" onclick="switchAdminTab('users',this)">کاربران</button>
+    </div>
+
+    <!-- orders -->
+    <div id="adminTab-orders">
+      <table><thead><tr>
+        <th>شناسه</th><th>مشتری</th><th>محصول</th><th>آیدی بازی</th><th>مبلغ</th><th>وضعیت</th><th>عملیات</th>
+      </tr></thead><tbody id="ordersBody"></tbody></table>
+    </div>
+
+    <!-- products -->
+    <div id="adminTab-products" class="hidden">
+      <form id="productForm" style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:8px;margin-bottom:16px">
+        <input name="name" placeholder="نام محصول" required/>
+        <input name="game" placeholder="بازی (مثلاً Free Fire)" required/>
+        <input name="price" type="number" placeholder="قیمت (تومان)" required/>
+        <select name="status"><option value="on">فعال</option><option value="off">غیرفعال</option></select>
+        <button class="btn" type="submit">افزودن</button>
+      </form>
+      <table><thead><tr>
+        <th>نام</th><th>بازی</th><th>قیمت</th><th>وضعیت</th><th>عملیات</th>
+      </tr></thead><tbody id="productsBody"></tbody></table>
+    </div>
+
+    <!-- users -->
+    <div id="adminTab-users" class="hidden">
+      <table><thead><tr>
+        <th>نام</th><th>ایمیل</th><th>تلفن</th><th>نقش</th><th>عملیات</th>
+      </tr></thead><tbody id="usersBody"></tbody></table>
+    </div>
+  </section>
+</main>
+
+<!-- ============ CART DRAWER ============ -->
+<div class="drawer" id="cartDrawer">
+  <div class="drawer-inner">
+    <h2 style="margin:0">سبد خرید</h2>
+    <div id="cartItems"></div>
+    <div class="cart-total" id="cartTotal">جمع: ۰ تومان</div>
+    <div id="checkoutForm" style="display:none">
+      <div class="field"><label>آیدی داخل بازی</label><input id="coGameId" required placeholder="آیدی بازیکن"/></div>
+      <div class="field"><label>یادداشت (اختیاری)</label><textarea id="coNote" rows="2"></textarea></div>
+      <button class="btn" style="width:100%" onclick="placeOrder()">پرداخت و ثبت سفارش</button>
+    </div>
+    <button class="btn btn-outline" onclick="closeCart()">بستن</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-col">
+      <div class="logo" style="margin-bottom:10px">🎮 گیم<span>جم</span></div>
+      <p style="color:var(--muted);font-size:13px">
+        فروشگاه تخصصی جم و سی‌پی بازی‌های موبایل. تحویل سریع، پشتیبانی واقعی، ضمانت بازگشت وجه در صورت عدم تحویل.
+      </p>
+    </div>
+    <div class="footer-col">
+      <h4>دسترسی سریع</h4>
+      <ul>
+        <li><a href="#" onclick="show('store');return false">فروشگاه</a></li>
+        <li><a href="#" onclick="show('login');return false">ورود</a></li>
+        <li><a href="#" onclick="show('register');return false">ثبت‌نام</a></li>
+        <li><a href="#" onclick="show('contact');return false">تماس با ما</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>محصولات</h4>
+      <ul>
+        <li>جم فری فایر</li>
+        <li>سی‌پی کالاف دیوتی موبایل</li>
+        <li>UC پابجی</li>
+        <li>روباکس روبلاکس</li>
+        <li>جم کلش رویال و کلش آف کلنز</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>درگاه‌های پرداخت</h4>
+      <div class="pay-row">
+        <div class="pay-box">
+          <span class="zp">ZarinPal</span>
+          <span style="color:var(--muted);font-size:11px">زرین‌پال</span>
+        </div>
+        <div class="pay-box">
+          <span class="idp">IDPay</span>
+          <span style="color:var(--muted);font-size:11px">آیدی‌پی</span>
+        </div>
+      </div>
+      <div style="margin-top:10px;background:var(--card2);border:1px dashed var(--border);border-radius:10px;padding:10px;text-align:center;font-size:12px;color:var(--muted)">
+        نماد اعتماد الکترونیکی<br/>در حال دریافت
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © ۱۴۰۴ گیم‌جم | تمامی حقوق محفوظ است
+  </div>
+</footer>
+
+<script>
+/* ============ DATA ============ */
+const DEFAULT_PRODUCTS = [
+  {id:1, name:"جم فری فایر ۱۰۰", game:"Free Fire", price:52000, status:"on"},
+  {id:2, name:"جم فری فری ۳۰۰", game:"Free Fire", price:138000, status:"on"},
+  {id:3, name:"سی‌پی کالاف ۴۰۰", game:"COD Mobile", price:185000, status:"on"},
+  {id:4, name:"سی‌پی کالاف ۸۰۰", game:"COD Mobile", price:355000, status:"on"},
+  {id:5, name:"UC پابجی ۶۰", game:"PUBG Mobile", price:75000, status:"on"},
+  {id:6, name:"UC پابجی ۳۲۵", game:"PUBG Mobile", price:365000, status:"on"},
+  {id:7, name:"روباکس ۴۰۰", game:"Roblox", price:210000, status:"on"},
+  {id:8, name:"جم کلش رویال ۵۰۰", game:"Clash Royale", price:245000, status:"on"},
+  {id:9, name:"جم کلش آف کلنز ۵۰۰", game:"Clash of Clans", price:245000, status:"on"}
+];
+
+const DEFAULT_USERS = [
+  {id:1, name:"مدیر سایت", email:"admin@shop.com", phone:"-", password:"admin123", role:"admin"}
+];
+
+const storage = {
+  get(k, fb){ try { return JSON.parse(localStorage.getItem(k)) ?? fb } catch { return fb } },
+  set(k, v){ localStorage.setItem(k, JSON.stringify(v)) }
+};
+
+let products = storage.get("gg_products", DEFAULT_PRODUCTS);
+let users = storage.get("gg_users", DEFAULT_USERS);
+let orders = storage.get("gg_orders", []);
+let cart = storage.get("gg_cart", []);
+let currentUser = storage.get("gg_currentUser", null);
+
+const save = () => {
+  storage.set("gg_products", products);
+  storage.set("gg_users", users);
+  storage.set("gg_orders", orders);
+  storage.set("gg_cart", cart);
+  storage.set("gg_currentUser", currentUser);
+};
+
+const fmt = n => n.toLocaleString("fa-IR") + " تومان";
+
+/* ============ TOAST ============ */
+function toast(msg){
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(t._tm);
+  t._tm = setTimeout(()=>t.classList.remove("show"), 2500);
+}
+
+/* ============ PAGE ROUTING ============ */
+function show(page){
+  ["store","contact","login","register","admin"].forEach(p=>{
+    document.getElementById("page-"+p).classList.toggle("hidden", p!==page);
+  });
+  window.scrollTo(0,0);
+  if(page === "admin"){
+    if(!currentUser || currentUser.role !== "admin"){
+      toast("دسترسی فقط برای ادمین");
+      show("login");
+      return;
+    }
+    renderAdmin();
+  }
+}
+
+/* ============ USER AREA ============ */
+function renderUserArea(){
+  const el = document.getElementById("userArea");
+  if(currentUser){
+    el.innerHTML = `
+      <span style="color:var(--muted);font-size:13px">👤 ${currentUser.name}</span>
+      ${currentUser.role === "admin" ? `<a href="#" onclick="show('admin');return false">پنل ادمین</a>` : ""}
+      <button onclick="logout()">خروج</button>
+    `;
+  } else {
+    el.innerHTML = `
+      <a href="#" onclick="show('login');return false">ورود</a>
+      <a href="#" onclick="show('register');return false">ثبت‌نام</a>
+    `;
+  }
+}
+
+function logout(){
+  currentUser = null;
+  save();
+  renderUserArea();
+  show("store");
+  toast("خارج شدی");
+}
+
+/* ============ AUTH ============ */
+document.getElementById("loginForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const email = fd.get("email").trim().toLowerCase();
+  const pass  = fd.get("password");
+  const u = users.find(x => x.email.toLowerCase() === email && x.password === pass);
+  if(!u){ toast("ایمیل یا رمز اشتباه است"); return; }
+  currentUser = u;
+  save();
+  renderUserArea();
+  e.target.reset();
+  toast("خوش آمدی " + u.name);
+  show(u.role === "admin" ? "admin" : "store");
+});
+
+document.getElementById("registerForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const email = fd.get("email").trim().toLowerCase();
+  if(users.some(u => u.email.toLowerCase() === email)){
+    toast("این ایمیل قبلاً ثبت شده");
+    return;
+  }
+  const newUser = {
+    id: Date.now(),
+    name: fd.get("name"),
+    email,
+    phone: fd.get("phone"),
+    password: fd.get("password"),
+    role: "user"
+  };
+  users.push(newUser);
+  currentUser = newUser;
+  save();
+  renderUserArea();
+  e.target.reset();
+  toast("ثبت‌نام موفق");
+  show("store");
+});
+
+/* ============ PRODUCTS (STORE) ============ */
+function renderProducts(){
+  const grid = document.getElementById("productsGrid");
+  const list = products.filter(p => p.status !== "off");
+  grid.innerHTML = list.map(p => `
+    <div class="card">
+      <h3>${p.name}</h3>
+      <div class="game">${p.game}</div>
+      <div class="price">${fmt(p.price)}</div>
+      <button class="btn" onclick="addToCart(${p.id})">افزودن به سبد</button>
+    </div>
+  `).join("") || "<p>محصولی موجود نیست.</p>";
+}
+
+/* ============ CART ============ */
+function addToCart(id){
+  const item = cart.find(c => c.id === id);
+  if(item) item.qty++;
+  else cart.push({id, qty:1});
+  save();
+  renderCart();
+  toast("به سبد اضافه شد");
+}
+
+function changeQty(id, delta){
+  const item = cart.find(c => c.id === id);
+  if(!item) return;
+  item.qty += delta;
+  if(item.qty <= 0) cart = cart.filter(c => c.id !== id);
+  save();
+  renderCart();
+}
+
+function renderCart(){
+  const count = cart.reduce((s,c)=>s+c.qty,0);
+  document.getElementById("cartCount").textContent = count;
+
+  const box = document.getElementById("cartItems");
+  if(cart.length === 0){
+    box.innerHTML = `<p style="color:var(--muted)">سبد خالی است.</p>`;
+    document.getElementById("cartTotal").textContent = "جمع: ۰ تومان";
+    document.getElementById("checkoutForm").style.display = "none";
+    return;
+  }
+
+  let total = 0;
+  box.innerHTML = cart.map(c => {
+    const p = products.find(x=>x.id===c.id);
+    if(!p) return "";
+    total += p.price * c.qty;
+    return `
+      <div class="cart-item">
+        <div>
+          <div>${p.name}</div>
+          <div class="qty" style="margin-top:4px">
+            <button onclick="changeQty(${p.id},-1)">−</button>
+            <span>${c.qty}</span>
+            <button onclick="changeQty(${p.id},1)">+</button>
+          </div>
+        </div>
+        <div style="color:var(--accent);font-weight:bold">${fmt(p.price*c.qty)}</div>
+      </div>
+    `;
+  }).join("");
+  document.getElementById("cartTotal").textContent = "جمع: " + fmt(total);
+  document.getElementById("checkoutForm").style.display = "block";
+}
+
+function openCart(){ document.getElementById("cartDrawer").classList.add("open"); }
+function closeCart(){ document.getElementById("cartDrawer").classList.remove("open"); }
+
+/* ============ PLACE ORDER ============ */
+function placeOrder(){
+  if(!currentUser){ toast("برای ثبت سفارش وارد شو"); closeCart(); show("login"); return; }
+  const gameId = document.getElementById("coGameId").value.trim();
+  if(!gameId){ toast("آیدی بازی را وارد کن"); return; }
+
+  const total = cart.reduce((s,c)=>{
+    const p = products.find(x=>x.id===c.id);
+    return s + p.price*c.qty;
+  },0);
+
+  const order = {
+    id: Date.now(),
+    userId: currentUser.id,
+    userName: currentUser.name,
+    email: currentUser.email,
+    items: cart.map(c=>({
+      id:c.id, name:products.find(x=>x.id===c.id).name, qty:c.qty,
+      price:products.find(x=>x.id===c.id).price
+    })),
+    gameId,
+    note: document.getElementById("coNote").value,
+    total,
+    status: "pending",
+    createdAt: new Date().toISOString()
+  };
+
+  orders.push(order);
+  cart = [];
+  save();
+  renderCart();
+  closeCart();
+  document.getElementById("coGameId").value = "";
+  document.getElementById("coNote").value = "";
+  toast("سفارش ثبت شد (پرداخت دمو)");
+}
+
+/* ============ ADMIN ============ */
+function switchAdminTab(tab, btn){
+  ["orders","products","users"].forEach(t=>{
+    document.getElementById("adminTab-"+t).classList.toggle("hidden", t!==tab);
+  });
+  document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+}
+
+function renderAdmin(){
+  // orders
+  const ob = document.getElementById("ordersBody");
+  ob.innerHTML = orders.slice().reverse().map(o=>`
+    <tr>
+      <td>${o.id.toString().slice(-5)}</td>
+      <td>${o.userName}</td>
+      <td>${o.items.map(i=>i.name+"×"+i.qty).join("<br/>")}</td>
+      <td>${o.gameId}</td>
+      <td>${fmt(o.total)}</td>
+      <td><span class="status-pill ${o.status==="done"?"st-done":"st-pending"}">${o.status==="done"?"تحویل شد":"در انتظار"}</span></td>
+      <td>
+        ${o.status!=="done" ? `<button class="btn" onclick="completeOrder(${o.id})">تحویل</button>` : ""}
+        <button class="btn btn-danger" onclick="deleteOrder(${o.id})">حذف</button>
+      </td>
+    </tr>
+  `).join("") || `<tr><td colspan="7" style="color:var(--muted);text-align:center">سفارشی ثبت نشده</td></tr>`;
+
+  // products
+  const pb = document.getElementById("productsBody");
+  pb.innerHTML = products.map(p=>`
+    <tr>
+      <td>${p.name}</td>
+      <td>${p.game}</td>
+      <td>${fmt(p.price)}</td>
+      <td>${p.status==="off"?"غیرفعال":"فعال"}</td>
+      <td>
+        <button class="btn btn-outline" onclick="toggleProduct(${p.id})">تغییر وضعیت</button>
+        <button class="btn btn-danger" onclick="deleteProduct(${p.id})">حذف</button>
+      </td>
+    </tr>
+  `).join("");
+
+  // users
+  const ub = document.getElementById("usersBody");
+  ub.innerHTML = users.map(u=>`
+    <tr>
+      <td>${u.name}</td>
+      <td>${u.email}</td>
+      <td>${u.phone}</td>
+      <td>${u.role==="admin"?"ادمین":"کاربر"}</td>
+      <td>
+        ${u.role!=="admin" ? `<button class="btn btn-danger" onclick="deleteUser(${u.id})">حذف</button>` : "—"}
+      </td>
+    </tr>
+  `).join("");
+}
+
+function completeOrder(id){
+  const o = orders.find(x=>x.id===id);
+  if(o){ o.status = "done"; save(); renderAdmin(); toast("سفارش تحویل شد"); }
+}
+function deleteOrder(id){
+  if(!confirm("حذف سفارش؟")) return;
+  orders = orders.filter(o=>o.id!==id); save(); renderAdmin();
+}
+function toggleProduct(id){
+  const p = products.find(x=>x.id===id);
+  if(p){ p.status = p.status==="off"?"on":"off"; save(); renderAdmin(); renderProducts(); }
+}
+function deleteProduct(id){
+  if(!confirm("حذف محصول؟")) return;
+  products = products.filter(p=>p.id!==id); save(); renderAdmin(); renderProducts();
+}
+function deleteUser(id){
+  if(!confirm("حذف کاربر؟")) return;
+  users = users.filter(u=>u.id!==id); save(); renderAdmin();
+}
+
+document.getElementById("productForm").addEventListener("submit", e=>{
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  products.push({
+    id: Date.now(),
+    name: fd.get("name"),
+    game: fd.get("game"),
+    price: Number(fd.get("price")),
+    status: fd.get("status")
+  });
+  save();
+  renderAdmin();
+  renderProducts();
+  e.target.reset();
+  toast("محصول افزوده شد");
+});
+
+/* ============ INIT ============ */
+renderUserArea();
+renderProducts();
+renderCart();
+show("store");
+</script>
+</body>
+      </html>
