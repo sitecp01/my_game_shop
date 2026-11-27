@@ -51,17 +51,22 @@
         }
 
         /* ---------- صفحه اصلی ---------- */
-        /* افکت هاور روی گرید بازی ها */
         .game-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 30px; }
         .game-item {
             border-radius: var(--border-radius); aspect-ratio: 1 / 1; display: flex; flex-direction: column;
-            align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 15px;
+            align-items: center; justify-content: flex-end; color: white; font-weight: bold; font-size: 15px;
             text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.1); cursor: pointer; 
             transition: transform 0.3s ease, box-shadow 0.3s ease; position: relative; overflow: hidden;
+            background-color: #333; /* رنگ پیش‌فرض */
         }
         .game-item:hover { transform: translateY(-5px); box-shadow: 0 8px 20px rgba(0,0,0,0.2); }
         .game-item img { width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0; z-index: 1; }
-        .game-item span { position: relative; z-index: 2; background: rgba(0,0,0,0.6); padding: 4px 10px; border-radius: 8px; font-size: 12px; margin-top: 60px;}
+        /* گرادیان تیره برای خوانایی متن روی عکس */
+        .game-item::after {
+            content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 50%;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent); z-index: 2;
+        }
+        .game-item span { position: relative; z-index: 3; padding: 10px; font-size: 14px; text-shadow: 1px 1px 3px rgba(0,0,0,0.8); }
 
         /* ---------- بخش مراحل خرید ---------- */
         .steps-container { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-bottom: 30px; }
@@ -88,7 +93,7 @@
         .slide-info .price { font-size: 15px; font-weight: bold; color: var(--green); }
         .slide-icon { width: 80px; height: 80px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 12px; }
 
-        /* کارت‌های محصول با افکت هاور */
+        /* کارت‌های محصول */
         .product-card {
             background: var(--card-bg); border-radius: var(--border-radius); padding: 15px; display: flex;
             justify-content: space-between; align-items: center; margin-bottom: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.04);
@@ -253,7 +258,7 @@
     <!-- ================= صفحه اصلی ================= -->
     <section id="page-home">
         
-        <!-- بخش مراحل خرید (اضافه شده) -->
+        <!-- بخش مراحل خرید -->
         <h2 class="section-title">مراحل خرید</h2>
         <div class="steps-container">
             <div class="step-card">
@@ -273,31 +278,31 @@
             </div>
         </div>
 
-        <!-- گرید بازی‌ها با آیکون واقعی -->
+        <!-- گرید بازی‌ها با آیکون متصل (پروکسی امن) -->
         <h2 class="section-title">بازی های پرطرفدار</h2>
         <div class="game-grid">
             <div class="game-item" onclick="openBuyModal('فری فایر', 'Free Fire')">
-                <img src="https://upload.wikimedia.org/wikipedia/en/thumb/9/94/Garena_Free_Fire_logo.png/220px-Garena_Free_Fire_logo.png" alt="Free Fire" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg, #ff9900, #ff5500)'">
+                <img src="https://wsrv.nl/?url=upload.wikimedia.org/wikipedia/en/thumb/9/94/Garena_Free_Fire_logo.png/220px-Garena_Free_Fire_logo.png" alt="Free Fire" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg, #ff9900, #ff5500)'">
                 <span>فری فایر</span>
             </div>
             <div class="game-item" onclick="openBuyModal('کالاف دیوتی', 'COD Mobile')">
-                <img src="https://upload.wikimedia.org/wikipedia/en/thumb/1/1f/Call_of_Duty_Mobile_logo.png/220px-Call_of_Duty_Mobile_logo.png" alt="COD" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg, #333333, #111111)'">
+                <img src="https://wsrv.nl/?url=upload.wikimedia.org/wikipedia/en/thumb/1/1f/Call_of_Duty_Mobile_logo.png/220px-Call_of_Duty_Mobile_logo.png" alt="COD" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg, #333333, #111111)'">
                 <span>کالاف دیوتی</span>
             </div>
             <div class="game-item" onclick="openBuyModal('پابجی', 'PUBG Mobile')">
-                <img src="https://upload.wikimedia.org/wikipedia/en/thumb/4/44/PUBG_Mobile_Logo.png/220px-PUBG_Mobile_Logo.png" alt="PUBG" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg, #f59e0b, #b45309)'">
+                <img src="https://wsrv.nl/?url=upload.wikimedia.org/wikipedia/en/thumb/4/44/PUBG_Mobile_Logo.png/220px-PUBG_Mobile_Logo.png" alt="PUBG" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg, #f59e0b, #b45309)'">
                 <span>پابجی موبایل</span>
             </div>
             <div class="game-item" onclick="openBuyModal('کلش آف کلنز', 'Clash of Clans')">
-                <img src="https://upload.wikimedia.org/wikipedia/en/thumb/5/5a/Clash_of_Clans_logo.png/220px-Clash_of_Clans_logo.png" alt="Clash of Clans" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg, #22c55e, #15803d)'">
+                <img src="https://wsrv.nl/?url=upload.wikimedia.org/wikipedia/en/thumb/5/5a/Clash_of_Clans_logo.png/220px-Clash_of_Clans_logo.png" alt="Clash of Clans" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg, #22c55e, #15803d)'">
                 <span>کلش آف کلنز</span>
             </div>
             <div class="game-item" onclick="openBuyModal('روبلاکس', 'Roblox')">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Roblox_logo_2022.svg/220px-Roblox_logo_2022.svg.png" alt="Roblox" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg, #8b5cf6, #6d28d9)'">
+                <img src="https://wsrv.nl/?url=upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Roblox_logo_2022.svg/220px-Roblox_logo_2022.svg.png" alt="Roblox" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg, #8b5cf6, #6d28d9)'">
                 <span>روبلاکس</span>
             </div>
             <div class="game-item" onclick="openBuyModal('کلش رویال', 'Clash Royale')">
-                <img src="https://upload.wikimedia.org/wikipedia/en/thumb/3/3d/Clash_Royale_logo.png/220px-Clash_Royale_logo.png" alt="Clash Royale" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg, #3b82f6, #1d4ed8)'">
+                <img src="https://wsrv.nl/?url=upload.wikimedia.org/wikipedia/en/thumb/3/3d/Clash_Royale_logo.png/220px-Clash_Royale_logo.png" alt="Clash Royale" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg, #3b82f6, #1d4ed8)'">
                 <span>کلش رویال</span>
             </div>
         </div>
@@ -393,7 +398,7 @@
             </div>
         </div>
 
-        <!-- بخش نظرات کاربران (اضافه شده) -->
+        <!-- بخش نظرات کاربران -->
         <h2 class="section-title">نظرات کاربران</h2>
         <div class="reviews-container">
             <div class="review-card">
@@ -628,7 +633,6 @@
     let selectedPackage = null;
     let cart = JSON.parse(localStorage.getItem('iranGameCart')) || [];
 
-    // ================= مدیریت صفحات =================
     function showPage(pageName) {
         document.querySelectorAll('main > section').forEach(sec => sec.classList.add('hidden'));
         document.getElementById('page-' + pageName).classList.remove('hidden');
@@ -650,7 +654,6 @@
     function handleLogin(e) { e.preventDefault(); showToast('ورود با موفقیت انجام شد (دمو)'); showPage('home'); }
     function handleRegister(e) { e.preventDefault(); showToast('حساب ساخته شد و وارد شدید (دمو)'); showPage('home'); }
 
-    // ================= نمایش و مخفی کردن محتوا =================
     function toggleMore(section) {
         const content = document.getElementById('more-' + section);
         const btn = document.getElementById('btn-' + section);
@@ -664,7 +667,6 @@
         }
     }
 
-    // ================= مدیریت مودال خرید =================
     function openBuyModal(gameNameFa, gameNameEn) {
         currentGame = gameNameEn;
         document.getElementById('modalTitle').innerText = 'خرید ' + gameNameFa;
@@ -705,7 +707,6 @@
         document.getElementById('playerId').value = '';
     }
 
-    // ================= مدیریت سبد خرید =================
     function addToCartFromModal() {
         const playerId = document.getElementById('playerId').value.trim();
         
@@ -824,4 +825,4 @@
 </script>
 
 </body>
-                </html>
+    </html>
