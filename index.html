@@ -35,7 +35,8 @@
         .header-actions { display: flex; gap: 10px; align-items: center; font-size: 13px; font-weight: bold; }
         .btn-login { border: 1px solid var(--primary); color: var(--primary); padding: 6px 12px; border-radius: 8px; transition: 0.2s; }
         .btn-login:hover { background: var(--primary); color: white; }
-        .btn-cart { background: var(--primary); color: white; padding: 6px 12px; border-radius: 8px; display: flex; align-items: center; gap: 5px;}
+        .btn-cart { background: var(--primary); color: white; padding: 6px 12px; border-radius: 8px; display: flex; align-items: center; gap: 5px; transition: 0.2s;}
+        .btn-cart:hover { background: var(--primary-hover); }
         .cart-count { background: white; color: var(--primary); border-radius: 50%; padding: 0 6px; font-size: 12px; font-weight: bold; }
 
         main { max-width: 900px; margin: 0 auto; padding: 15px; min-height: 70vh; }
@@ -50,21 +51,28 @@
         }
 
         /* ---------- صفحه اصلی ---------- */
+        /* افکت هاور روی گرید بازی ها */
         .game-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 30px; }
         .game-item {
             border-radius: var(--border-radius); aspect-ratio: 1 / 1; display: flex; flex-direction: column;
             align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 15px;
-            text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.1); cursor: pointer; transition: transform 0.2s;
+            text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.1); cursor: pointer; 
+            transition: transform 0.3s ease, box-shadow 0.3s ease; position: relative; overflow: hidden;
         }
-        .game-item:hover { transform: translateY(-3px); }
-        .game-item span { font-size: 11px; opacity: 0.8; font-weight: normal; margin-top: 4px; }
-        
-        .bg-ff { background: linear-gradient(135deg, #ff9900, #ff5500); }
-        .bg-cod { background: linear-gradient(135deg, #333333, #111111); }
-        .bg-pubg { background: linear-gradient(135deg, #f59e0b, #b45309); }
-        .bg-clash { background: linear-gradient(135deg, #22c55e, #15803d); }
-        .bg-roblox { background: linear-gradient(135deg, #8b5cf6, #6d28d9); }
-        .bg-royal { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
+        .game-item:hover { transform: translateY(-5px); box-shadow: 0 8px 20px rgba(0,0,0,0.2); }
+        .game-item img { width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0; z-index: 1; }
+        .game-item span { position: relative; z-index: 2; background: rgba(0,0,0,0.6); padding: 4px 10px; border-radius: 8px; font-size: 12px; margin-top: 60px;}
+
+        /* ---------- بخش مراحل خرید ---------- */
+        .steps-container { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-bottom: 30px; }
+        .step-card { 
+            background: var(--card-bg); border-radius: var(--border-radius); padding: 20px; text-align: center; 
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04); border: 1px solid #eaeaea; transition: 0.3s;
+        }
+        .step-card:hover { transform: translateY(-5px); box-shadow: 0 8px 20px rgba(0,0,0,0.08); border-color: var(--primary);}
+        .step-icon { width: 50px; height: 50px; background: #e0f2fe; color: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; margin: 0 auto 15px; font-weight: bold; }
+        .step-card h4 { font-size: 14px; margin-bottom: 5px; }
+        .step-card p { font-size: 12px; color: var(--text-muted); }
 
         /* اسلایدرهای عمومی */
         .slider-container { margin-bottom: 30px; }
@@ -80,16 +88,18 @@
         .slide-info .price { font-size: 15px; font-weight: bold; color: var(--green); }
         .slide-icon { width: 80px; height: 80px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 12px; }
 
-        /* کارت‌های محصول */
+        /* کارت‌های محصول با افکت هاور */
         .product-card {
             background: var(--card-bg); border-radius: var(--border-radius); padding: 15px; display: flex;
             justify-content: space-between; align-items: center; margin-bottom: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            transition: transform 0.3s ease, box-shadow 0.3s ease; border: 1px solid transparent;
         }
+        .product-card:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(0,0,0,0.08); border-color: var(--primary); }
         .product-info h3 { font-size: 14px; margin-bottom: 5px; }
         .product-info .game-name { font-size: 12px; color: var(--text-muted); }
         .product-info .price { font-size: 14px; font-weight: bold; color: var(--green); margin-top: 8px; }
         .btn-buy { background: var(--green); color: white; border: none; padding: 8px 15px; border-radius: 8px; cursor: pointer; font-weight: bold; font-family: inherit; transition: 0.2s;}
-        .btn-buy:hover { background: #16a34a; }
+        .btn-buy:hover { background: #16a34a; transform: scale(1.05); }
 
         .big-banner {
             width: 100%; border-radius: var(--border-radius); margin-bottom: 25px; padding: 40px 20px;
@@ -101,7 +111,9 @@
         .blog-card {
             background: var(--card-bg); border-radius: var(--border-radius); padding: 15px; display: flex;
             gap: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); height: 100%; align-items: stretch;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
+        .blog-card:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(0,0,0,0.08); }
         .blog-icon { 
             width: 90px; border-radius: 8px; display: flex; align-items: center; justify-content: center; 
             color: white; font-weight: bold; font-size: 13px; flex-shrink: 0; text-align: center; padding: 10px;
@@ -111,16 +123,48 @@
         .blog-content p { font-size: 12px; color: var(--text-muted); line-height: 1.8; margin-bottom: 10px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
         .blog-btn { display: inline-block; font-size: 12px; color: var(--primary); border: 1px solid var(--primary); padding: 4px 10px; border-radius: 6px; width: fit-content; }
 
+        /* ---------- بخش نظرات کاربران ---------- */
+        .reviews-container { display: flex; gap: 15px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 10px; margin-bottom: 30px; scrollbar-width: none; }
+        .reviews-container::-webkit-scrollbar { display: none; }
+        .review-card { 
+            flex: 0 0 85%; scroll-snap-align: start; background: var(--card-bg); border-radius: var(--border-radius); 
+            padding: 15px; border: 1px solid #eaeaea; box-shadow: 0 2px 8px rgba(0,0,0,0.04); transition: 0.3s;
+        }
+        .review-card:hover { transform: translateY(-3px); box-shadow: 0 6px 15px rgba(0,0,0,0.08);}
+        .review-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+        .review-avatar { width: 40px; height: 40px; background: #ccc; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; color: white; }
+        .review-info h5 { font-size: 13px; margin-bottom: 2px; }
+        .review-stars { color: #f59e0b; font-size: 12px; }
+        .review-card p { font-size: 12px; color: var(--text-muted); line-height: 1.6; }
+
         /* سوالات متداول */
-        .faq-item { background: var(--card-bg); border-radius: var(--border-radius); margin-bottom: 10px; border: 1px solid #eaeaea; overflow: hidden; }
+        .faq-item { background: var(--card-bg); border-radius: var(--border-radius); margin-bottom: 10px; border: 1px solid #eaeaea; overflow: hidden; transition: 0.2s;}
+        .faq-item:hover { border-color: var(--primary); }
         .faq-item summary { padding: 15px; font-size: 13px; font-weight: bold; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
         .faq-item summary::-webkit-details-marker { display: none; }
         .faq-item summary::after { content: '+'; color: var(--primary); font-size: 18px; font-weight: normal; transition: 0.3s; }
         .faq-item[open] summary::after { content: '-'; transform: rotate(180deg); }
         .faq-content { padding: 0 15px 15px; font-size: 12.5px; color: var(--text-muted); line-height: 1.8; text-align: justify; }
 
-        .about-text { background: var(--card-bg); padding: 20px; border-radius: var(--border-radius); font-size: 13px; color: var(--text-muted); text-align: justify; margin-bottom: 30px; line-height: 2; }
+        /* دکمه سوالات بیشتر */
+        .btn-show-more {
+            width: 100%; background: var(--card-bg); border: 1px dashed var(--primary); color: var(--primary);
+            padding: 12px; border-radius: 8px; font-family: inherit; font-size: 14px; font-weight: bold;
+            cursor: pointer; margin-bottom: 30px; transition: 0.2s;
+        }
+        .btn-show-more:hover { background: #f0f7ff; }
+
+        .about-text { background: var(--card-bg); padding: 20px; border-radius: var(--border-radius); font-size: 13px; color: var(--text-muted); text-align: justify; margin-bottom: 15px; line-height: 2; }
         .about-text p { margin-bottom: 10px; }
+
+        /* دکمه شناور پشتیبانی */
+        .floating-support {
+            position: fixed; bottom: 20px; left: 20px; background: #0088cc; color: white;
+            width: 55px; height: 55px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 4px 15px rgba(0,136,204,0.4); z-index: 999; cursor: pointer; transition: transform 0.3s;
+        }
+        .floating-support:hover { transform: scale(1.1); }
+        .floating-support svg { width: 28px; height: 28px; fill: currentColor; }
 
         /* ---------- صفحه سبد خرید ---------- */
         .cart-layout { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; }
@@ -140,7 +184,8 @@
         .cart-summary-box { background: var(--card-bg); border-radius: var(--border-radius); padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); height: fit-content; position: sticky; top: 80px;}
         .summary-row { display: flex; justify-content: space-between; margin-bottom: 15px; font-size: 13px; color: var(--text-muted); }
         .summary-total { display: flex; justify-content: space-between; margin-top: 20px; padding-top: 15px; border-top: 1px dashed #ddd; font-weight: bold; font-size: 16px; color: var(--text); }
-        .btn-checkout { width: 100%; background: var(--green); color: white; border: none; padding: 12px; border-radius: 8px; font-size: 15px; font-weight: bold; cursor: pointer; margin-top: 20px; font-family: inherit;}
+        .btn-checkout { width: 100%; background: var(--green); color: white; border: none; padding: 12px; border-radius: 8px; font-size: 15px; font-weight: bold; cursor: pointer; margin-top: 20px; font-family: inherit; transition: 0.2s;}
+        .btn-checkout:hover { background: #16a34a; }
         .empty-cart-msg { text-align: center; padding: 40px 20px; color: var(--text-muted); }
 
         /* ---------- صفحه ورود / ثبت نام ---------- */
@@ -149,7 +194,8 @@
         .auth-container p { font-size: 13px; color: var(--text-muted); margin-bottom: 20px; }
         .auth-input { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; margin-bottom: 15px; font-family: inherit; font-size: 14px; }
         .auth-input:focus { outline: none; border-color: var(--primary); }
-        .btn-auth { width: 100%; background: var(--primary); color: white; border: none; padding: 12px; border-radius: 8px; font-size: 15px; font-weight: bold; cursor: pointer; font-family: inherit; margin-bottom: 15px;}
+        .btn-auth { width: 100%; background: var(--primary); color: white; border: none; padding: 12px; border-radius: 8px; font-size: 15px; font-weight: bold; cursor: pointer; font-family: inherit; margin-bottom: 15px; transition: 0.2s;}
+        .btn-auth:hover { background: var(--primary-hover); }
         .auth-switch { font-size: 13px; color: var(--primary); cursor: pointer; }
 
         /* فوتر */
@@ -179,7 +225,7 @@
         .package-item:hover { border-color: var(--primary); background: #f0f7ff; }
         .package-item.selected { border-color: var(--primary); background: #f0f7ff; box-shadow: 0 0 0 2px rgba(59,130,246,0.2); }
         .package-item span:last-child { font-weight: bold; color: var(--green); }
-        .btn-submit-buy { width: 100%; background: var(--green); color: white; border: none; padding: 12px; border-radius: 8px; font-size: 15px; font-weight: bold; cursor: pointer; font-family: inherit; }
+        .btn-submit-buy { width: 100%; background: var(--green); color: white; border: none; padding: 12px; border-radius: 8px; font-size: 15px; font-weight: bold; cursor: pointer; font-family: inherit; transition: 0.2s;}
         .btn-submit-buy:hover { background: #16a34a; }
 
         .toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: #333; color: white; padding: 12px 24px; border-radius: 8px; font-size: 13px; z-index: 2000; display: none; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
@@ -188,6 +234,11 @@
     </style>
 </head>
 <body>
+
+<!-- دکمه شناور پشتیبانی تلگرام -->
+<a href="https://t.me/your_telegram_id" target="_blank" class="floating-support">
+    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
+</a>
 
 <header>
     <a onclick="showPage('home')" class="logo">ایران گیم</a>
@@ -201,13 +252,54 @@
 <main>
     <!-- ================= صفحه اصلی ================= -->
     <section id="page-home">
+        
+        <!-- بخش مراحل خرید (اضافه شده) -->
+        <h2 class="section-title">مراحل خرید</h2>
+        <div class="steps-container">
+            <div class="step-card">
+                <div class="step-icon">۱</div>
+                <h4>انتخاب و ثبت آیدی</h4>
+                <p>بازی و بسته شارژ را انتخاب و آیدی خود را وارد کنید.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-icon">۲</div>
+                <h4>پرداخت امن</h4>
+                <p>پرداخت از طریق درگاه‌های بانکی معتبر و کاملاً امن انجام می‌شود.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-icon">۳</div>
+                <h4>تحویل آنی</h4>
+                <p>سفارش شما در کمتر از ۵ دقیقه به صورت خودکار شارژ می‌شود.</p>
+            </div>
+        </div>
+
+        <!-- گرید بازی‌ها با آیکون واقعی -->
+        <h2 class="section-title">بازی های پرطرفدار</h2>
         <div class="game-grid">
-            <div class="game-item bg-ff" onclick="openBuyModal('فری فایر', 'Free Fire')">فری فایر<span>Free Fire</span></div>
-            <div class="game-item bg-cod" onclick="openBuyModal('کالاف دیوتی', 'COD Mobile')">کالاف دیوتی<span>COD Mobile</span></div>
-            <div class="game-item bg-pubg" onclick="openBuyModal('پابجی', 'PUBG Mobile')">پابجی<span>PUBG</span></div>
-            <div class="game-item bg-clash" onclick="openBuyModal('کلش آف کلنز', 'Clash of Clans')">کلش آف کلنز<span>Clash</span></div>
-            <div class="game-item bg-roblox" onclick="openBuyModal('روبلاکس', 'Roblox')">روبلاکس<span>Roblox</span></div>
-            <div class="game-item bg-royal" onclick="openBuyModal('کلش رویال', 'Clash Royale')">کلش رویال<span>Royale</span></div>
+            <div class="game-item" onclick="openBuyModal('فری فایر', 'Free Fire')">
+                <img src="https://upload.wikimedia.org/wikipedia/en/thumb/9/94/Garena_Free_Fire_logo.png/220px-Garena_Free_Fire_logo.png" alt="Free Fire" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg, #ff9900, #ff5500)'">
+                <span>فری فایر</span>
+            </div>
+            <div class="game-item" onclick="openBuyModal('کالاف دیوتی', 'COD Mobile')">
+                <img src="https://upload.wikimedia.org/wikipedia/en/thumb/1/1f/Call_of_Duty_Mobile_logo.png/220px-Call_of_Duty_Mobile_logo.png" alt="COD" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg, #333333, #111111)'">
+                <span>کالاف دیوتی</span>
+            </div>
+            <div class="game-item" onclick="openBuyModal('پابجی', 'PUBG Mobile')">
+                <img src="https://upload.wikimedia.org/wikipedia/en/thumb/4/44/PUBG_Mobile_Logo.png/220px-PUBG_Mobile_Logo.png" alt="PUBG" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg, #f59e0b, #b45309)'">
+                <span>پابجی موبایل</span>
+            </div>
+            <div class="game-item" onclick="openBuyModal('کلش آف کلنز', 'Clash of Clans')">
+                <img src="https://upload.wikimedia.org/wikipedia/en/thumb/5/5a/Clash_of_Clans_logo.png/220px-Clash_of_Clans_logo.png" alt="Clash of Clans" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg, #22c55e, #15803d)'">
+                <span>کلش آف کلنز</span>
+            </div>
+            <div class="game-item" onclick="openBuyModal('روبلاکس', 'Roblox')">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Roblox_logo_2022.svg/220px-Roblox_logo_2022.svg.png" alt="Roblox" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg, #8b5cf6, #6d28d9)'">
+                <span>روبلاکس</span>
+            </div>
+            <div class="game-item" onclick="openBuyModal('کلش رویال', 'Clash Royale')">
+                <img src="https://upload.wikimedia.org/wikipedia/en/thumb/3/3d/Clash_Royale_logo.png/220px-Clash_Royale_logo.png" alt="Clash Royale" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg, #3b82f6, #1d4ed8)'">
+                <span>کلش رویال</span>
+            </div>
         </div>
 
         <h2 class="section-title">جدید ترین ها</h2>
@@ -227,7 +319,7 @@
                         <div class="game-name">بازی: فری فایر</div>
                         <div class="price">۴۵۰,۰۰۰ تومان</div>
                     </div>
-                    <div class="slide-icon bg-ff">Free Fire</div>
+                    <div class="slide-icon" style="background: #ff9900;">Free Fire</div>
                 </div>
                 <div class="slide-card">
                     <div class="slide-info">
@@ -235,7 +327,7 @@
                         <div class="game-name">بازی: کالاف دیوتی</div>
                         <div class="price">۱۸۵,۰۰۰ تومان</div>
                     </div>
-                    <div class="slide-icon bg-cod">COD</div>
+                    <div class="slide-icon" style="background: #333;">COD</div>
                 </div>
             </div>
         </div>
@@ -264,15 +356,13 @@
             <p>با بهترین قیمت و تحویل فوری در کمتر از ۵ دقیقه</p>
         </div>
 
-        <!-- بخش وبلاگ (اسلایدر مقالات بازی‌ها) -->
+        <!-- بخش وبلاگ -->
         <h2 class="section-title">مقالات و راهنمای بازی‌ها</h2>
         <div class="slider-container">
             <div class="slider-track">
-                
-                <!-- مقاله ۱: فری فایر -->
                 <div class="slide-card" style="display: block; padding: 0; background: transparent; box-shadow: none;">
                     <div class="blog-card">
-                        <div class="blog-icon bg-ff">Free Fire</div>
+                        <div class="blog-icon" style="background: #ff9900;">Free Fire</div>
                         <div class="blog-content">
                             <h4>راهنمای جامع ارتقای رنک در فری فایر</h4>
                             <p>برای بالا رفتن از رتبه‌های پایین در فری فایر، انتخاب شخصیت مناسب و استفاده از استراتژی‌های بقا بسیار مهم است. در این مقاله ترفندهای حرفه‌ای برای بقا و پیروزی را یاد بگیرید...</p>
@@ -280,11 +370,9 @@
                         </div>
                     </div>
                 </div>
-
-                <!-- مقاله ۲: کالاف دیوتی -->
                 <div class="slide-card" style="display: block; padding: 0; background: transparent; box-shadow: none;">
                     <div class="blog-card">
-                        <div class="blog-icon bg-cod">COD Mobile</div>
+                        <div class="blog-icon" style="background: #333;">COD Mobile</div>
                         <div class="blog-content">
                             <h4>بهترین لوداوت‌ها (Loadouts) برای کالاف دیوتی موبایل</h4>
                             <p>اسلحه‌های مختلف در کالاف دیوتی نیازمند گان‌اسمیت (Gunsmith) حرفه‌ای هستند. بهترین ترکیب‌بندی‌های اسلحه برای بازی رقابتی و بتل رویال را بشناسید تا در نبردها پیروز شوید...</p>
@@ -292,11 +380,9 @@
                         </div>
                     </div>
                 </div>
-
-                <!-- مقاله ۳: پابجی -->
                 <div class="slide-card" style="display: block; padding: 0; background: transparent; box-shadow: none;">
                     <div class="blog-card">
-                        <div class="blog-icon bg-pubg">PUBG</div>
+                        <div class="blog-icon" style="background: #f59e0b;">PUBG</div>
                         <div class="blog-content">
                             <h4>نکات طلایی برای گرفتن Chicken Dinner در پابجی</h4>
                             <p>بقا در پابجی فقط به تیراندازی نیست، بلکه به انتخاب محل فرود، مدیریت منابع و کنترل ریکویل اسلحه بستگی دارد. این استراتژی‌ها شانس برد شما را چند برابر می‌کند...</p>
@@ -304,48 +390,47 @@
                         </div>
                     </div>
                 </div>
+            </div>
+        </div>
 
-                <!-- مقاله ۴: کلش آف کلنز -->
-                <div class="slide-card" style="display: block; padding: 0; background: transparent; box-shadow: none;">
-                    <div class="blog-card">
-                        <div class="blog-icon bg-clash">Clash</div>
-                        <div class="blog-content">
-                            <h4>استراتژی‌های برتر برای حمله در کلش آف کلنز</h4>
-                            <p>انتخاب ارتش مناسب بر اساس تاون هال (Town Hall) و چیدمان پایگاه حریف، کلید موفقیت است. با یادگیری ترکیب نیروهای قدرتمند، در کلن‌وارها همیشه پیروز باشید...</p>
-                            <a class="blog-btn">بیشتر بخوانید</a>
-                        </div>
+        <!-- بخش نظرات کاربران (اضافه شده) -->
+        <h2 class="section-title">نظرات کاربران</h2>
+        <div class="reviews-container">
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="review-avatar" style="background: #3b82f6;">ع</div>
+                    <div class="review-info">
+                        <h5>علی رضایی</h5>
+                        <div class="review-stars">⭐⭐⭐⭐⭐</div>
                     </div>
                 </div>
-
-                <!-- مقاله ۵: کلش رویال -->
-                <div class="slide-card" style="display: block; padding: 0; background: transparent; box-shadow: none;">
-                    <div class="blog-card">
-                        <div class="blog-icon bg-royal">Royale</div>
-                        <div class="blog-content">
-                            <h4>چطور در کلش رویال تا رتبه‌های بالا صعود کنیم؟</h4>
-                            <p>مدیریت الکسیر و شناخت سینرژی کارت‌ها مهم‌ترین اصل در کلش رویال است. با ساختن دک‌های متا و یادگیری نحوه کانتر کردن کارت‌های حریف، به لیگ‌های بالا صعود کنید...</p>
-                            <a class="blog-btn">بیشتر بخوانید</a>
-                        </div>
+                <p>خیلی سریع بود! پول رو که واریز کردم، ۱ دقیقه نشد جم‌های فری فایرم رسید. ممنون از پشتیبانی خوبتون.</p>
+            </div>
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="review-avatar" style="background: #22c55e;">س</div>
+                    <div class="review-info">
+                        <h5>سارا محمدی</h5>
+                        <div class="review-stars">⭐⭐⭐⭐⭐</div>
                     </div>
                 </div>
-
-                <!-- مقاله ۶: روبلاکس -->
-                <div class="slide-card" style="display: block; padding: 0; background: transparent; box-shadow: none;">
-                    <div class="blog-card">
-                        <div class="blog-icon bg-roblox">Roblox</div>
-                        <div class="blog-content">
-                            <h4>با این ترفندها در روبلاکس حرفه‌ای شوید</h4>
-                            <p>روبلاکس فقط یک بازی نیست، بلکه یک پلتفرم عظیم است. از ساخت آواتارهای خاص تا شرکت در مینی‌گیم‌های محبوب و کسب درآمد از طریق ساخت بازی، همه را اینجا بخوانید...</p>
-                            <a class="blog-btn">بیشتر بخوانید</a>
-                        </div>
+                <p>برای کالاف دیوتی خرید کردم، قیمتش از همه جا ارزون‌تر بود. اولش می‌ترسیدم ولی واقعا معتبره.</p>
+            </div>
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="review-avatar" style="background: #f59e0b;">م</div>
+                    <div class="review-info">
+                        <h5>محمد کریمی</h5>
+                        <div class="review-stars">⭐⭐⭐⭐⭐</div>
                     </div>
                 </div>
-
+                <p>چندین باره که خرید می‌کنم. همیشه با دقت و سرعت بالا انجام می‌دن. حتما به دوستام هم معرفی می‌کنم.</p>
             </div>
         </div>
 
         <!-- سوالات متداول -->
         <h2 class="section-title">پرسش های پرتکرار</h2>
+        
         <details class="faq-item">
             <summary>برای خرید سی‌پی کالاف موبایل (COD) به چه اطلاعاتی نیاز است؟</summary>
             <div class="faq-content">تنها به <b>آیدی عددی (UID)</b> اکانت اکتیویژن شما نیاز است. حتماً دقت کنید که آیدی را درست وارد کنید تا سی‌پی‌ها به اکانت اشتباه واریز نشوند.</div>
@@ -358,50 +443,41 @@
             <summary>خرید جم فری فایر (Free Fire) چگونه انجام می‌شود؟</summary>
             <div class="faq-content">فقط کافیست آیدی بازیکن (Player ID) خود را که در تنظیمات بازی قرار دارد، در سایت وارد کنید. تیم ما بلافاصله جم‌ها را به اکانت شما واریز می‌کند. نیازی به دادن رمز عبور یا ورود به اکانت نیست.</div>
         </details>
-        <details class="faq-item">
-            <summary>برای خرید یوس پابجی (UC PUBG) به چه اطلاعاتی نیاز هست؟</summary>
-            <div class="faq-content">برای خرید یوس (UC) پابجی موبایل، فقط به <b>آیدی عددی (Character ID)</b> شما نیاز داریم. دقت کنید که آیدی اکانت خود را درست در سایت وارد کنید.</div>
-        </details>
-        <details class="faq-item">
-            <summary>خرید روباکس (Robux) روبلاکس چقدر طول می‌کشد؟</summary>
-            <div class="faq-content">تحویل روباکس معمولاً بین ۵ تا ۳۰ دقیقه زمان می‌برد. بسته به روش تحویل، ممکن است زمان‌برتر باشد، اما تیم پشتیبانی ما تا لحظه رسیدن روباکس همراه شماست.</div>
-        </details>
-        <details class="faq-item">
-            <summary>خرید جم کلش آف کلنز (Clash of Clans) به چه صورتی است؟</summary>
-            <div class="faq-content">برای خرید جم کلش آف کلنز، به <b>تگ (Tag) بازیکن</b> شما نیاز است. (تگی که با # شروع می‌شود). ما با استفاده از این تگ، جم را به اکانت شما واریز می‌کنیم.</div>
-        </details>
-        <details class="faq-item">
-            <summary>خرید جم کلش رویال (Clash Royale) چگونه است؟</summary>
-            <div class="faq-content">دقیقاً مانند کلش آف کلنز، برای خرید جم در کلش رویال نیز به <b>تگ بازیکن (#)</b> نیاز داریم. فرایند واریز بسیار سریع و خودکار انجام می‌شود.</div>
-        </details>
-        <details class="faq-item">
-            <summary>آیا برای ورود به بازی و شارژ، باید رمز اکانتم را بدهم؟</summary>
-            <div class="faq-content">به هیچ وجه! ما هرگز رمز عبور اکانت شما را نمی‌خواهیم. شارژ تمام بازی‌ها فقط با آیدی یا تگ بازیکن انجام می‌شود و نیازی به اطلاعات حساس شما نیست.</div>
-        </details>
-        <details class="faq-item">
-            <summary>در صورت مشکل در تحویل سفارش، چطور پیگیری کنم؟</summary>
-            <div class="faq-content">از طریق شماره‌های تماس درج شده در پایین سایت یا پشتیبانی تلگرام در سریع‌ترین زمان پاسخگوی شما هستیم. در صورت عدم تحویل، وجه پرداختی شما طبق قوانین به طور کامل بازگردانده می‌شود.</div>
-        </details>
-        <details class="faq-item">
-            <summary>آیا امکان پرداخت در محل وجود دارد؟</summary>
-            <div class="faq-content">خیر، به دلیل ماهیت محصولات درون‌برنامه‌ای و اینکه تحویل به صورت دیجیتال و آنی انجام می‌شود، پرداخت باید قبل از تحویل از طریق درگاه‌های بانکی معتبر انجام شود.</div>
-        </details>
-        <details class="faq-item">
-            <summary>اگر آیدی بازی را اشتباه وارد کنم چه اتفاقی می‌افتد؟</summary>
-            <div class="faq-content">متأسفانه پس از واریز جم یا سی‌پی، امکان بازگشت آن از طرف بازی وجود ندارد. لطفاً قبل از پرداخت، آیدی خود را با دقت چند بار بررسی کنید. در صورت ثبت اشتباه، با پشتیبانی تماس بگیرید تا قبل از پردازش سفارش، آن را لغو کنیم.</div>
-        </details>
-        <details class="faq-item">
-            <summary>گیفت کارت‌های خریداری شده چه زمانی ارسال می‌شوند؟</summary>
-            <div class="faq-content">گیفت کارت‌های استیم، پلی‌استیشن و ایکس‌باکس معمولاً بین ۱۰ تا ۳۰ دقیقه پس از تایید پرداخت، از طریق پیامک یا ایمیل برای شما ارسال می‌شوند.</div>
-        </details>
 
-        <!-- درباره ما -->
+        <div id="more-faqs" style="display: none;">
+            <details class="faq-item">
+                <summary>برای خرید یوس پابجی (UC PUBG) به چه اطلاعاتی نیاز هست؟</summary>
+                <div class="faq-content">برای خرید یوس (UC) پابجی موبایل، فقط به <b>آیدی عددی (Character ID)</b> شما نیاز داریم. دقت کنید که آیدی اکانت خود را درست در سایت وارد کنید.</div>
+            </details>
+            <details class="faq-item">
+                <summary>خرید روباکس (Robux) روبلاکس چقدر طول می‌کشد؟</summary>
+                <div class="faq-content">تحویل روباکس معمولاً بین ۵ تا ۳۰ دقیقه زمان می‌برد. بسته به روش تحویل، ممکن است زمان‌برتر باشد، اما تیم پشتیبانی ما تا لحظه رسیدن روباکس همراه شماست.</div>
+            </details>
+            <details class="faq-item">
+                <summary>خرید جم کلش آف کلنز (Clash of Clans) به چه صورتی است؟</summary>
+                <div class="faq-content">برای خرید جم کلش آف کلنز، به <b>تگ (Tag) بازیکن</b> شما نیاز است. (تگی که با # شروع می‌شود). ما با استفاده از این تگ، جم را به اکانت شما واریز می‌کنیم.</div>
+            </details>
+            <details class="faq-item">
+                <summary>خرید جم کلش رویال (Clash Royale) چگونه است؟</summary>
+                <div class="faq-content">دقیقاً مانند کلش آف کلنز، برای خرید جم در کلش رویال نیز به <b>تگ بازیکن (#)</b> نیاز داریم. فرایند واریز بسیار سریع و خودکار انجام می‌شود.</div>
+            </details>
+            <details class="faq-item">
+                <summary>آیا برای ورود به بازی و شارژ، باید رمز اکانتم را بدهم؟</summary>
+                <div class="faq-content">به هیچ وجه! ما هرگز رمز عبور اکانت شما را نمی‌خواهیم. شارژ تمام بازی‌ها فقط با آیدی یا تگ بازیکن انجام می‌شود و نیازی به اطلاعات حساس شما نیست.</div>
+            </details>
+        </div>
+
+        <button class="btn-show-more" id="btn-faq" onclick="toggleMore('faq')">- سوالات بیشتر -</button>
+
         <h2 class="section-title">درباره ما</h2>
         <div class="about-text">
             <p><b>ایران گیم</b>، پیشگام و یکی از معتبرترین مراجع تخصصی در زمینه فروش محصولات درون‌برنامه‌ای (In-App Purchases) و خدمات گیمینگ در ایران است. ما فعالیت خود را با یک هدف ساده اما بزرگ آغاز کردیم: ایجاد یک محیط امن، سریع و مقرون‌به‌صرفه برای گیمرهایی که می‌خواهند تجربه بازی خود را ارتقا دهند، بدون اینکه نگران کلاهبرداری یا مسدود شدن اکانتشان باشند.</p>
-            <p>در طول سال‌های فعالیت، تیم ایران گیم توانسته است رضایت هزاران کاربر از سراسر کشور را جلب کند. ما به عنوان یک واسطه امین، محصولاتی نظیر سی‌پی کالاف دیوتی موبایل، جم فری فایر، یوس پابجی، روباکس روبلاکس، جم کلش آف کلنز و کلش رویال و همچنین انواع گیفت‌کارت‌های معتبر جهانی (استیم، پلی‌استیشن و ایکس‌باکس) را با بهترین قیمت‌های ممکن و از منابع رسمی و کاملاً قانونی در اختیار شما قرار می‌دهیم.</p>
-            <p>یکی از مهم‌ترین ارزش‌های ما، <b>امنیت اکانت شماست</b>. ما هرگز از شما رمز عبور یا اطلاعات لاگین نمی‌خواهیم. تمامی فرایندهای شارژ تنها با استفاده از آیدی عددی (UID) یا تگ بازیکن (Player Tag) و از طریق سیستم‌های رسمی بازی انجام می‌شود. تیم پشتیبانی ما به صورت ۲۴ ساعته و ۷ روز هفته آماده پاسخگویی به سوالات شماست و در صورت بروز هرگونه مشکل در فرایند تحویل، تضمین بازگشت وجه را ارائه می‌دهد. انتخاب ایران گیم یعنی انتخاب آرامش خاطر در دنیای گیمینگ.</p>
+            <div id="more-about" style="display: none;">
+                <p>در طول سال‌های فعالیت، تیم ایران گیم توانسته است رضایت هزاران کاربر از سراسر کشور را جلب کند. ما به عنوان یک واسطه امین، محصولاتی نظیر سی‌پی کالاف دیوتی موبایل، جم فری فایر، یوس پابجی، روباکس روبلاکس، جم کلش آف کلنز و کلش رویال و همچنین انواع گیفت‌کارت‌های معتبر جهانی (استیم، پلی‌استیشن و ایکس‌باکس) را با بهترین قیمت‌های ممکن و از منابع رسمی و کاملاً قانونی در اختیار شما قرار می‌دهیم.</p>
+                <p>یکی از مهم‌ترین ارزش‌های ما، <b>امنیت اکانت شماست</b>. ما هرگز از شما رمز عبور یا اطلاعات لاگین نمی‌خواهیم. تمامی فرایندهای شارژ تنها با استفاده از آیدی عددی (UID) یا تگ بازیکن (Player Tag) و از طریق سیستم‌های رسمی بازی انجام می‌شود. تیم پشتیبانی ما به صورت ۲۴ ساعته و ۷ روز هفته آماده پاسخگویی به سوالات شماست و در صورت بروز هرگونه مشکل در فرایند تحویل، تضمین بازگشت وجه را ارائه می‌دهد. انتخاب ایران گیم یعنی انتخاب آرامش خاطر در دنیای گیمینگ.</p>
+            </div>
         </div>
+        <button class="btn-show-more" id="btn-about" onclick="toggleMore('about')">- ادامه متن درباره ما -</button>
     </section>
 
     <!-- ================= صفحه سبد خرید ================= -->
@@ -552,6 +628,7 @@
     let selectedPackage = null;
     let cart = JSON.parse(localStorage.getItem('iranGameCart')) || [];
 
+    // ================= مدیریت صفحات =================
     function showPage(pageName) {
         document.querySelectorAll('main > section').forEach(sec => sec.classList.add('hidden'));
         document.getElementById('page-' + pageName).classList.remove('hidden');
@@ -573,6 +650,21 @@
     function handleLogin(e) { e.preventDefault(); showToast('ورود با موفقیت انجام شد (دمو)'); showPage('home'); }
     function handleRegister(e) { e.preventDefault(); showToast('حساب ساخته شد و وارد شدید (دمو)'); showPage('home'); }
 
+    // ================= نمایش و مخفی کردن محتوا =================
+    function toggleMore(section) {
+        const content = document.getElementById('more-' + section);
+        const btn = document.getElementById('btn-' + section);
+        
+        if (content.style.display === 'none' || content.style.display === '') {
+            content.style.display = 'block';
+            btn.innerText = section === 'faq' ? 'بستن سوالات' : 'بستن متن';
+        } else {
+            content.style.display = 'none';
+            btn.innerText = section === 'faq' ? '- سوالات بیشتر -' : '- ادامه متن درباره ما -';
+        }
+    }
+
+    // ================= مدیریت مودال خرید =================
     function openBuyModal(gameNameFa, gameNameEn) {
         currentGame = gameNameEn;
         document.getElementById('modalTitle').innerText = 'خرید ' + gameNameFa;
@@ -613,6 +705,7 @@
         document.getElementById('playerId').value = '';
     }
 
+    // ================= مدیریت سبد خرید =================
     function addToCartFromModal() {
         const playerId = document.getElementById('playerId').value.trim();
         
@@ -731,4 +824,4 @@
 </script>
 
 </body>
-    </html>
+                </html>
