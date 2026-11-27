@@ -14,6 +14,7 @@
             --primary: #3b82f6;
             --primary-hover: #2563eb;
             --green: #22c55e;
+            --red: #ef4444;
             --border-radius: 12px;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Vazirmatn', Tahoma, sans-serif; }
@@ -22,58 +23,40 @@
         
         /* هدر سایت */
         header {
-            background: var(--card-bg);
-            padding: 12px 20px;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
+            background: var(--card-bg); padding: 12px 20px; position: sticky; top: 0; z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05); display: flex; justify-content: space-between;
+            align-items: center; flex-wrap: wrap; gap: 10px;
         }
-        .logo { font-size: 20px; font-weight: bold; color: var(--primary); }
+        .logo { font-size: 20px; font-weight: bold; color: var(--primary); cursor: pointer;}
         .search-box {
-            background: #f0f0f0;
-            border-radius: 20px;
-            padding: 8px 15px;
-            flex: 1;
-            max-width: 400px;
-            font-size: 13px;
-            color: var(--text-muted);
+            background: #f0f0f0; border-radius: 20px; padding: 8px 15px; flex: 1; max-width: 400px;
+            font-size: 13px; color: var(--text-muted);
         }
         .header-actions { display: flex; gap: 10px; align-items: center; font-size: 13px; font-weight: bold; }
-        .btn-login { border: 1px solid var(--primary); color: var(--primary); padding: 6px 12px; border-radius: 8px; }
+        .btn-login { border: 1px solid var(--primary); color: var(--primary); padding: 6px 12px; border-radius: 8px; transition: 0.2s; }
+        .btn-login:hover { background: var(--primary); color: white; }
         .btn-cart { background: var(--primary); color: white; padding: 6px 12px; border-radius: 8px; display: flex; align-items: center; gap: 5px;}
+        .cart-count { background: white; color: var(--primary); border-radius: 50%; padding: 0 6px; font-size: 12px; font-weight: bold; }
 
-        main { max-width: 800px; margin: 0 auto; padding: 15px; }
+        main { max-width: 900px; margin: 0 auto; padding: 15px; min-height: 70vh; }
+        .hidden { display: none !important; }
 
-        /* گرید بازی‌ها */
-        .game-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 12px;
-            margin-bottom: 30px;
+        .section-title {
+            font-size: 16px; font-weight: bold; margin-bottom: 15px; display: flex; align-items: center;
         }
+        .section-title::before {
+            content: ''; display: inline-block; width: 4px; height: 18px; background: var(--primary);
+            margin-left: 8px; border-radius: 2px;
+        }
+
+        /* ---------- صفحه اصلی ---------- */
+        .game-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 30px; }
         .game-item {
-            border-radius: var(--border-radius);
-            aspect-ratio: 1 / 1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-weight: bold;
-            font-size: 15px;
-            text-align: center;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-            cursor: pointer;
-            transition: transform 0.2s, box-shadow 0.2s;
+            border-radius: var(--border-radius); aspect-ratio: 1 / 1; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 15px;
+            text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.1); cursor: pointer; transition: transform 0.2s;
         }
-        .game-item:hover { transform: translateY(-3px); box-shadow: 0 6px 15px rgba(0,0,0,0.15); }
-        .game-item:active { transform: scale(0.95); }
+        .game-item:hover { transform: translateY(-3px); }
         .game-item span { font-size: 11px; opacity: 0.8; font-weight: normal; margin-top: 4px; }
         
         .bg-ff { background: linear-gradient(135deg, #ff9900, #ff5500); }
@@ -83,46 +66,14 @@
         .bg-roblox { background: linear-gradient(135deg, #8b5cf6, #6d28d9); }
         .bg-royal { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
 
-        /* تیتر بخش‌ها */
-        .section-title {
-            font-size: 16px;
-            font-weight: bold;
-            margin-bottom: 15px;
-            display: flex;
-            align-items: center;
-        }
-        .section-title::before {
-            content: '';
-            display: inline-block;
-            width: 4px;
-            height: 18px;
-            background: var(--primary);
-            margin-left: 8px;
-            border-radius: 2px;
-        }
-
-        /* اسلایدر */
+        /* اسلایدرهای عمومی */
         .slider-container { margin-bottom: 30px; }
-        .slider-track {
-            display: flex;
-            overflow-x: auto;
-            scroll-snap-type: x mandatory;
-            gap: 15px;
-            padding-bottom: 10px;
-            scrollbar-width: none;
-        }
+        .slider-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 15px; padding-bottom: 10px; scrollbar-width: none; }
         .slider-track::-webkit-scrollbar { display: none; }
         
         .slide-card {
-            flex: 0 0 100%;
-            scroll-snap-align: start;
-            background: var(--card-bg);
-            border-radius: var(--border-radius);
-            padding: 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            flex: 0 0 100%; scroll-snap-align: start; background: var(--card-bg); border-radius: var(--border-radius);
+            padding: 20px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 8px rgba(0,0,0,0.04);
         }
         .slide-info h3 { font-size: 15px; margin-bottom: 5px; }
         .slide-info .game-name { font-size: 12px; color: var(--text-muted); margin-bottom: 10px;}
@@ -131,40 +82,34 @@
 
         /* کارت‌های محصول */
         .product-card {
-            background: var(--card-bg);
-            border-radius: var(--border-radius);
-            padding: 15px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 15px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            background: var(--card-bg); border-radius: var(--border-radius); padding: 15px; display: flex;
+            justify-content: space-between; align-items: center; margin-bottom: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.04);
         }
         .product-info h3 { font-size: 14px; margin-bottom: 5px; }
         .product-info .game-name { font-size: 12px; color: var(--text-muted); }
         .product-info .price { font-size: 14px; font-weight: bold; color: var(--green); margin-top: 8px; }
-        .btn-buy { background: var(--green); color: white; border: none; padding: 8px 15px; border-radius: 8px; cursor: pointer; font-weight: bold; font-family: inherit;}
+        .btn-buy { background: var(--green); color: white; border: none; padding: 8px 15px; border-radius: 8px; cursor: pointer; font-weight: bold; font-family: inherit; transition: 0.2s;}
         .btn-buy:hover { background: #16a34a; }
 
-        /* بنرهای بزرگ */
         .big-banner {
-            width: 100%;
-            border-radius: var(--border-radius);
-            margin-bottom: 25px;
-            padding: 40px 20px;
-            text-align: center;
-            color: white;
-            background: linear-gradient(45deg, #1e3a8a, #3b82f6);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            width: 100%; border-radius: var(--border-radius); margin-bottom: 25px; padding: 40px 20px;
+            text-align: center; color: white; background: linear-gradient(45deg, #1e3a8a, #3b82f6); box-shadow: 0 4px 12px rgba(0,0,0,0.15);
         }
         .big-banner h2 { font-size: 22px; margin-bottom: 10px; }
 
-        /* بخش وبلاگ */
-        .blog-card { background: var(--card-bg); border-radius: var(--border-radius); padding: 15px; display: flex; gap: 15px; margin-bottom: 30px; }
-        .blog-icon { width: 80px; height: 80px; border-radius: 8px; background: #333; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 12px; flex-shrink: 0;}
-        .blog-content h4 { font-size: 14px; margin-bottom: 5px; }
-        .blog-content p { font-size: 12px; color: var(--text-muted); line-height: 1.8; }
-        .blog-btn { display: inline-block; margin-top: 10px; font-size: 12px; color: var(--primary); border: 1px solid var(--primary); padding: 4px 10px; border-radius: 6px; }
+        /* ---------- بخش وبلاگ (اسلایدر) ---------- */
+        .blog-card {
+            background: var(--card-bg); border-radius: var(--border-radius); padding: 15px; display: flex;
+            gap: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); height: 100%; align-items: stretch;
+        }
+        .blog-icon { 
+            width: 90px; border-radius: 8px; display: flex; align-items: center; justify-content: center; 
+            color: white; font-weight: bold; font-size: 13px; flex-shrink: 0; text-align: center; padding: 10px;
+        }
+        .blog-content { display: flex; flex-direction: column; justify-content: space-between; }
+        .blog-content h4 { font-size: 14px; margin-bottom: 5px; line-height: 1.4; }
+        .blog-content p { font-size: 12px; color: var(--text-muted); line-height: 1.8; margin-bottom: 10px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+        .blog-btn { display: inline-block; font-size: 12px; color: var(--primary); border: 1px solid var(--primary); padding: 4px 10px; border-radius: 6px; width: fit-content; }
 
         /* سوالات متداول */
         .faq-item { background: var(--card-bg); border-radius: var(--border-radius); margin-bottom: 10px; border: 1px solid #eaeaea; overflow: hidden; }
@@ -172,18 +117,45 @@
         .faq-item summary::-webkit-details-marker { display: none; }
         .faq-item summary::after { content: '+'; color: var(--primary); font-size: 18px; font-weight: normal; transition: 0.3s; }
         .faq-item[open] summary::after { content: '-'; transform: rotate(180deg); }
-        .faq-content { padding: 0 15px 15px; font-size: 12.5px; color: var(--text-muted); line-height: 1.8; }
+        .faq-content { padding: 0 15px 15px; font-size: 12.5px; color: var(--text-muted); line-height: 1.8; text-align: justify; }
 
-        /* درباره ما */
-        .about-text { background: var(--card-bg); padding: 15px; border-radius: var(--border-radius); font-size: 12px; color: var(--text-muted); text-align: justify; margin-bottom: 30px; line-height: 2; }
+        .about-text { background: var(--card-bg); padding: 20px; border-radius: var(--border-radius); font-size: 13px; color: var(--text-muted); text-align: justify; margin-bottom: 30px; line-height: 2; }
+        .about-text p { margin-bottom: 10px; }
+
+        /* ---------- صفحه سبد خرید ---------- */
+        .cart-layout { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; }
+        @media (max-width: 768px) { .cart-layout { grid-template-columns: 1fr; } }
+        .cart-items-box { background: var(--card-bg); border-radius: var(--border-radius); padding: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+        .cart-item-row { display: flex; gap: 15px; align-items: center; padding: 15px 0; border-bottom: 1px solid #eaeaea; }
+        .cart-item-row:last-child { border-bottom: none; }
+        .cart-item-icon { width: 70px; height: 70px; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 12px; flex-shrink: 0; text-align: center; padding: 5px;}
+        .cart-item-info { flex: 1; }
+        .cart-item-info h4 { font-size: 14px; margin-bottom: 5px; }
+        .cart-item-info .game-id { font-size: 12px; color: var(--text-muted); margin-bottom: 5px;}
+        .cart-item-info .item-price { color: var(--green); font-weight: bold; font-size: 14px; }
+        .cart-item-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+        .qty-controls { display: flex; align-items: center; gap: 10px; background: #f0f0f0; padding: 4px 8px; border-radius: 8px; }
+        .qty-controls button { background: white; border: 1px solid #ddd; width: 25px; height: 25px; border-radius: 6px; cursor: pointer; font-weight: bold; }
+        .btn-remove { color: var(--red); background: none; border: none; cursor: pointer; font-size: 12px; }
+        .cart-summary-box { background: var(--card-bg); border-radius: var(--border-radius); padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); height: fit-content; position: sticky; top: 80px;}
+        .summary-row { display: flex; justify-content: space-between; margin-bottom: 15px; font-size: 13px; color: var(--text-muted); }
+        .summary-total { display: flex; justify-content: space-between; margin-top: 20px; padding-top: 15px; border-top: 1px dashed #ddd; font-weight: bold; font-size: 16px; color: var(--text); }
+        .btn-checkout { width: 100%; background: var(--green); color: white; border: none; padding: 12px; border-radius: 8px; font-size: 15px; font-weight: bold; cursor: pointer; margin-top: 20px; font-family: inherit;}
+        .empty-cart-msg { text-align: center; padding: 40px 20px; color: var(--text-muted); }
+
+        /* ---------- صفحه ورود / ثبت نام ---------- */
+        .auth-container { max-width: 400px; margin: 40px auto; background: var(--card-bg); border-radius: var(--border-radius); padding: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); text-align: center; }
+        .auth-logo { font-size: 24px; font-weight: bold; color: var(--primary); margin-bottom: 10px; }
+        .auth-container p { font-size: 13px; color: var(--text-muted); margin-bottom: 20px; }
+        .auth-input { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; margin-bottom: 15px; font-family: inherit; font-size: 14px; }
+        .auth-input:focus { outline: none; border-color: var(--primary); }
+        .btn-auth { width: 100%; background: var(--primary); color: white; border: none; padding: 12px; border-radius: 8px; font-size: 15px; font-weight: bold; cursor: pointer; font-family: inherit; margin-bottom: 15px;}
+        .auth-switch { font-size: 13px; color: var(--primary); cursor: pointer; }
 
         /* فوتر */
         footer { background: var(--card-bg); border-top: 1px solid #eaeaea; padding: 30px 20px; font-size: 12px; }
-        .footer-grid { max-width: 800px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-        @media (max-width: 600px) {
-            .footer-grid { grid-template-columns: 1fr 1fr; }
-            .footer-col:nth-child(3) { grid-column: span 2; text-align: center; margin-top: 20px; border-top: 1px dashed #eaeaea; padding-top: 20px;}
-        }
+        .footer-grid { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        @media (max-width: 600px) { .footer-grid { grid-template-columns: 1fr 1fr; } .footer-col:nth-child(3) { grid-column: span 2; text-align: center; margin-top: 20px; border-top: 1px dashed #eaeaea; padding-top: 20px;} }
         .footer-col h4 { font-size: 13px; margin-bottom: 15px; color: var(--primary); }
         .footer-col ul { list-style: none; }
         .footer-col ul li { margin-bottom: 10px; }
@@ -192,169 +164,297 @@
         .trust-badges { display: flex; justify-content: center; gap: 15px; margin-top: 30px; padding-top: 20px; border-top: 1px dashed #eaeaea; }
         .badge { width: 80px; height: 80px; background: #f8f9fa; border: 1px solid #eaeaea; border-radius: 8px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 10px; color: var(--text-muted); }
 
-        /* ⭐ مودال (پنجره خرید) */
-        .modal-overlay {
-            display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
-            background: rgba(0,0,0,0.6); z-index: 1000; justify-content: center; align-items: center;
-            padding: 20px; backdrop-filter: blur(4px);
-        }
+        /* مودال */
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.6); z-index: 1000; justify-content: center; align-items: center; padding: 20px; backdrop-filter: blur(4px); }
         .modal-overlay.active { display: flex; }
-        .modal-content {
-            background: var(--card-bg); border-radius: 16px; width: 100%; max-width: 400px;
-            padding: 25px; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-            animation: slideUp 0.3s ease;
-        }
+        .modal-content { background: var(--card-bg); border-radius: 16px; width: 100%; max-width: 400px; padding: 25px; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.2); animation: slideUp 0.3s ease; }
         @keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
-        .close-modal {
-            position: absolute; top: 15px; left: 15px; font-size: 20px; cursor: pointer; color: var(--text-muted);
-        }
+        .close-modal { position: absolute; top: 15px; left: 15px; font-size: 20px; cursor: pointer; color: var(--text-muted); }
         .modal-content h2 { font-size: 18px; margin-bottom: 15px; text-align: center; }
         .form-group { margin-bottom: 15px; }
         .form-group label { display: block; font-size: 13px; margin-bottom: 5px; color: var(--text-muted); }
-        .form-group input {
-            width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px;
-            font-family: inherit; font-size: 14px; text-align: left; direction: ltr;
-        }
+        .form-group input { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px; font-family: inherit; font-size: 14px; text-align: left; direction: ltr; }
         .package-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
-        .package-item {
-            border: 1px solid #eaeaea; border-radius: 8px; padding: 12px;
-            display: flex; justify-content: space-between; cursor: pointer; transition: 0.2s;
-        }
+        .package-item { border: 1px solid #eaeaea; border-radius: 8px; padding: 12px; display: flex; justify-content: space-between; cursor: pointer; transition: 0.2s; }
         .package-item:hover { border-color: var(--primary); background: #f0f7ff; }
         .package-item.selected { border-color: var(--primary); background: #f0f7ff; box-shadow: 0 0 0 2px rgba(59,130,246,0.2); }
         .package-item span:last-child { font-weight: bold; color: var(--green); }
-        .btn-submit-buy {
-            width: 100%; background: var(--green); color: white; border: none; padding: 12px;
-            border-radius: 8px; font-size: 15px; font-weight: bold; cursor: pointer; font-family: inherit;
-        }
+        .btn-submit-buy { width: 100%; background: var(--green); color: white; border: none; padding: 12px; border-radius: 8px; font-size: 15px; font-weight: bold; cursor: pointer; font-family: inherit; }
         .btn-submit-buy:hover { background: #16a34a; }
 
-        /* استایل برای پاپ‌آپ هشدار */
-        .toast {
-            position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
-            background: #333; color: white; padding: 12px 24px; border-radius: 30px;
-            font-size: 13px; z-index: 2000; display: none; box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-        }
+        .toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: #333; color: white; padding: 12px 24px; border-radius: 8px; font-size: 13px; z-index: 2000; display: none; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
         .toast.show { display: block; animation: fadeInOut 3s; }
-        @keyframes fadeInOut { 0% { opacity: 0; bottom: 0; } 15% { opacity: 1; bottom: 30px; } 85% { opacity: 1; bottom: 30px; } 100% { opacity: 0; bottom: 0; } }
+        @keyframes fadeInOut { 0% { opacity: 0; top: 0; } 15% { opacity: 1; top: 20px; } 85% { opacity: 1; top: 20px; } 100% { opacity: 0; top: 0; } }
     </style>
 </head>
 <body>
 
 <header>
-    <a href="#" class="logo">ایران گیم</a>
+    <a onclick="showPage('home')" class="logo">ایران گیم</a>
     <div class="search-box">جستجوی محصول...</div>
     <div class="header-actions">
-        <a href="#" class="btn-login">ورود / ثبت‌نام</a>
-        <a href="#" class="btn-cart">🛒 سبد خرید</a>
+        <a onclick="showPage('login')" class="btn-login">ورود / ثبت‌نام</a>
+        <a onclick="showPage('cart')" class="btn-cart">🛒 سبد خرید <span class="cart-count" id="cartCount">۰</span></a>
     </div>
 </header>
 
 <main>
-    <!-- گرید بازی‌ها -->
-    <div class="game-grid">
-        <div class="game-item bg-ff" onclick="openBuyModal('فری فایر', 'Free Fire')">فری فایر<span>Free Fire</span></div>
-        <div class="game-item bg-cod" onclick="openBuyModal('کالاف دیوتی', 'COD Mobile')">کالاف دیوتی<span>COD Mobile</span></div>
-        <div class="game-item bg-pubg" onclick="openBuyModal('پابجی', 'PUBG Mobile')">پابجی<span>PUBG</span></div>
-        <div class="game-item bg-clash" onclick="openBuyModal('کلش آف کلنز', 'Clash of Clans')">کلش آف کلنز<span>Clash</span></div>
-        <div class="game-item bg-roblox" onclick="openBuyModal('روبلاکس', 'Roblox')">روبلاکس<span>Roblox</span></div>
-        <div class="game-item bg-royal" onclick="openBuyModal('کلش رویال', 'Clash Royale')">کلش رویال<span>Royale</span></div>
-    </div>
+    <!-- ================= صفحه اصلی ================= -->
+    <section id="page-home">
+        <div class="game-grid">
+            <div class="game-item bg-ff" onclick="openBuyModal('فری فایر', 'Free Fire')">فری فایر<span>Free Fire</span></div>
+            <div class="game-item bg-cod" onclick="openBuyModal('کالاف دیوتی', 'COD Mobile')">کالاف دیوتی<span>COD Mobile</span></div>
+            <div class="game-item bg-pubg" onclick="openBuyModal('پابجی', 'PUBG Mobile')">پابجی<span>PUBG</span></div>
+            <div class="game-item bg-clash" onclick="openBuyModal('کلش آف کلنز', 'Clash of Clans')">کلش آف کلنز<span>Clash</span></div>
+            <div class="game-item bg-roblox" onclick="openBuyModal('روبلاکس', 'Roblox')">روبلاکس<span>Roblox</span></div>
+            <div class="game-item bg-royal" onclick="openBuyModal('کلش رویال', 'Clash Royale')">کلش رویال<span>Royale</span></div>
+        </div>
 
-    <!-- اسلایدر جدیدترین‌ها -->
-    <h2 class="section-title">جدید ترین ها</h2>
-    <div class="slider-container">
-        <div class="slider-track">
-            <!-- اسلاید ۱ -->
-            <div class="slide-card">
-                <div class="slide-info">
-                    <h3>خرید استارز تلگرام</h3>
-                    <div class="game-name">بازی: تلگرام</div>
-                    <div class="price">۶۳,۰۰۰ تومان</div>
+        <h2 class="section-title">جدید ترین ها</h2>
+        <div class="slider-container">
+            <div class="slider-track">
+                <div class="slide-card">
+                    <div class="slide-info">
+                        <h3>خرید استارز تلگرام</h3>
+                        <div class="game-name">بازی: تلگرام</div>
+                        <div class="price">۶۳,۰۰۰ تومان</div>
+                    </div>
+                    <div class="slide-icon" style="background: #0088cc;">Telegram</div>
                 </div>
-                <div class="slide-icon" style="background: #0088cc;">Telegram</div>
-            </div>
-            <!-- اسلاید ۲ -->
-            <div class="slide-card">
-                <div class="slide-info">
-                    <h3>خرید ۱۰۰۰ جم فری فایر</h3>
-                    <div class="game-name">بازی: فری فایر</div>
-                    <div class="price">۴۵۰,۰۰۰ تومان</div>
+                <div class="slide-card">
+                    <div class="slide-info">
+                        <h3>خرید ۱۰۰۰ جم فری فایر</h3>
+                        <div class="game-name">بازی: فری فایر</div>
+                        <div class="price">۴۵۰,۰۰۰ تومان</div>
+                    </div>
+                    <div class="slide-icon bg-ff">Free Fire</div>
                 </div>
-                <div class="slide-icon bg-ff">Free Fire</div>
-            </div>
-            <!-- اسلاید ۳ -->
-            <div class="slide-card">
-                <div class="slide-info">
-                    <h3>خرید ۴۰۰ سی‌پی کالاف</h3>
-                    <div class="game-name">بازی: کالاف دیوتی</div>
-                    <div class="price">۱۸۵,۰۰۰ تومان</div>
+                <div class="slide-card">
+                    <div class="slide-info">
+                        <h3>خرید ۴۰۰ سی‌پی کالاف</h3>
+                        <div class="game-name">بازی: کالاف دیوتی</div>
+                        <div class="price">۱۸۵,۰۰۰ تومان</div>
+                    </div>
+                    <div class="slide-icon bg-cod">COD</div>
                 </div>
-                <div class="slide-icon bg-cod">COD</div>
             </div>
         </div>
-    </div>
 
-    <!-- پرفروش‌ترین‌ها -->
-    <h2 class="section-title">پرفروش‌ترین محصولات</h2>
-    
-    <div class="product-card">
-        <div class="product-info">
-            <h3>خرید جم کلش آف کلنز</h3>
-            <div class="game-name">کلش آف کلنز</div>
-            <div class="price">۲۵۰,۰۰۰ تومان</div>
+        <h2 class="section-title">پرفروش‌ترین محصولات</h2>
+        <div class="product-card">
+            <div class="product-info">
+                <h3>خرید جم کلش آف کلنز</h3>
+                <div class="game-name">کلش آف کلنز</div>
+                <div class="price">۲۵۰,۰۰۰ تومان</div>
+            </div>
+            <button class="btn-buy" onclick="openBuyModal('کلش آف کلنز', 'Clash of Clans')">خرید</button>
         </div>
-        <button class="btn-buy" onclick="openBuyModal('کلش آف کلنز', 'Clash of Clans')">خرید</button>
-    </div>
 
-    <div class="product-card">
-        <div class="product-info">
-            <h3>خرید ۴۰۰ سی‌پی کالاف</h3>
-            <div class="game-name">کالاف دیوتی موبایل</div>
-            <div class="price">۱۸۵,۰۰۰ تومان</div>
+        <div class="product-card">
+            <div class="product-info">
+                <h3>خرید ۴۰۰ سی‌پی کالاف</h3>
+                <div class="game-name">کالاف دیوتی موبایل</div>
+                <div class="price">۱۸۵,۰۰۰ تومان</div>
+            </div>
+            <button class="btn-buy" onclick="openBuyModal('کالاف دیوتی', 'COD Mobile')">خرید</button>
         </div>
-        <button class="btn-buy" onclick="openBuyModal('کالاف دیوتی', 'COD Mobile')">خرید</button>
-    </div>
 
-    <div class="big-banner">
-        <h2>خرید Gold Pass کلش آف کلنز</h2>
-        <p>با بهترین قیمت و تحویل فوری در کمتر از ۵ دقیقه</p>
-    </div>
-
-    <!-- وبلاگ -->
-    <div class="blog-card">
-        <div class="blog-icon">Zombie</div>
-        <div class="blog-content">
-            <h4>حمله آشوب در بازی زامبی چیست؟</h4>
-            <p>معمولاً هر از گاهی یک تغییر جدید با نام‌های مختلف برای بازی‌های موبایلی که محبوب هستند، رونمایی می‌شود...</p>
-            <a href="#" class="blog-btn">بیشتر بخوانید</a>
+        <div class="big-banner">
+            <h2>خرید Gold Pass کلش آف کلنز</h2>
+            <p>با بهترین قیمت و تحویل فوری در کمتر از ۵ دقیقه</p>
         </div>
-    </div>
 
-    <!-- سوالات متداول -->
-    <h2 class="section-title">پرسش های پرتکرار</h2>
-    <details class="faq-item">
-        <summary>برای خرید سی‌پی کالاف موبایل (COD) به چه اطلاعاتی نیاز است؟</summary>
-        <div class="faq-content">تنها به <b>آیدی عددی (UID)</b> اکانت اکتیویژن شما نیاز است. حتماً دقت کنید که آیدی را درست وارد کنید.</div>
-    </details>
-    <details class="faq-item">
-        <summary>خرید جم فری فایر (Free Fire) چگونه انجام می‌شود؟</summary>
-        <div class="faq-content">فقط کافیست آیدی بازیکن (Player ID) خود را در سایت وارد کنید. تیم ما بلافاصله جم‌ها را واریز می‌کند. نیازی به رمز عبور نیست.</div>
-    </details>
-    <details class="faq-item">
-        <summary>خرید جم کلش آف کلنز (Clash of Clans) به چه صورتی است؟</summary>
-        <div class="faq-content">برای خرید، به <b>تگ (Tag) بازیکن</b> شما نیاز است (تگی که با # شروع می‌شود).</div>
-    </details>
-    <details class="faq-item">
-        <summary>آیا برای شارژ، باید رمز اکانتم را بدهم؟</summary>
-        <div class="faq-content">به هیچ وجه! شارژ تمام بازی‌ها فقط با آیدی یا تگ بازیکن انجام می‌شود و نیازی به اطلاعات حساس شما نیست.</div>
-    </details>
+        <!-- بخش وبلاگ (اسلایدر مقالات بازی‌ها) -->
+        <h2 class="section-title">مقالات و راهنمای بازی‌ها</h2>
+        <div class="slider-container">
+            <div class="slider-track">
+                
+                <!-- مقاله ۱: فری فایر -->
+                <div class="slide-card" style="display: block; padding: 0; background: transparent; box-shadow: none;">
+                    <div class="blog-card">
+                        <div class="blog-icon bg-ff">Free Fire</div>
+                        <div class="blog-content">
+                            <h4>راهنمای جامع ارتقای رنک در فری فایر</h4>
+                            <p>برای بالا رفتن از رتبه‌های پایین در فری فایر، انتخاب شخصیت مناسب و استفاده از استراتژی‌های بقا بسیار مهم است. در این مقاله ترفندهای حرفه‌ای برای بقا و پیروزی را یاد بگیرید...</p>
+                            <a class="blog-btn">بیشتر بخوانید</a>
+                        </div>
+                    </div>
+                </div>
 
-    <!-- درباره ما -->
-    <h2 class="section-title">درباره ما</h2>
-    <div class="about-text">
-        ایران گیم با سابقه‌ترین فروشگاه اینترنتی ایران در زمینه خرید محصولات درون‌برنامه‌ای بازی‌هاست. این سایت با داشتن بهترین قیمت‌ها و پشتیبانی ۲۴ ساعته، توانسته است رضایت هزاران کاربر را جلب کند. شما می‌توانید انواع جم، سی‌پی، گیفت‌کارت و اکانت‌های بازی را با خیال راحت از این سایت تهیه کنید.
-    </div>
+                <!-- مقاله ۲: کالاف دیوتی -->
+                <div class="slide-card" style="display: block; padding: 0; background: transparent; box-shadow: none;">
+                    <div class="blog-card">
+                        <div class="blog-icon bg-cod">COD Mobile</div>
+                        <div class="blog-content">
+                            <h4>بهترین لوداوت‌ها (Loadouts) برای کالاف دیوتی موبایل</h4>
+                            <p>اسلحه‌های مختلف در کالاف دیوتی نیازمند گان‌اسمیت (Gunsmith) حرفه‌ای هستند. بهترین ترکیب‌بندی‌های اسلحه برای بازی رقابتی و بتل رویال را بشناسید تا در نبردها پیروز شوید...</p>
+                            <a class="blog-btn">بیشتر بخوانید</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- مقاله ۳: پابجی -->
+                <div class="slide-card" style="display: block; padding: 0; background: transparent; box-shadow: none;">
+                    <div class="blog-card">
+                        <div class="blog-icon bg-pubg">PUBG</div>
+                        <div class="blog-content">
+                            <h4>نکات طلایی برای گرفتن Chicken Dinner در پابجی</h4>
+                            <p>بقا در پابجی فقط به تیراندازی نیست، بلکه به انتخاب محل فرود، مدیریت منابع و کنترل ریکویل اسلحه بستگی دارد. این استراتژی‌ها شانس برد شما را چند برابر می‌کند...</p>
+                            <a class="blog-btn">بیشتر بخوانید</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- مقاله ۴: کلش آف کلنز -->
+                <div class="slide-card" style="display: block; padding: 0; background: transparent; box-shadow: none;">
+                    <div class="blog-card">
+                        <div class="blog-icon bg-clash">Clash</div>
+                        <div class="blog-content">
+                            <h4>استراتژی‌های برتر برای حمله در کلش آف کلنز</h4>
+                            <p>انتخاب ارتش مناسب بر اساس تاون هال (Town Hall) و چیدمان پایگاه حریف، کلید موفقیت است. با یادگیری ترکیب نیروهای قدرتمند، در کلن‌وارها همیشه پیروز باشید...</p>
+                            <a class="blog-btn">بیشتر بخوانید</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- مقاله ۵: کلش رویال -->
+                <div class="slide-card" style="display: block; padding: 0; background: transparent; box-shadow: none;">
+                    <div class="blog-card">
+                        <div class="blog-icon bg-royal">Royale</div>
+                        <div class="blog-content">
+                            <h4>چطور در کلش رویال تا رتبه‌های بالا صعود کنیم؟</h4>
+                            <p>مدیریت الکسیر و شناخت سینرژی کارت‌ها مهم‌ترین اصل در کلش رویال است. با ساختن دک‌های متا و یادگیری نحوه کانتر کردن کارت‌های حریف، به لیگ‌های بالا صعود کنید...</p>
+                            <a class="blog-btn">بیشتر بخوانید</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- مقاله ۶: روبلاکس -->
+                <div class="slide-card" style="display: block; padding: 0; background: transparent; box-shadow: none;">
+                    <div class="blog-card">
+                        <div class="blog-icon bg-roblox">Roblox</div>
+                        <div class="blog-content">
+                            <h4>با این ترفندها در روبلاکس حرفه‌ای شوید</h4>
+                            <p>روبلاکس فقط یک بازی نیست، بلکه یک پلتفرم عظیم است. از ساخت آواتارهای خاص تا شرکت در مینی‌گیم‌های محبوب و کسب درآمد از طریق ساخت بازی، همه را اینجا بخوانید...</p>
+                            <a class="blog-btn">بیشتر بخوانید</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- سوالات متداول -->
+        <h2 class="section-title">پرسش های پرتکرار</h2>
+        <details class="faq-item">
+            <summary>برای خرید سی‌پی کالاف موبایل (COD) به چه اطلاعاتی نیاز است؟</summary>
+            <div class="faq-content">تنها به <b>آیدی عددی (UID)</b> اکانت اکتیویژن شما نیاز است. حتماً دقت کنید که آیدی را درست وارد کنید تا سی‌پی‌ها به اکانت اشتباه واریز نشوند.</div>
+        </details>
+        <details class="faq-item">
+            <summary>آیا خرید سی‌پی کالاف باعث بن شدن اکانت می‌شود؟</summary>
+            <div class="faq-content">خیر، اگر از یک منبع معتبر خرید کنید، هیچ مشکلی پیش نمی‌آید. ما سی‌پی را از طریق روش‌های رسمی و قانونی شارژ می‌کنیم و اکانت شما کاملاً امن باقی می‌ماند.</div>
+        </details>
+        <details class="faq-item">
+            <summary>خرید جم فری فایر (Free Fire) چگونه انجام می‌شود؟</summary>
+            <div class="faq-content">فقط کافیست آیدی بازیکن (Player ID) خود را که در تنظیمات بازی قرار دارد، در سایت وارد کنید. تیم ما بلافاصله جم‌ها را به اکانت شما واریز می‌کند. نیازی به دادن رمز عبور یا ورود به اکانت نیست.</div>
+        </details>
+        <details class="faq-item">
+            <summary>برای خرید یوس پابجی (UC PUBG) به چه اطلاعاتی نیاز هست؟</summary>
+            <div class="faq-content">برای خرید یوس (UC) پابجی موبایل، فقط به <b>آیدی عددی (Character ID)</b> شما نیاز داریم. دقت کنید که آیدی اکانت خود را درست در سایت وارد کنید.</div>
+        </details>
+        <details class="faq-item">
+            <summary>خرید روباکس (Robux) روبلاکس چقدر طول می‌کشد؟</summary>
+            <div class="faq-content">تحویل روباکس معمولاً بین ۵ تا ۳۰ دقیقه زمان می‌برد. بسته به روش تحویل، ممکن است زمان‌برتر باشد، اما تیم پشتیبانی ما تا لحظه رسیدن روباکس همراه شماست.</div>
+        </details>
+        <details class="faq-item">
+            <summary>خرید جم کلش آف کلنز (Clash of Clans) به چه صورتی است؟</summary>
+            <div class="faq-content">برای خرید جم کلش آف کلنز، به <b>تگ (Tag) بازیکن</b> شما نیاز است. (تگی که با # شروع می‌شود). ما با استفاده از این تگ، جم را به اکانت شما واریز می‌کنیم.</div>
+        </details>
+        <details class="faq-item">
+            <summary>خرید جم کلش رویال (Clash Royale) چگونه است؟</summary>
+            <div class="faq-content">دقیقاً مانند کلش آف کلنز، برای خرید جم در کلش رویال نیز به <b>تگ بازیکن (#)</b> نیاز داریم. فرایند واریز بسیار سریع و خودکار انجام می‌شود.</div>
+        </details>
+        <details class="faq-item">
+            <summary>آیا برای ورود به بازی و شارژ، باید رمز اکانتم را بدهم؟</summary>
+            <div class="faq-content">به هیچ وجه! ما هرگز رمز عبور اکانت شما را نمی‌خواهیم. شارژ تمام بازی‌ها فقط با آیدی یا تگ بازیکن انجام می‌شود و نیازی به اطلاعات حساس شما نیست.</div>
+        </details>
+        <details class="faq-item">
+            <summary>در صورت مشکل در تحویل سفارش، چطور پیگیری کنم؟</summary>
+            <div class="faq-content">از طریق شماره‌های تماس درج شده در پایین سایت یا پشتیبانی تلگرام در سریع‌ترین زمان پاسخگوی شما هستیم. در صورت عدم تحویل، وجه پرداختی شما طبق قوانین به طور کامل بازگردانده می‌شود.</div>
+        </details>
+        <details class="faq-item">
+            <summary>آیا امکان پرداخت در محل وجود دارد؟</summary>
+            <div class="faq-content">خیر، به دلیل ماهیت محصولات درون‌برنامه‌ای و اینکه تحویل به صورت دیجیتال و آنی انجام می‌شود، پرداخت باید قبل از تحویل از طریق درگاه‌های بانکی معتبر انجام شود.</div>
+        </details>
+        <details class="faq-item">
+            <summary>اگر آیدی بازی را اشتباه وارد کنم چه اتفاقی می‌افتد؟</summary>
+            <div class="faq-content">متأسفانه پس از واریز جم یا سی‌پی، امکان بازگشت آن از طرف بازی وجود ندارد. لطفاً قبل از پرداخت، آیدی خود را با دقت چند بار بررسی کنید. در صورت ثبت اشتباه، با پشتیبانی تماس بگیرید تا قبل از پردازش سفارش، آن را لغو کنیم.</div>
+        </details>
+        <details class="faq-item">
+            <summary>گیفت کارت‌های خریداری شده چه زمانی ارسال می‌شوند؟</summary>
+            <div class="faq-content">گیفت کارت‌های استیم، پلی‌استیشن و ایکس‌باکس معمولاً بین ۱۰ تا ۳۰ دقیقه پس از تایید پرداخت، از طریق پیامک یا ایمیل برای شما ارسال می‌شوند.</div>
+        </details>
+
+        <!-- درباره ما -->
+        <h2 class="section-title">درباره ما</h2>
+        <div class="about-text">
+            <p><b>ایران گیم</b>، پیشگام و یکی از معتبرترین مراجع تخصصی در زمینه فروش محصولات درون‌برنامه‌ای (In-App Purchases) و خدمات گیمینگ در ایران است. ما فعالیت خود را با یک هدف ساده اما بزرگ آغاز کردیم: ایجاد یک محیط امن، سریع و مقرون‌به‌صرفه برای گیمرهایی که می‌خواهند تجربه بازی خود را ارتقا دهند، بدون اینکه نگران کلاهبرداری یا مسدود شدن اکانتشان باشند.</p>
+            <p>در طول سال‌های فعالیت، تیم ایران گیم توانسته است رضایت هزاران کاربر از سراسر کشور را جلب کند. ما به عنوان یک واسطه امین، محصولاتی نظیر سی‌پی کالاف دیوتی موبایل، جم فری فایر، یوس پابجی، روباکس روبلاکس، جم کلش آف کلنز و کلش رویال و همچنین انواع گیفت‌کارت‌های معتبر جهانی (استیم، پلی‌استیشن و ایکس‌باکس) را با بهترین قیمت‌های ممکن و از منابع رسمی و کاملاً قانونی در اختیار شما قرار می‌دهیم.</p>
+            <p>یکی از مهم‌ترین ارزش‌های ما، <b>امنیت اکانت شماست</b>. ما هرگز از شما رمز عبور یا اطلاعات لاگین نمی‌خواهیم. تمامی فرایندهای شارژ تنها با استفاده از آیدی عددی (UID) یا تگ بازیکن (Player Tag) و از طریق سیستم‌های رسمی بازی انجام می‌شود. تیم پشتیبانی ما به صورت ۲۴ ساعته و ۷ روز هفته آماده پاسخگویی به سوالات شماست و در صورت بروز هرگونه مشکل در فرایند تحویل، تضمین بازگشت وجه را ارائه می‌دهد. انتخاب ایران گیم یعنی انتخاب آرامش خاطر در دنیای گیمینگ.</p>
+        </div>
+    </section>
+
+    <!-- ================= صفحه سبد خرید ================= -->
+    <section id="page-cart" class="hidden">
+        <h2 class="section-title">سبد خرید شما</h2>
+        <div class="cart-layout">
+            <div class="cart-items-box" id="cartItemsBox"></div>
+            <div class="cart-summary-box" id="cartSummaryBox">
+                <h3 style="font-size: 15px; margin-bottom: 20px;">فاکتور خرید</h3>
+                <div class="summary-row">
+                    <span>مجموع قیمت کالاها</span>
+                    <span id="subTotalPrice">۰ تومان</span>
+                </div>
+                <div class="summary-row">
+                    <span>هزینه ارسال (تحویل دیجیتال)</span>
+                    <span style="color: var(--green);">رایگان</span>
+                </div>
+                <div class="summary-total">
+                    <span>مبلغ قابل پرداخت</span>
+                    <span id="totalPrice">۰ تومان</span>
+                </div>
+                <button class="btn-checkout" onclick="checkout()">ثبت سفارش و پرداخت</button>
+                <a onclick="showPage('home')" style="display:block; text-align:center; margin-top:15px; font-size:13px; color:var(--primary);">بازگشت به فروشگاه</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= صفحه ورود / ثبت نام ================= -->
+    <section id="page-login" class="hidden">
+        <div class="auth-container" id="loginBox">
+            <div class="auth-logo">ایران گیم</div>
+            <p>به فروشگاه ایران گیم خوش آمدید</p>
+            <form onsubmit="handleLogin(event)">
+                <input type="email" class="auth-input" placeholder="ایمیل یا شماره موبایل" required>
+                <input type="password" class="auth-input" placeholder="رمز عبور" required>
+                <button type="submit" class="btn-auth">ورود به حساب</button>
+            </form>
+            <div class="auth-switch" onclick="toggleAuth('register')">حساب کاربری ندارید؟ ثبت‌نام کنید</div>
+        </div>
+
+        <div class="auth-container hidden" id="registerBox">
+            <div class="auth-logo">ایران گیم</div>
+            <p>ساخت حساب کاربری جدید</p>
+            <form onsubmit="handleRegister(event)">
+                <input type="text" class="auth-input" placeholder="نام و نام خانوادگی" required>
+                <input type="email" class="auth-input" placeholder="ایمیل" required>
+                <input type="text" class="auth-input" placeholder="شماره موبایل" required>
+                <input type="password" class="auth-input" placeholder="رمز عبور (حداقل ۶ کاراکتر)" required minlength="6">
+                <button type="submit" class="btn-auth">ثبت‌نام و ورود</button>
+            </form>
+            <div class="auth-switch" onclick="toggleAuth('login')">قبلاً ثبت‌نام کرده‌اید؟ وارد شوید</div>
+        </div>
+    </section>
 
 </main>
 
@@ -364,7 +464,7 @@
         <div class="footer-col">
             <h4>لینک‌های مهم</h4>
             <ul>
-                <li><a href="#">محله بازی ها</a></li>
+                <li><a onclick="showPage('home')">صفحه اصلی</a></li>
                 <li><a href="#">درباره ما</a></li>
                 <li><a href="tel:09359657646">تماس با ما</a></li>
                 <li><a href="#">سوالات متداول</a></li>
@@ -373,12 +473,12 @@
         <div class="footer-col">
             <h4>جدیدترین بازی ها</h4>
             <ul>
-                <li><a href="#" onclick="openBuyModal('کالاف دیوتی', 'COD Mobile')">خرید سی‌پی کالاف دیوتی</a></li>
-                <li><a href="#" onclick="openBuyModal('کلش آف کلنز', 'Clash of Clans')">خرید جم کلش آف کلنز</a></li>
-                <li><a href="#" onclick="openBuyModal('کلش رویال', 'Clash Royale')">خرید جم کلش رویال</a></li>
-                <li><a href="#" onclick="openBuyModal('فری فایر', 'Free Fire')">خرید جم فری فایر</a></li>
-                <li><a href="#" onclick="openBuyModal('پابجی', 'PUBG')">خرید یوس پابجی</a></li>
-                <li><a href="#" onclick="openBuyModal('روبلاکس', 'Roblox')">خرید روباکس روبلاکس</a></li>
+                <li><a onclick="openBuyModal('کالاف دیوتی', 'COD Mobile')">خرید سی‌پی کالاف دیوتی</a></li>
+                <li><a onclick="openBuyModal('کلش آف کلنز', 'Clash of Clans')">خرید جم کلش آف کلنز</a></li>
+                <li><a onclick="openBuyModal('کلش رویال', 'Clash Royale')">خرید جم کلش رویال</a></li>
+                <li><a onclick="openBuyModal('فری فایر', 'Free Fire')">خرید جم فری فایر</a></li>
+                <li><a onclick="openBuyModal('پابجی', 'PUBG')">خرید یوس پابجی</a></li>
+                <li><a onclick="openBuyModal('روبلاکس', 'Roblox')">خرید روباکس روبلاکس</a></li>
             </ul>
         </div>
         <div class="footer-col">
@@ -397,7 +497,7 @@
     </div>
 </footer>
 
-<!-- ⭐ پنجره خرید (مودال) -->
+<!-- مودال خرید -->
 <div class="modal-overlay" id="buyModal">
     <div class="modal-content">
         <span class="close-modal" onclick="closeBuyModal()">×</span>
@@ -409,57 +509,74 @@
         </div>
 
         <label style="display:block; font-size:13px; margin-bottom:10px; color:var(--text-muted);">انتخاب بسته شارژ:</label>
-        <div class="package-list" id="packageList">
-            <!-- گزینه‌ها با جاوااسکریپت پر میشن -->
-        </div>
+        <div class="package-list" id="packageList"></div>
 
-        <button class="btn-submit-buy" onclick="submitOrder()">پرداخت و ثبت سفارش</button>
+        <button class="btn-submit-buy" onclick="addToCartFromModal()">افزودن به سبد خرید</button>
     </div>
 </div>
 
-<!-- پاپ‌آپ هشدار -->
-<div class="toast" id="toast">در حال انتقال به درگاه پرداخت...</div>
+<div class="toast" id="toast"></div>
 
 <script>
-    // دیتابیس ساده برای بسته‌های هر بازی
     const gamePackages = {
         'Free Fire': [
-            { name: '۱۰۰ جم', price: '۵۲,۰۰۰ تومان' },
-            { name: '۳۱۰ جم', price: '۱۳۸,۰۰۰ تومان' },
-            { name: '۵۲۰ جم', price: '۲۲۰,۰۰۰ تومان' }
+            { name: '۱۰۰ جم', price: 52000 },
+            { name: '۳۱۰ جم', price: 138000 },
+            { name: '۵۲۰ جم', price: 220000 }
         ],
         'COD Mobile': [
-            { name: '۸۰ سی‌پی', price: '۴۵,۰۰۰ تومان' },
-            { name: '۴۰۰ سی‌پی', price: '۱۸۵,۰۰۰ تومان' },
-            { name: '۸۰۰ سی‌پی', price: '۳۵۵,۰۰۰ تومان' }
+            { name: '۸۰ سی‌پی', price: 45000 },
+            { name: '۴۰۰ سی‌پی', price: 185000 },
+            { name: '۸۰۰ سی‌پی', price: 355000 }
         ],
         'PUBG': [
-            { name: '۶۰ یوس', price: '۷۵,۰۰۰ تومان' },
-            { name: '۳۲۵ یوس', price: '۳۶۵,۰۰۰ تومان' }
+            { name: '۶۰ یوس', price: 75000 },
+            { name: '۳۲۵ یوس', price: 365000 }
         ],
         'Clash of Clans': [
-            { name: '۵۰۰ جم', price: '۲۵۰,۰۰۰ تومان' },
-            { name: '۱۲۰۰ جم', price: '۵۵۰,۰۰۰ تومان' },
-            { name: 'Gold Pass', price: '۳۱۰,۰۰۰ تومان' }
+            { name: '۵۰۰ جم', price: 250000 },
+            { name: '۱۲۰۰ جم', price: 550000 },
+            { name: 'Gold Pass', price: 310000 }
         ],
         'Roblox': [
-            { name: '۴۰۰ روباکس', price: '۲۱۰,۰۰۰ تومان' },
-            { name: '۸۰۰ روباکس', price: '۴۰۰,۰۰۰ تومان' }
+            { name: '۴۰۰ روباکس', price: 210000 },
+            { name: '۸۰۰ روباکس', price: 400000 }
         ],
         'Clash Royale': [
-            { name: '۵۰۰ جم', price: '۲۴۵,۰۰۰ تومان' },
-            { name: '۱۲۰۰ جم', price: '۵۴۰,۰۰۰ تومان' }
+            { name: '۵۰۰ جم', price: 245000 },
+            { name: '۱۲۰۰ جم', price: 540000 }
         ]
     };
 
     let currentGame = '';
-    let selectedPackage = '';
+    let selectedPackage = null;
+    let cart = JSON.parse(localStorage.getItem('iranGameCart')) || [];
+
+    function showPage(pageName) {
+        document.querySelectorAll('main > section').forEach(sec => sec.classList.add('hidden'));
+        document.getElementById('page-' + pageName).classList.remove('hidden');
+        window.scrollTo(0, 0);
+
+        if (pageName === 'cart') renderCartPage();
+    }
+
+    function toggleAuth(type) {
+        if(type === 'register') {
+            document.getElementById('loginBox').classList.add('hidden');
+            document.getElementById('registerBox').classList.remove('hidden');
+        } else {
+            document.getElementById('registerBox').classList.add('hidden');
+            document.getElementById('loginBox').classList.remove('hidden');
+        }
+    }
+
+    function handleLogin(e) { e.preventDefault(); showToast('ورود با موفقیت انجام شد (دمو)'); showPage('home'); }
+    function handleRegister(e) { e.preventDefault(); showToast('حساب ساخته شد و وارد شدید (دمو)'); showPage('home'); }
 
     function openBuyModal(gameNameFa, gameNameEn) {
         currentGame = gameNameEn;
         document.getElementById('modalTitle').innerText = 'خرید ' + gameNameFa;
         
-        // تغییر لیبل آیدی بر اساس بازی
         if(gameNameEn === 'Clash of Clans' || gameNameEn === 'Clash Royale') {
             document.getElementById('idLabel').innerText = 'تگ بازیکن (Player Tag)';
             document.getElementById('playerId').placeholder = 'مثلاً: #8YQ2P0L';
@@ -468,7 +585,6 @@
             document.getElementById('playerId').placeholder = 'مثلاً: 12345678';
         }
 
-        // ساخت لیست بسته‌ها
         const listEl = document.getElementById('packageList');
         listEl.innerHTML = '';
         
@@ -478,18 +594,17 @@
             div.className = 'package-item';
             if(index === 0) {
                 div.classList.add('selected');
-                selectedPackage = pkg.name + ' - ' + pkg.price;
+                selectedPackage = pkg;
             }
-            div.innerHTML = `<span>${pkg.name}</span><span>${pkg.price}</span>`;
+            div.innerHTML = `<span>${pkg.name}</span><span>${pkg.price.toLocaleString('fa-IR')} تومان</span>`;
             div.onclick = function() {
                 document.querySelectorAll('.package-item').forEach(el => el.classList.remove('selected'));
                 this.classList.add('selected');
-                selectedPackage = pkg.name + ' - ' + pkg.price;
+                selectedPackage = pkg;
             };
             listEl.appendChild(div);
         });
 
-        // نمایش مودال
         document.getElementById('buyModal').classList.add('active');
     }
 
@@ -498,7 +613,7 @@
         document.getElementById('playerId').value = '';
     }
 
-    function submitOrder() {
+    function addToCartFromModal() {
         const playerId = document.getElementById('playerId').value.trim();
         
         if(!playerId) {
@@ -506,21 +621,114 @@
             return;
         }
 
-        // بستن مودال
-        closeBuyModal();
+        const newItem = {
+            id: Date.now(),
+            game: currentGame,
+            gameName: document.getElementById('modalTitle').innerText.replace('خرید ', ''),
+            packageName: selectedPackage.name,
+            price: selectedPackage.price,
+            playerId: playerId,
+            qty: 1
+        };
 
-        // نمایش پیام موفقیت (دمو)
-        const toast = document.getElementById('toast');
-        toast.innerText = 'سفارش شما ثبت شد! در حال انتقال به درگاه پرداخت...';
-        toast.classList.add('show');
-        
-        setTimeout(() => {
-            toast.classList.remove('show');
-            toast.innerText = '⚠️ این فقط یک نسخه نمایشی است و پرداخت واقعی انجام نشد.';
-            toast.classList.add('show');
-        }, 3000);
+        cart.push(newItem);
+        saveCart();
+        closeBuyModal();
+        showToast('محصول به سبد خرید اضافه شد');
+        showPage('cart');
     }
+
+    function saveCart() {
+        localStorage.setItem('iranGameCart', JSON.stringify(cart));
+        updateCartCount();
+    }
+
+    function updateCartCount() {
+        const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+        document.getElementById('cartCount').innerText = totalQty.toLocaleString('fa-IR');
+    }
+
+    function renderCartPage() {
+        const itemsBox = document.getElementById('cartItemsBox');
+        const summaryBox = document.getElementById('cartSummaryBox');
+
+        if (cart.length === 0) {
+            itemsBox.innerHTML = `<div class="empty-cart-msg"><h3>سبد خرید شما خالی است!</h3><p>می‌توانید از صفحه اصلی محصولی را انتخاب کنید.</p></div>`;
+            summaryBox.style.display = 'none';
+            return;
+        }
+
+        summaryBox.style.display = 'block';
+        itemsBox.innerHTML = '';
+        let totalPrice = 0;
+
+        cart.forEach(item => {
+            totalPrice += item.price * item.qty;
+            
+            let colorClass = 'bg-ff';
+            if(item.game === 'COD Mobile') colorClass = 'bg-cod';
+            if(item.game === 'PUBG') colorClass = 'bg-pubg';
+            if(item.game === 'Clash of Clans') colorClass = 'bg-clash';
+            if(item.game === 'Roblox') colorClass = 'bg-roblox';
+            if(item.game === 'Clash Royale') colorClass = 'bg-royal';
+
+            const row = document.createElement('div');
+            row.className = 'cart-item-row';
+            row.innerHTML = `
+                <div class="cart-item-icon ${colorClass}">${item.game}</div>
+                <div class="cart-item-info">
+                    <h4>${item.gameName} - ${item.packageName}</h4>
+                    <div class="game-id">آیدی: <span dir="ltr">${item.playerId}</span></div>
+                    <div class="item-price">${item.price.toLocaleString('fa-IR')} تومان</div>
+                </div>
+                <div class="cart-item-actions">
+                    <div class="qty-controls">
+                        <button onclick="changeQty(${item.id}, 1)">+</button>
+                        <span>${item.qty}</span>
+                        <button onclick="changeQty(${item.id}, -1)">-</button>
+                    </div>
+                    <button class="btn-remove" onclick="removeFromCart(${item.id})">حذف</button>
+                </div>
+            `;
+            itemsBox.appendChild(row);
+        });
+
+        document.getElementById('subTotalPrice').innerText = totalPrice.toLocaleString('fa-IR') + ' تومان';
+        document.getElementById('totalPrice').innerText = totalPrice.toLocaleString('fa-IR') + ' تومان';
+    }
+
+    function changeQty(id, delta) {
+        const item = cart.find(i => i.id === id);
+        if(item) {
+            item.qty += delta;
+            if(item.qty <= 0) {
+                cart = cart.filter(i => i.id !== id);
+            }
+            saveCart();
+            renderCartPage();
+        }
+    }
+
+    function removeFromCart(id) {
+        cart = cart.filter(i => i.id !== id);
+        saveCart();
+        renderCartPage();
+    }
+
+    function checkout() {
+        showToast('⚠️ این یک دمو است. اتصال به درگاه پرداخت هنوز فعال نیست.');
+    }
+
+    function showToast(msg) {
+        const toast = document.getElementById('toast');
+        toast.innerText = msg;
+        toast.classList.add('show');
+        setTimeout(() => { toast.classList.remove('show'); }, 3000);
+    }
+
+    updateCartCount();
+    showPage('home');
 </script>
 
 </body>
-                </html>
+    </html>
