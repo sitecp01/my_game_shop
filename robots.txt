@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sitecp01.github.io/my_game_shop/sitemap.xml
