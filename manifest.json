@@ -1,0 +1,26 @@
+{
+  "name": "ایران گیم",
+  "short_name": "ایران گیم",
+  "description": "پلتفرم جامع گیمینگ",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f6f8",
+  "theme_color": "#3b82f6",
+  "icons": [
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADAAgMAAAAvsoSUAAAADFBMVEU7gvb///8AAAAAAACfv5WBAAABvklEQVR42u1YO27DMAx9EuRdQ3sfHcFDfcpkyBF0n2TQbgHsELSRJdJW7LYoAr5NEB+/j4JhQKFQKBQKhUKhUCgUIszy+B5ak9PiZDft8SETTGCTGEXCG5/2IBH4AABGgeCkzjiB4HtaWRKC2PzAEow8Lc8SnExwLMF36cH2lFDe2Z4Syuj2WbXanprLywMRfN/aHIgQVu1CZ4TTSgQOMy5rUgfoDEzFOSGLEdhBR1Ddw/1d4gZNAKJE8OuOXUMInS/k7hqM5DZUGdgecZc1lobz5a6Gx5McopFS8oJbV7dpvegBI3CNAPoWE5gAWqZlN8eQ73oy3XNIS3nsHdzKKxaBVCR94BH4bwS3+iL5Qjyl5TDVr8aulPxSBtsEB/NcBBPenuzS8hPnFSa9HLGZfi2ljJ5VfbEFom3L+Nc1xC1Dkl/v+fG5MIw/l1JqNFApJh+NkJuGV+NJFYE4o5IcD2spMoUWDaCGkJgmFezcEDK4mVPjxtZXxGr04cbWV5ndZGKkkZgSvvmZIWRWtlS7sdUV8YsWObVeAOBWE273L2SOMAOgZpEofvlqpXEGzq0WrsBV/zsoFAqFQqEAAHwCu8tdtkOf770AAAAASUVORK5CYII=",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADAAgMAAAAvsoSUAAAADFBMVEU7gvb///8AAAAAAACfv5WBAAABvklEQVR42u1YO27DMAx9EuRdQ3sfHcFDfcpkyBF0n2TQbgHsELSRJdJW7LYoAr5NEB+/j4JhQKFQKBQKhUKhUCgUIszy+B5ak9PiZDft8SETTGCTGEXCG5/2IBH4AABGgeCkzjiB4HtaWRKC2PzAEow8Lc8SnExwLMF36cH2lFDe2Z4Syuj2WbXanprLywMRfN/aHIgQVu1CZ4TTSgQOMy5rUgfoDEzFOSGLEdhBR1Ddw/1d4gZNAKJE8OuOXUMInS/k7hqM5DZUGdgecZc1lobz5a6Gx5McopFS8oJbV7dpvegBI3CNAPoWE5gAWqZlN8eQ73oy3XNIS3nsHdzKKxaBVCR94BH4bwS3+iL5Qjyl5TDVr8aulPxSBtsEB/NcBBPenuzS8hPnFSa9HLGZfi2ljJ5VfbEFom3L+Nc1xC1Dkl/v+fG5MIw/l1JqNFApJh+NkJuGV+NJFYE4o5IcD2spMoUWDaCGkJgmFezcEDK4mVPjxtZXxGr04cbWV5ndZGKkkZgSvvmZIWRWtlS7sdUV8YsWObVeAOBWE273L2SOMAOgZpEofvlqpXEGzq0WrsBV/zsoFAqFQqEAAHwCu8tdtkOf770AAAAASUVORK5CYII=",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
