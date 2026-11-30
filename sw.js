@@ -1,4 +1,4 @@
-const CACHE = 'iranGame-v2';
+const CACHE = 'iranGame-v3';
 const SHELL = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', e => {
