@@ -1924,6 +1924,122 @@ document.querySelectorAll('.blog-btn').forEach(btn => {
     btn.onclick = () => showToast('صفحه مقالات به زودی راه‌اندازی می‌شود.');
 });
 
+    // ================= کد جادویی برای رفع تمام مشکلات =================
+document.addEventListener("DOMContentLoaded", function() {
+    // 1. اصلاح جهت تایمر
+    const timer = document.getElementById('countdown');
+    if(timer) timer.setAttribute('dir', 'ltr');
+
+    // 2. اصلاح عرض اسلایدر برای کشیدن راحت‌تر در گوشی
+    const style = document.createElement('style');
+    style.innerHTML = `
+        .slide-card { flex: 0 0 85% !important; }
+        .slider-track { -webkit-overflow-scrolling: touch !important; touch-action: pan-x !important; }
+    `;
+    document.head.appendChild(style);
+
+    // 3. اصلاح اسلایدر "جدیدترین ها" (اضافه کردن خرید و ۲ آیتم جدید)
+    const sliders = document.querySelectorAll('.slider-track');
+    if(sliders.length > 0) {
+        sliders[0].innerHTML = `
+            <div class="slide-card">
+                <div class="slide-info">
+                    <h3>خرید استارز تلگرام</h3>
+                    <div class="game-name" style="font-size:12px; color:var(--text-muted);">بازی: تلگرام</div>
+                    <div class="price" style="color:var(--green); font-weight:bold; margin-top:5px;">۶۳,۰۰۰ تومان</div>
+                    <button class="btn-buy" style="margin-top:10px; width:100%;" onclick="openBuyModal('تلگرام', 'Telegram')">خرید</button>
+                </div>
+                <div class="slide-icon" style="background: #0088cc;">Telegram</div>
+            </div>
+            <div class="slide-card">
+                <div class="slide-info">
+                    <h3>خرید ۱۰۶۰ جم فری فایر</h3>
+                    <div class="game-name" style="font-size:12px; color:var(--text-muted);">بازی: فری فایر</div>
+                    <div class="price" id="sliderFFPrice" style="color:var(--green); font-weight:bold; margin-top:5px;">۳,۱۷۹,۰۰۰ تومان</div>
+                    <button class="btn-buy" style="margin-top:10px; width:100%;" onclick="openBuyModal('فری فایر', 'Free Fire')">خرید</button>
+                </div>
+                <div class="slide-icon" style="background: #ff9900;">Free Fire</div>
+            </div>
+            <div class="slide-card">
+                <div class="slide-info">
+                    <h3>خرید ۶۰ یوسی پابجی</h3>
+                    <div class="game-name" style="font-size:12px; color:var(--text-muted);">بازی: پابجی موبایل</div>
+                    <div class="price" style="color:var(--green); font-weight:bold; margin-top:5px;">۳۲۷,۴۰۰ تومان</div>
+                    <button class="btn-buy" style="margin-top:10px; width:100%;" onclick="openBuyModal('پابجی موبایل', 'PUBG Mobile')">خرید</button>
+                </div>
+                <div class="slide-icon" style="background: #f59e0b;">PUBG</div>
+            </div>
+            <div class="slide-card">
+                <div class="slide-info">
+                    <h3>خرید گلد پس کلش</h3>
+                    <div class="game-name" style="font-size:12px; color:var(--text-muted);">بازی: کلش آف کلنز</div>
+                    <div class="price" style="color:var(--green); font-weight:bold; margin-top:5px;">۲,۲۲۵,۹۰۰ تومان</div>
+                    <button class="btn-buy" style="margin-top:10px; width:100%;" onclick="openBuyModal('کلش آف کلنز', 'Clash of Clans')">خرید</button>
+                </div>
+                <div class="slide-icon" style="background: #22c55e;">Clash</div>
+            </div>
+        `;
+    }
+
+    // 4. فعال کردن دکمه‌های "بیشتر بخوانید" مقالات
+    document.querySelectorAll('.blog-btn').forEach(btn => {
+        btn.onclick = () => showToast('صفحه کامل مقالات به زودی راه‌اندازی می‌شود! 📝');
+    });
+
+    // 5. رفع مشکل بسته نشدن مودال خرید و سبد
+    window.addToCartFromModal = function() {
+        if (!selectedPackage) {
+            alert('لطفاً یک بسته را انتخاب کنید.');
+            return;
+        }
+        const idInput = document.getElementById('playerId').value.trim();
+        if (!idInput) {
+            alert('لطفاً آیدی بازیکن را وارد کنید.');
+            return;
+        }
+        saveGameId(currentGame, idInput);
+        const p = allProducts.find(x => x.id === selectedPackage);
+        if (p) {
+            const existing = cart.find(item => item.id === p.id && item.playerId === idInput);
+            if (existing) {
+                existing.qty = (existing.qty || 1) + 1;
+            } else {
+                cart.push({ id: p.id, game: p.game, name: p.name, price: finalPrice(p), playerId: idInput, qty: 1 });
+            }
+            localStorage.setItem('iranGameCart', JSON.stringify(cart));
+            const totalQty = cart.reduce((sum, item) => sum + (item.qty || 1), 0);
+            const cartEl = document.getElementById('cartCount');
+            if (cartEl) cartEl.innerText = totalQty.toLocaleString('fa-IR');
+            showToast('محصول به سبد خرید اضافه شد!');
+            document.getElementById('buyModal').classList.remove('active');
+            document.getElementById('playerId').value = '';
+        }
+    };
+
+    // 6. رفع مشکل منوی پایین (محصولات)
+    window.goTo = function(id) {
+        const el = document.getElementById(id);
+        if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+            if (typeof showPage === 'function') showPage('home');
+            setTimeout(() => {
+                const target = document.getElementById(id);
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 100);
+        }
+    };
+
+    // 7. رفع مشکل تب‌های پنل ادمین
+    window.switchAdminTab = function(tabId, el) {
+        document.querySelectorAll('#page-admin .dashboard-tabs .dash-tab').forEach(t => t.classList.remove('active'));
+        if(el) el.classList.add('active');
+        document.querySelectorAll('#page-admin .dash-content').forEach(c => c.classList.add('hidden'));
+        const target = document.getElementById('adminTab-' + tabId);
+        if(target) target.classList.remove('hidden');
+        if (tabId === 'admin-orders' && typeof renderAdminOrders === 'function') renderAdminOrders();
+    };
+});
 </script>
 </body>
 </html>
