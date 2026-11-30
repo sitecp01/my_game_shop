@@ -1522,4 +1522,92 @@
     // ================= سبد خرید و پرداخت =================
     function openBuyModal(gameNameFa, gameNameEn, productId) {
         currentGame = gameNameEn;
-        document.getElementById('mod
+            document.getElementById('modalTitle').innerText = 'خرید ' + gameNameFa;
+        document.getElementById('idLabel').innerText = 'آیدی بازیکن (' + gameNameFa + '):';
+        
+        // پر کردن آیدی ذخیره شده قبلی
+        const savedIds = getSavedIds();
+        const playerIdInput = document.getElementById('playerId');
+        const savedIdHint = document.getElementById('savedIdHint');
+        if (savedIds[gameNameEn]) {
+            playerIdInput.value = savedIds[gameNameEn];
+            savedIdHint.style.display = 'block';
+        } else {
+            playerIdInput.value = '';
+            savedIdHint.style.display = 'none';
+        }
+
+        // نمایش لیست بسته‌ها
+        const list = allProducts.filter(p => p.game === gameNameEn);
+        const packageList = document.getElementById('packageList');
+        packageList.innerHTML = '';
+        selectedPackage = productId ? productId : null;
+
+        const cats = [...new Set(list.map(p => p.cat || ''))];
+        cats.forEach(cat => {
+            if (cat) {
+                const catTitle = document.createElement('div');
+                catTitle.className = 'pkg-cat';
+                catTitle.innerText = cat;
+                packageList.appendChild(catTitle);
+            }
+            
+            list.filter(p => (p.cat || '') === cat).forEach(p => {
+                const div = document.createElement('div');
+                const isOut = p.inStock === false;
+                div.className = 'package-item' + (isOut ? ' out' : '') + (selectedPackage === p.id ? ' selected' : '');
+                
+                if (!isOut) {
+                    div.onclick = () => {
+                        document.querySelectorAll('.package-item').forEach(el => el.classList.remove('selected'));
+                        div.classList.add('selected');
+                        selectedPackage = p.id;
+                    };
+                }
+                div.innerHTML = `<span>${p.name}</span> <b>${fa(finalPrice(p))} تومان</b>`;
+                packageList.appendChild(div);
+            });
+        });
+
+        document.getElementById('buyModal').classList.add('active');
+    }
+
+    function closeBuyModal() {
+        document.getElementById('buyModal').classList.remove('active');
+    }
+
+    function addToCartFromModal() {
+        if (!selectedPackage) {
+            alert('لطفاً یک بسته را انتخاب کنید.');
+            return;
+        }
+        const idInput = document.getElementById('playerId').value.trim();
+        if (!idInput) {
+            alert('لطفاً آیدی بازیکن را وارد کنید.');
+            return;
+        }
+        
+        saveGameId(currentGame, idInput);
+        
+        const p = allProducts.find(x => x.id === selectedPackage);
+        if (p) {
+            const existing = cart.find(item => item.id === p.id && item.playerId === idInput);
+            if (existing) {
+                existing.qty = (existing.qty || 1) + 1;
+            } else {
+                cart.push({ id: p.id, game: p.game, name: p.name, price: finalPrice(p), playerId: idInput, qty: 1 });
+            }
+            localStorage.setItem('iranGameCart', JSON.stringify(cart));
+            
+            const totalQty = cart.reduce((sum, item) => sum + (item.qty || 1), 0);
+            document.getElementById('cartCount').innerText = totalQty.toLocaleString('fa-IR');
+            
+            showToast('محصول به سبد خرید اضافه شد!');
+            closeBuyModal();
+        }
+    }
+
+    // بستن تگ‌های اسکریپت و اچ‌تی‌ام‌ال
+</script>
+</body>
+</html>
