@@ -1840,6 +1840,90 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 
+    // ================= رفع مشکل بسته نشدن مودال سبد خرید =================
+function addToCartFromModal() {
+    if (!selectedPackage) {
+        alert('لطفاً یک بسته را انتخاب کنید.');
+        return;
+    }
+    const idInput = document.getElementById('playerId').value.trim();
+    if (!idInput) {
+        alert('لطفاً آیدی بازیکن را وارد کنید.');
+        return;
+    }
+    
+    saveGameId(currentGame, idInput);
+    
+    const p = allProducts.find(x => x.id === selectedPackage);
+    if (p) {
+        const existing = cart.find(item => item.id === p.id && item.playerId === idInput);
+        if (existing) {
+            existing.qty = (existing.qty || 1) + 1;
+        } else {
+            cart.push({ id: p.id, game: p.game, name: p.name, price: finalPrice(p), playerId: idInput, qty: 1 });
+        }
+        localStorage.setItem('iranGameCart', JSON.stringify(cart));
+        
+        updateCartCount();
+        showToast('محصول به سبد خرید اضافه شد!');
+        
+        // بستن مودال به صورت قطعی
+        document.getElementById('buyModal').classList.remove('active');
+        document.getElementById('playerId').value = ''; // خالی کردن فیلد آیدی
+    }
+}
+
+// ================= رفع مشکل کار نکردن دکمه‌های "بیشتر" =================
+function toggleMore(type) {
+    if (type === 'faq') {
+        const el = document.getElementById('more-faqs');
+        const btn = document.getElementById('btn-faq');
+        if (el.style.display === 'none') {
+            el.style.display = 'block';
+            btn.innerText = '- بستن سوالات -';
+        } else {
+            el.style.display = 'none';
+            btn.innerText = '- سوالات بیشتر -';
+        }
+    } else if (type === 'about') {
+        const el = document.getElementById('more-about');
+        const btn = document.getElementById('btn-about');
+        if (el.style.display === 'none') {
+            el.style.display = 'block';
+            btn.innerText = '- بستن متن -';
+        } else {
+            el.style.display = 'none';
+            btn.innerText = '- ادامه متن درباره ما -';
+        }
+    }
+}
+
+// ================= رفع مشکل قلب‌ها (علاقه‌مندی‌ها) =================
+// این تابع جایگزین تابع قبلی می‌شود تا مطمئن شویم قلب‌ها درست رندر می‌شوند
+function toggleWishP(id) {
+    if(wishP.includes(id)) { 
+        wishP = wishP.filter(x => x !== id); 
+        showToast('بسته از علاقه‌مندی‌ها حذف شد'); 
+    } else { 
+        wishP.push(id); 
+        showToast('بسته به علاقه‌مندی‌ها اضافه شد'); 
+    }
+    localStorage.setItem('iranGameWishP', JSON.stringify(wishP));
+    
+    // رندر مجدد صفحه فعلی برای اعمال تغییرات روی همه قلب‌ها
+    if(currentPage === 'home') {
+        renderProducts();
+    } else if(currentPage === 'game' && currentGameSlug) {
+        renderGamePage(currentGameSlug);
+    }
+    renderWishlist();
+}
+
+// ================= رفع مشکل دکمه "بیشتر بخوانید" مقالات =================
+document.querySelectorAll('.blog-btn').forEach(btn => {
+    btn.onclick = () => showToast('صفحه مقالات به زودی راه‌اندازی می‌شود.');
+});
+
 </script>
 </body>
 </html>
