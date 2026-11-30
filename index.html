@@ -1607,7 +1607,239 @@
         }
     }
 
-    // بستن تگ‌های اسکریپت و اچ‌تی‌ام‌ال
+  
+ // بستن تگ‌های اسکریپت و اچ‌تی‌ام‌ال
+
+    // ================= سیستم جابه‌جایی بین صفحات =================
+function showPage(pageId, noHistory) {
+    // مخفی کردن همه صفحات
+    document.querySelectorAll('main > section').forEach(sec => sec.classList.add('hidden'));
+    
+    // نمایش صفحه انتخاب شده
+    const target = document.getElementById('page-' + pageId);
+    if(target) target.classList.remove('hidden');
+
+    // آپدیت کردن منوی پایین
+    document.querySelectorAll('.bottom-nav-item').forEach(a => a.classList.remove('active'));
+    if (pageId === 'home') document.querySelector('.bottom-nav-item:nth-child(1)').classList.add('active');
+    if (pageId === 'dashboard') document.querySelector('.bottom-nav-item:nth-child(4)').classList.add('active');
+    
+    // اگر به سبد خرید رفتیم، آن را رندر کن
+    if (pageId === 'cart') renderCart();
+    
+    // اسکرول به بالا
+    window.scrollTo(0, 0);
+    
+    // تغییر آدرس در مرورگر
+    if (!noHistory) {
+        history.pushState(null, '', pageId === 'home' ? '#' : '#page-' + pageId);
+    }
+}
+
+// ================= سیستم سبد خرید =================
+function renderCart() {
+    const box = document.getElementById('cartItemsBox');
+    const sumBox = document.getElementById('cartSummaryBox');
+    if (!box) return;
+
+    if (cart.length === 0) {
+        box.innerHTML = '<p style="text-align:center; padding: 30px; color:var(--text-muted);">سبد خرید شما خالی است. 🛒</p>';
+        if(sumBox) sumBox.style.display = 'none';
+        return;
+    }
+
+    if(sumBox) sumBox.style.display = 'block';
+    let subTotal = 0;
+
+    box.innerHTML = cart.map((item, index) => {
+        const itemTotal = item.price * (item.qty || 1);
+        subTotal += itemTotal;
+        return `
+        <div class="cart-item-row">
+            <div style="flex:1;">
+                <h4 style="font-size:14px;">${item.name}</h4>
+                <div style="font-size:11px; color:var(--text-muted); margin-top:4px;">آیدی: <b dir="ltr">${item.playerId}</b></div>
+                <div style="font-size:13px; color:var(--green); font-weight:bold; margin-top:4px;">${fa(itemTotal)} تومان</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px;">
+                <button class="btn-sm btn-delete" onclick="removeFromCart(${index})">حذف</button>
+            </div>
+        </div>`;
+    }).join('');
+
+    document.getElementById('subTotalPrice').innerText = fa(subTotal) + ' تومان';
+    
+    let discountAmount = 0;
+    if (appliedCoupon) {
+        discountAmount = Math.floor(subTotal * (appliedCoupon.percent / 100));
+        document.getElementById('discountRow').style.display = 'flex';
+        document.getElementById('discountPrice').innerText = fa(discountAmount) + ' تومان';
+    } else {
+        document.getElementById('discountRow').style.display = 'none';
+    }
+
+    document.getElementById('totalPrice').innerText = fa(subTotal - discountAmount) + ' تومان';
+}
+
+function removeFromCart(index) {
+    cart.splice(index, 1);
+    localStorage.setItem('iranGameCart', JSON.stringify(cart));
+    updateCartCount();
+    renderCart();
+    showToast('محصول از سبد خرید حذف شد.');
+}
+
+function updateCartCount() {
+    const totalQty = cart.reduce((sum, item) => sum + (item.qty || 1), 0);
+    const el = document.getElementById('cartCount');
+    if (el) el.innerText = totalQty.toLocaleString('fa-IR');
+}
+
+// ================= کد تخفیف و پرداخت =================
+function applyCoupon() {
+    const code = document.getElementById('couponInput').value.trim();
+    if (!code) return;
+    
+    const result = validateCoupon(code);
+    if (result.ok) {
+        appliedCoupon = result.coupon;
+        discountPercent = result.coupon.percent;
+        showToast('کد تخفیف اعمال شد! 🎉');
+        renderCart();
+    } else {
+        showToast(result.msg);
+        appliedCoupon = null;
+        discountPercent = 0;
+        renderCart();
+    }
+}
+
+function checkout() {
+    if (cart.length === 0) return showToast('سبد خرید شما خالی است!');
+    
+    const method = document.querySelector('input[name="payMethod"]:checked').value;
+    
+    // شبیه‌سازی پرداخت موفق
+    showToast('در حال اتصال به درگاه بانکی...');
+    
+    setTimeout(() => {
+        const trackingCode = 'IG-' + Math.random().toString(36).substring(2, 8).toUpperCase();
+        
+        // ذخیره سفارش در تاریخچه
+        let orders = JSON.parse(localStorage.getItem('iranGameOrders')) || [];
+        orders.unshift({
+            code: trackingCode,
+            date: new Date().toLocaleDateString('fa-IR'),
+            total: document.getElementById('totalPrice').innerText,
+            items: [...cart],
+            status: 'در حال پردازش'
+        });
+        localStorage.setItem('iranGameOrders', JSON.stringify(orders));
+
+        // خالی کردن سبد
+        cart = [];
+        localStorage.setItem('iranGameCart', JSON.stringify(cart));
+        updateCartCount();
+        appliedCoupon = null;
+        
+        triggerConfetti();
+        alert(`پرداخت با موفقیت انجام شد!\nکد رهگیری شما: ${trackingCode}`);
+        showPage('dashboard');
+    }, 1500);
+}
+
+// ================= ورود کاربر و پروفایل =================
+function handleLogin(e) {
+    e.preventDefault();
+    const email = e.target.querySelector('input[type="email"]').value;
+    localStorage.setItem('iranGameUser', email);
+    
+    const loginBtn = document.getElementById('loginBtn');
+    if(loginBtn) {
+        loginBtn.innerText = 'پروفایل کاربری';
+        loginBtn.onclick = () => showPage('dashboard');
+        loginBtn.style.background = 'var(--green)';
+        loginBtn.style.color = 'white';
+    }
+    
+    showToast('با موفقیت وارد شدید! خوش آمدید.');
+    showPage('dashboard');
+}
+
+function switchDashTab(tabName, el) {
+    document.querySelectorAll('.dashboard-tabs .dash-tab').forEach(t => t.classList.remove('active'));
+    if(el) el.classList.add('active');
+    
+    document.querySelectorAll('#page-dashboard .dash-content').forEach(c => c.classList.add('hidden'));
+    const target = document.getElementById('dashTab-' + tabName);
+    if(target) target.classList.remove('hidden');
+    
+    if (tabName === 'orders') renderOrders();
+}
+
+function renderOrders() {
+    const list = document.getElementById('ordersList');
+    const orders = JSON.parse(localStorage.getItem('iranGameOrders')) || [];
+    
+    if (orders.length === 0) {
+        list.innerHTML = 'هنوز سفارشی ثبت نکرده‌اید.';
+        return;
+    }
+    
+    list.innerHTML = orders.map(o => `
+        <div class="order-card">
+            <div style="display:flex; justify-content:space-between; font-weight:bold;">
+                <span>کد: ${o.code}</span>
+                <span style="color:var(--green);">${o.total}</span>
+            </div>
+            <div class="order-meta">تاریخ: ${o.date} | تعداد اقلام: ${o.items.length}</div>
+            <div class="order-meta" style="color:var(--primary); margin-top:8px;">وضعیت: ${o.status}</div>
+        </div>
+    `).join('');
+}
+
+function trackOrder() {
+    const code = document.getElementById('trackInput').value.trim().toUpperCase();
+    if (!code) return showToast('کد رهگیری را وارد کنید.');
+    
+    const orders = JSON.parse(localStorage.getItem('iranGameOrders')) || [];
+    const found = orders.find(o => o.code === code);
+    
+    const res = document.getElementById('trackResult');
+    if (found) {
+        res.innerHTML = `<div class="admin-note" style="color:var(--green); border-color:var(--green);">سفارش شما با وضعیت «${found.status}» در حال پیگیری است.</div>`;
+    } else {
+        res.innerHTML = `<div class="admin-note" style="color:var(--red); border-color:var(--red);">سفارشی با این کد یافت نشد.</div>`;
+    }
+}
+
+function accessAdmin() {
+    const pass = prompt('رمز عبور مدیریت را وارد کنید:');
+    if (pass === 'admin') { // رمز عبور پیش‌فرض
+        showPage('admin');
+        renderAdminOrders();
+    } else if (pass !== null) {
+        alert('رمز عبور اشتباه است!');
+    }
+}
+
+// مقداردهی اولیه هنگام لود سایت
+document.addEventListener('DOMContentLoaded', () => {
+    updateCartCount();
+    
+    // چک کردن اینکه کاربر قبلا لاگین کرده یا نه
+    const user = localStorage.getItem('iranGameUser');
+    if (user) {
+        const loginBtn = document.getElementById('loginBtn');
+        if(loginBtn) {
+            loginBtn.innerText = 'پروفایل کاربری';
+            loginBtn.onclick = () => showPage('dashboard');
+            loginBtn.style.background = 'var(--green)';
+            loginBtn.style.color = 'white';
+        }
+    }
+});
+
 </script>
 </body>
 </html>
