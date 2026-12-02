@@ -2128,10 +2128,15 @@ document.addEventListener("DOMContentLoaded", function() {
             location.reload(); // رفرش صفحه
         }
     }
+        // کد جادویی برای آپلود با لینک
+    if (window.location.search.includes('upload=true')) {
+    setTimeout(() => {
+        if(typeof uploadAllProductsToDB === 'function') {
+            uploadAllProductsToDB();
+        }
+    }, 2000);
+}
+
 </script>
-    <!-- دکمه موقت آپلود به دیتابیس -->
-<button onclick="uploadAllProductsToDB()" style="position: fixed; bottom: 100px; right: 20px; z-index: 9999; background: #ef4444; color: white; padding: 15px; border-radius: 50%; border: none; font-weight: bold; box-shadow: 0 4px 10px rgba(0,0,0,0.3);">
-    آپلود
-</button>
 </body>
 </html>
