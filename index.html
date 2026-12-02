@@ -2040,6 +2040,52 @@ document.addEventListener("DOMContentLoaded", function() {
         if (tabId === 'admin-orders' && typeof renderAdminOrders === 'function') renderAdminOrders();
     };
 });
+        <!-- ================= اتصال به دیتابیس Supabase ================= -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        // 1. تنظیمات اتصال (اطلاعات پروژه شما)
+        const supabaseUrl = 'https://einlxuhgruftfvptsoxs.supabase.co';
+        const supabaseKey = 'sb_publishable_3C7sEaSxjm25Jg4LSvU-CQ_Gg-L4IFk';
+        const _supabase = supabase.createClient(supabaseUrl, supabaseKey);
+
+        // 2. تابعی که محصولات را از دیتابیس می‌خواند
+        async function loadProductsFromDB() {
+            try {
+                const { data, error } = await _supabase.from('products').select('*');
+
+                if (error) {
+                    console.error('خطا در دریافت محصولات:', error);
+                    return;
+                }
+
+                if (data && data.length > 0) {
+                    // تبدیل اطلاعات دیتابیس به فرمت سایت
+                    allProducts = data.map(p => ({
+                        id: p.id,
+                        game: p.game,
+                        name: p.name,
+                        price: p.price,
+                        inStock: p.in_stock !== false,
+                        cat: p.category || 'بسته‌ها',
+                        sales: Math.floor(Math.random() * 100)
+                    }));
+
+                    // رندر کردن مجدد محصولات روی صفحه
+                    if (typeof renderProducts === 'function') renderProducts();
+                    if (typeof setSliderPrice === 'function') setSliderPrice();
+                    
+                    console.log('✅ محصولات با موفقیت از دیتابیس ساباپیس لود شدند.');
+                }
+            } catch (err) {
+                console.error('خطای شبکه:', err);
+            }
+        }
+
+        // 3. اجرای دستور بعد از لود شدن سایت
+        document.addEventListener('DOMContentLoaded', () => {
+            // 2 ثانیه صبر می‌کنیم تا سایت بالا بیاید، بعد دیتابیس رو چک می‌کنیم
+            setTimeout(loadProductsFromDB, 2000);
+        });
 </script>
 </body>
 </html>
