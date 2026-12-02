@@ -561,57 +561,21 @@
     </section>
 
     <!-- ================= پنل کاربری ================= -->
-    <section id="page-dashboard" class="hidden">
-        <h2 class="section-title">پنل کاربری</h2>
-        <div class="dashboard-tabs">
-            <div class="dash-tab active" onclick="switchDashTab('orders', this)">سفارش‌های من</div>
-            <div class="dash-tab" onclick="switchDashTab('wallet', this)">کیف پول</div>
-            <div class="dash-tab" onclick="switchDashTab('wishlist', this)">علاقه‌مندی‌ها</div>
-            <div class="dash-tab" onclick="switchDashTab('points', this)">باشگاه مشتریان (امتیاز)</div>
-            <div class="dash-tab" onclick="switchDashTab('referral', this)">معرفی دوستان</div>
-        </div>
-        
-        <div class="dash-content" id="dashTab-orders">
-            <h3>پیگیری سفارش</h3>
-            <div class="track-box">
-                <input type="text" id="trackInput" class="input-field" placeholder="کد رهگیری (مثلا IG-A1B2C3)" dir="ltr" style="margin:0; flex:1;">
-                <button class="btn-primary" style="margin:0;" onclick="trackOrder()">پیگیری</button>
-            </div>
-            <div id="trackResult"></div>
-            <h3 style="margin-top: 20px;">تاریخچه سفارشات</h3>
-            <div id="ordersList" style="margin-top: 15px; font-size: 13px; color: var(--text-muted);">در حال بارگذاری...</div>
-        </div>
-        
-        <div class="dash-content hidden" id="dashTab-wallet">
-            <h3>کیف پول شما</h3>
-            <p style="margin: 15px 0; font-size: 24px; font-weight: bold; color: var(--green);">۱۲۰,۰۰۰ تومان</p>
-            <button class="btn-primary">افزایش موجودی</button>
-        </div>
-
-        <div class="dash-content hidden" id="dashTab-wishlist">
-            <h3>لیست علاقه‌مندی‌ها</h3>
-            <div id="wishlistContainer" style="margin-top: 15px; font-size: 13px; color: var(--text-muted);">در حال بارگذاری...</div>
-        </div>
-
-        <div class="dash-content hidden" id="dashTab-points">
-            <h3>باشگاه مشتریان</h3>
-            <p style="margin: 15px 0; font-size: 14px;">با هر خرید، امتیاز جمع کنید و به تخفیف تبدیل کنید!</p>
-            <div style="background: var(--bg); padding: 20px; border-radius: 8px; text-align: center; border: 1px solid var(--primary);">
-                <span style="font-size: 24px; font-weight: bold; color: var(--primary);">۲۵۰</span>
-                <span style="font-size: 14px;"> امتیاز</span>
-            </div>
-            <button class="btn-primary" onclick="showToast('امتیاز شما به کد تخفیف تبدیل شد!')">تبدیل ۲۰۰ امتیاز به ۲۰,۰۰۰ تومان اعتبار</button>
-        </div>
-
-        <div class="dash-content hidden" id="dashTab-referral">
-            <h3>سیستم معرفی دوستان</h3>
-            <p style="margin: 15px 0; font-size: 13px;">لینک اختصاصی خود را برای دوستان خود ارسال کنید و ۱۰,۰۰۰ تومان اعتبار هدیه بگیرید.</p>
-            <div style="display:flex; gap:10px;">
-                <input type="text" class="input-field" value="https://sitecp01.github.io/my_game_shop/?ref=user123" readonly>
-                <button class="btn-primary" onclick="showToast('لینک کپی شد!')">کپی</button>
-            </div>
-        </div>
-    </section>
+   <section id="page-login" class="hidden">
+    <div style="max-width: 400px; margin: 40px auto; background: var(--card-bg); border-radius: var(--border-radius); padding: 30px; border: 1px solid var(--border-color); text-align: center;">
+        <h2 style="color: var(--primary); margin-bottom: 20px;" id="authTitle">ورود به ایران گیم</h2>
+        <form id="authForm">
+            <input type="email" id="authEmail" class="input-field" placeholder="ایمیل" required dir="ltr">
+            <input type="password" id="authPassword" class="input-field" placeholder="رمز عبور (حداقل ۶ کاراکتر)" required dir="ltr">
+            <button type="submit" class="btn-primary" style="width: 100%;" id="authSubmitBtn">ورود به حساب</button>
+        </form>
+        <p style="margin-top: 15px; font-size: 13px; color: var(--text-muted);">
+            <span id="authToggleText">حساب کاربری ندارید؟</span>
+            <a href="#" id="authToggleLink" style="color: var(--primary); font-weight: bold;">ثبت‌نام کنید</a>
+        </p>
+        <p id="authMessage" style="margin-top: 15px; font-size: 13px; font-weight: bold;"></p>
+    </div>
+   </section>
 
     <!-- ================= پنل ادمین (مدیریت) ================= -->
     <section id="page-admin" class="hidden">
