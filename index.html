@@ -2088,5 +2088,58 @@ document.addEventListener("DOMContentLoaded", function() {
             setTimeout(loadProductsFromDB, 2000);
         });
 </script>
+    <!-- ================= کدهای جدید برای انتقال محصولات و تست اتصال ================= -->
+<script>
+    // 1. تابع تست اتصال به دیتابیس
+    async function testDBConnection() {
+        const { data, error } = await _supabase.from('products').select('*');
+        if (error) {
+            alert('❌ خطا در اتصال به دیتابیس: ' + error.message);
+        } else {
+            alert('✅ اتصال برقرار است. تعداد محصولات در دیتابیس: ' + data.length);
+        }
+    }
+
+    // 2. تابع انتقال همه ۱۲۰ محصول کد به دیتابیس
+    async function uploadAllProductsToDB() {
+        if(!confirm('آیا می‌خواهید تمام محصولات پیش‌فرض سایت را در دیتابیس آپلود کنید؟ (محصولات قبلی دیتابیس پاک می‌شوند)')) return;
+        
+        showToast('در حال آپلود محصولات... لطفا صبر کنید.');
+        
+        // تبدیل فرمت محصولات کد به فرمت دیتابیس
+        const productsToUpload = allProducts.map(p => ({
+            name: p.name,
+            game: p.game,
+            price: p.price,
+            category: p.cat || 'بسته‌ها',
+            in_stock: p.inStock !== false
+        }));
+
+        // پاک کردن دیتابیس فعلی
+        await _supabase.from('products').delete().neq('id', 0);
+
+        // آپلود همه محصولات به صورت یکجا
+        const { error } = await _supabase.from('products').insert(productsToUpload);
+
+        if (error) {
+            alert('❌ خطا در آپلود: ' + error.message);
+        } else {
+            alert('✅ تمام محصولات با موفقیت در دیتابیس ذخیره شدند!');
+            location.reload(); // رفرش صفحه
+        }
+    }
+    
+    // این تابع را طوری تنظیم می‌کنیم که ۳ ثانیه بعد از لود سایت، خودکار اجرا شود تا مطمئن شویم محصولات منتقل شده‌اند
+    // (فقط اگر دیتابیس خالی باشد)
+    document.addEventListener('DOMContentLoaded', async () => {
+        setTimeout(async () => {
+            const { data } = await _supabase.from('products').select('id');
+            if(data && data.length < 10) {
+                // اگر محصولات دیتابیس کم بود، یعنی هنوز آپلود نکردیم
+                uploadAllProductsToDB();
+            }
+        }, 3000);
+    });
+</script>
 </body>
 </html>
