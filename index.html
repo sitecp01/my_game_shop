@@ -2128,18 +2128,6 @@ document.addEventListener("DOMContentLoaded", function() {
             location.reload(); // رفرش صفحه
         }
     }
-    
-    // این تابع را طوری تنظیم می‌کنیم که ۳ ثانیه بعد از لود سایت، خودکار اجرا شود تا مطمئن شویم محصولات منتقل شده‌اند
-    // (فقط اگر دیتابیس خالی باشد)
-    document.addEventListener('DOMContentLoaded', async () => {
-        setTimeout(async () => {
-            const { data } = await _supabase.from('products').select('id');
-            if(data && data.length < 10) {
-                // اگر محصولات دیتابیس کم بود، یعنی هنوز آپلود نکردیم
-                uploadAllProductsToDB();
-            }
-        }, 3000);
-    });
 </script>
 </body>
 </html>
