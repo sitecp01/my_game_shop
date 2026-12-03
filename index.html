@@ -1742,21 +1742,37 @@ function switchDashTab(tabName, el) {
 }
 
 function renderOrders() {
+async function renderOrders() {
     const list = document.getElementById('ordersList');
-    const orders = JSON.parse(localStorage.getItem('iranGameOrders')) || [];
+    if(!list) return;
     
-    if (orders.length === 0) {
+    list.innerHTML = 'در حال دریافت سفارشات...';
+    
+    const { data: { session } } = await _supabase.auth.getSession();
+    if (!session) {
+        list.innerHTML = 'برای مشاهده سفارشات ابتدا وارد شوید.';
+        return;
+    }
+
+    // دریافت سفارشاتِ فقط همین کاربر از دیتابیس
+    const { data: orders, error } = await _supabase
+        .from('orders')
+        .select('*')
+        .eq('user_id', session.user.id)
+        .order('created_at', { ascending: false });
+
+    if (error || !orders || orders.length === 0) {
         list.innerHTML = 'هنوز سفارشی ثبت نکرده‌اید.';
         return;
     }
-    
+
     list.innerHTML = orders.map(o => `
         <div class="order-card">
             <div style="display:flex; justify-content:space-between; font-weight:bold;">
-                <span>کد: ${o.code}</span>
-                <span style="color:var(--green);">${o.total}</span>
+                <span>کد: ${o.tracking_code}</span>
+                <span style="color:var(--green);">${o.total_amount}</span>
             </div>
-            <div class="order-meta">تاریخ: ${o.date} | تعداد اقلام: ${o.items.length}</div>
+            <div class="order-meta">تاریخ: ${new Date(o.created_at).toLocaleDateString('fa-IR')}</div>
             <div class="order-meta" style="color:var(--primary); margin-top:8px;">وضعیت: ${o.status}</div>
         </div>
     `).join('');
