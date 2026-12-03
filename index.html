@@ -1666,38 +1666,50 @@ function applyCoupon() {
     }
 }
 
-function checkout() {
+async function checkout() {
     if (cart.length === 0) return showToast('سبد خرید شما خالی است!');
     
-    const method = document.querySelector('input[name="payMethod"]:checked').value;
+    // چک کردن اینکه کاربر لاگین کرده یا نه
+    const { data: { session } } = await _supabase.auth.getSession();
+    if (!session) {
+        showToast('برای ثبت سفارش، ابتدا وارد حساب کاربری خود شوید.');
+        showPage('login');
+        return;
+    }
+
+    showToast('در حال ثبت سفارش در دیتابیس...');
     
-    // شبیه‌سازی پرداخت موفق
-    showToast('در حال اتصال به درگاه بانکی...');
-    
-    setTimeout(() => {
-        const trackingCode = 'IG-' + Math.random().toString(36).substring(2, 8).toUpperCase();
-        
-        // ذخیره سفارش در تاریخچه
-        let orders = JSON.parse(localStorage.getItem('iranGameOrders')) || [];
-        orders.unshift({
-            code: trackingCode,
-            date: new Date().toLocaleDateString('fa-IR'),
-            total: document.getElementById('totalPrice').innerText,
-            items: [...cart],
+    const trackingCode = 'IG-' + Math.random().toString(36).substring(2, 8).toUpperCase();
+    const totalPriceText = document.getElementById('totalPrice').innerText;
+
+    try {
+        // ثبت سفارش در دیتابیس ساباپیس
+        const { error } = await _supabase.from('orders').insert({
+            user_id: session.user.id,
+            tracking_code: trackingCode,
+            total_amount: totalPriceText,
+            items: cart,
             status: 'در حال پردازش'
         });
-        localStorage.setItem('iranGameOrders', JSON.stringify(orders));
 
-        // خالی کردن سبد
+        if (error) throw error;
+
+        // خالی کردن سبد خرید بعد از موفقیت
         cart = [];
         localStorage.setItem('iranGameCart', JSON.stringify(cart));
         updateCartCount();
         appliedCoupon = null;
         
         triggerConfetti();
-        alert(`پرداخت با موفقیت انجام شد!\nکد رهگیری شما: ${trackingCode}`);
+        alert(`سفارش شما با موفقیت ثبت شد!\nکد رهگیری شما: ${trackingCode}`);
         showPage('dashboard');
-    }, 1500);
+        
+        // آپدیت کردن لیست سفارشات در پروفایل
+        if(typeof renderOrders === 'function') renderOrders(); 
+        
+    } catch (error) {
+        alert('خطا در ثبت سفارش: ' + error.message);
+    }
 }
 
 // ================= ورود کاربر و پروفایل =================
