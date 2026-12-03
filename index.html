@@ -2081,5 +2081,115 @@ document.addEventListener("DOMContentLoaded", function() {
         }
     }
     </script>
+    <!-- ================= سیستم احراز هویت (Auth) ================= -->
+<script>
+    let isLoginMode = true;
+
+    // تغییر بین حالت ورود و ثبت‌نام
+    const toggleLink = document.getElementById('authToggleLink');
+    if(toggleLink) {
+        toggleLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            isLoginMode = !isLoginMode;
+            document.getElementById('authTitle').innerText = isLoginMode ? 'ورود به ایران گیم' : 'ثبت‌نام در ایران گیم';
+            document.getElementById('authSubmitBtn').innerText = isLoginMode ? 'ورود به حساب' : 'ساخت حساب جدید';
+            document.getElementById('authToggleText').innerText = isLoginMode ? 'حساب کاربری ندارید؟' : 'قبلاً ثبت‌نام کرده‌اید؟';
+            document.getElementById('authToggleLink').innerText = isLoginMode ? 'ثبت‌نام کنید' : 'وارد شوید';
+            document.getElementById('authMessage').innerText = '';
+        });
+    }
+
+    // فرم ارسال
+    const authForm = document.getElementById('authForm');
+    if(authForm) {
+        authForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('authEmail').value;
+            const password = document.getElementById('authPassword').value;
+            const msgEl = document.getElementById('authMessage');
+            const btn = document.getElementById('authSubmitBtn');
+
+            msgEl.innerText = '';
+            btn.innerText = 'لطفا صبر کنید...';
+            btn.disabled = true;
+
+            // 1. چک کردن طول رمز عبور (حداقل ۸ کاراکتر)
+            if (password.length < 8) {
+                msgEl.style.color = 'var(--red)';
+                msgEl.innerText = '❌ رمز عبور باید حداقل ۸ کاراکتر باشد.';
+                btn.innerText = isLoginMode ? 'ورود به حساب' : 'ساخت حساب جدید';
+                btn.disabled = false;
+                return;
+            }
+
+            // 2. چک کردن دامنه ایمیل
+            const allowedDomains = ['gmail.com', 'yahoo.com', 'outlook.com', 'hotmail.com', 'icloud.com'];
+            const emailDomain = email.split('@')[1];
+            if (!allowedDomains.includes(emailDomain)) {
+                msgEl.style.color = 'var(--red)';
+                msgEl.innerText = '❌ لطفاً از یک ایمیل معتبر (مثل Gmail) استفاده کنید.';
+                btn.innerText = isLoginMode ? 'ورود به حساب' : 'ساخت حساب جدید';
+                btn.disabled = false;
+                return;
+            }
+
+            // 3. اتصال به ساباپیس
+            try {
+                if (isLoginMode) {
+                    const { data, error } = await _supabase.auth.signInWithPassword({ email, password });
+                    if (error) throw error;
+                    msgEl.style.color = 'var(--green)';
+                    msgEl.innerText = '✅ با موفقیت وارد شدید!';
+                    setTimeout(() => { updateLoginUI(data.user); showPage('dashboard'); }, 1000);
+                } else {
+                    const { data, error } = await _supabase.auth.signUp({ email, password });
+                    if (error) throw error;
+                    msgEl.style.color = 'var(--green)';
+                    msgEl.innerText = '✅ ثبت‌نام موفق! حالا می‌توانید وارد شوید.';
+                    isLoginMode = true;
+                    document.getElementById('authTitle').innerText = 'ورود به ایران گیم';
+                    document.getElementById('authSubmitBtn').innerText = 'ورود به حساب';
+                    document.getElementById('authToggleText').innerText = 'حساب کاربری ندارید؟';
+                    document.getElementById('authToggleLink').innerText = 'ثبت‌نام کنید';
+                }
+            } catch (error) {
+                msgEl.style.color = 'var(--red)';
+                if(error.message.includes('Invalid login credentials')) msgEl.innerText = '❌ ایمیل یا رمز عبور اشتباه است.';
+                else if(error.message.includes('already registered')) msgEl.innerText = '❌ این ایمیل قبلاً ثبت‌نام کرده است.';
+                else msgEl.innerText = '❌ خطا: ' + error.message;
+            } finally {
+                if (msgEl.style.color !== 'var(--green)') {
+                    btn.innerText = isLoginMode ? 'ورود به حساب' : 'ساخت حساب جدید';
+                }
+                btn.disabled = false;
+            }
+        });
+    }
+
+    // آپدیت UI
+    function updateLoginUI(user) {
+        const loginBtn = document.getElementById('loginBtn');
+        if (loginBtn) {
+            if (user) {
+                loginBtn.innerText = 'پروفایل کاربری';
+                loginBtn.onclick = () => showPage('dashboard');
+                loginBtn.style.background = 'var(--green)';
+                loginBtn.style.color = 'white';
+            } else {
+                loginBtn.innerText = 'ورود / ثبت‌نام';
+                loginBtn.onclick = () => showPage('login');
+                loginBtn.style.background = 'transparent';
+                loginBtn.style.color = 'var(--primary)';
+            }
+        }
+    }
+
+    // چک کردن سشن
+    if(typeof _supabase !== 'undefined') {
+        _supabase.auth.getSession().then(({ data: { session } }) => {
+            updateLoginUI(session ? session.user : null);
+        });
+    }
+</script>
 </body>
 </html>
