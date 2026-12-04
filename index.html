@@ -1666,441 +1666,7 @@ function applyCoupon() {
     }
 }
 
-    <!-- ================= کدهای یکپارچه بک‌اند ================= -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script>
-        // 1. اتصال به ساباپیس
-        const supabaseUrl = 'https://einlxuhgruftfvptsoxs.supabase.co';
-        const supabaseKey = 'sb_publishable_3C7sEaSxjm25Jg4LSvU-CQ_Gg-L4IFk';
-        const _supabase = supabase.createClient(supabaseUrl, supabaseKey);
-
-        // 2. سیستم لاگین و ثبت‌نام
-        let isLoginMode = true;
-        document.addEventListener('DOMContentLoaded', () => {
-            const toggleLink = document.getElementById('authToggleLink');
-            const authForm = document.getElementById('authForm');
-
-            if (toggleLink) {
-                toggleLink.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    isLoginMode = !isLoginMode;
-                    document.getElementById('authTitle').innerText = isLoginMode ? 'ورود به ایران گیم' : 'ثبت‌نام در ایران گیم';
-                    document.getElementById('authSubmitBtn').innerText = isLoginMode ? 'ورود به حساب' : 'ساخت حساب جدید';
-                    document.getElementById('authToggleText').innerText = isLoginMode ? 'حساب کاربری ندارید؟' : 'قبلاً ثبت‌نام کرده‌اید؟';
-                    document.getElementById('authToggleLink').innerText = isLoginMode ? 'ثبت‌نام کنید' : 'وارد شوید';
-                    document.getElementById('authMessage').innerText = '';
-                });
-            }
-
-            if (authForm) {
-                authForm.addEventListener('submit', async (e) => {
-                    e.preventDefault();
-                    const email = document.getElementById('authEmail').value;
-                    const password = document.getElementById('authPassword').value;
-                    const msgEl = document.getElementById('authMessage');
-                    const btn = document.getElementById('authSubmitBtn');
-
-                    msgEl.innerText = ''; btn.innerText = 'صبر کنید...'; btn.disabled = true;
-
-                    if (password.length < 8) {
-                        msgEl.style.color = 'var(--red)'; msgEl.innerText = '❌ رمز عبور باید حداقل ۸ کاراکتر باشد.';
-                        btn.innerText = isLoginMode ? 'ورود' : 'ثبت‌نام'; btn.disabled = false; return;
-                    }
-
-                    try {
-                        if (isLoginMode) {
-                            const { data, error } = await _supabase.auth.signInWithPassword({ email, password });
-                            if (error) throw error;
-                            msgEl.style.color = 'var(--green)'; msgEl.innerText = '✅ با موفقیت وارد شدید!';
-                            setTimeout(() => { updateLoginUI(data.user); showPage('dashboard'); }, 1000);
-                        } else {
-                            const { data, error } = await _supabase.auth.signUp({ email, password });
-                            if (error) throw error;
-                            msgEl.style.color = 'var(--green)'; msgEl.innerText = '✅ ثبت‌نام موفق! حالا وارد شوید.';
-                            isLoginMode = true; document.getElementById('authTitle').innerText = 'ورود به ایران گیم';
-                            document.getElementById('authSubmitBtn').innerText = 'ورود به حساب';
-                        }
-                    } catch (error) {
-                        msgEl.style.color = 'var(--red)';
-                        msgEl.innerText = error.message.includes('Invalid login') ? '❌ ایمیل یا رمز اشتباه است.' : '❌ خطا: ' + error.message;
-                    } finally {
-                        if (msgEl.style.color !== 'var(--green)') btn.innerText = isLoginMode ? 'ورود' : 'ثبت‌نام';
-                        btn.disabled = false;
-                    }
-                });
-            }
-
-            _supabase.auth.getSession().then(({ data: { session } }) => {
-                updateLoginUI(session ? session.user : null);
-            });
-        });
-
-        function updateLoginUI(user) {
-            const loginBtn = document.getElementById('loginBtn');
-            if (loginBtn) {
-                if (user) {
-                    loginBtn.innerText = 'پروفایل کاربری'; loginBtn.onclick = () => showPage('dashboard');
-                    loginBtn.style.background = 'var(--green)'; loginBtn.style.color = 'white';
-                } else {
-                    loginBtn.innerText = 'ورود / ثبت‌نام'; loginBtn.onclick = () => showPage('login');
-                    loginBtn.style.background = 'transparent'; loginBtn.style.color = 'var(--primary)';
-                }
-            }
-        }
-
-        // 3. ثبت سفارش در دیتابیس
-        async function checkout() {
-            if (cart.length === 0) return showToast('سبد خرید شما خالی است!');
-            
-            const { data: { session } } = await _supabase.auth.getSession();
-            if (!session) {
-                showToast('برای ثبت سفارش، ابتدا وارد شوید.');
-                showPage('login');
-                return;
-            }
-
-            showToast('در حال ثبت سفارش...');
-            const trackingCode = 'IG-' + Math.random().toString(36).substring(2, 8).toUpperCase();
-            const totalPriceText = document.getElementById('totalPrice').innerText;
-
-            try {
-                const { error } = await _supabase.from('orders').insert({
-                    user_id: session.user.id,
-                    tracking_code: trackingCode,
-                    total_amount: totalPriceText,
-                    items: cart,
-                    status: 'در حال پردازش'
-                });
-
-                if (error) throw error;
-
-                cart = [];
-                localStorage.setItem('iranGameCart', JSON.stringify(cart));
-                updateCartCount();
-                appliedCoupon = null;
-                
-                triggerConfetti();
-                alert(`سفارش شما با موفقیت ثبت شد!\nکد رهگیری شما: ${trackingCode}`);
-                showPage('dashboard');
-                if(typeof renderOrders === 'function') renderOrders(); 
-                
-            } catch (error) {
-                alert('خطا در ثبت سفارش: ' + error.message);
-            }
-        }
-
-        // 4. نمایش سفارشات در پروفایل
-        async function renderOrders() {
-            const list = document.getElementById('ordersList');
-            if(!list) return;
-            
-            list.innerHTML = 'در حال دریافت سفارشات...';
-            const { data: { session } } = await _supabase.auth.getSession();
-            if (!session) { list.innerHTML = 'ابتدا وارد شوید.'; return; }
-
-            const { data: orders, error } = await _supabase
-                .from('orders').select('*').eq('user_id', session.user.id).order('created_at', { ascending: false });
-
-            if (error || !orders || orders.length === 0) {
-                list.innerHTML = 'هنوز سفارشی ثبت نکرده‌اید.'; return;
-            }
-
-            list.innerHTML = orders.map(o => `
-                <div class="order-card">
-                    <div style="display:flex; justify-content:space-between; font-weight:bold;">
-                        <span>کد: ${o.tracking_code}</span>
-                        <span style="color:var(--green);">${o.total_amount}</span>
-                    </div>
-                    <div class="order-meta">تاریخ: ${new Date(o.created_at).toLocaleDateString('fa-IR')}</div>
-                    <div class="order-meta" style="color:var(--primary); margin-top:8px;">وضعیت: ${o.status}</div>
-                </div>
-            `).join('');
-        }
-
-function switchDashTab(tabName, el) {
-    document.querySelectorAll('.dashboard-tabs .dash-tab').forEach(t => t.classList.remove('active'));
-    if(el) el.classList.add('active');
-    
-    document.querySelectorAll('#page-dashboard .dash-content').forEach(c => c.classList.add('hidden'));
-    const target = document.getElementById('dashTab-' + tabName);
-    if(target) target.classList.remove('hidden');
-    
-    if (tabName === 'orders') renderOrders();
-}
-
-function renderOrders() {
-async function renderOrders() {
-    const list = document.getElementById('ordersList');
-    if(!list) return;
-    
-    list.innerHTML = 'در حال دریافت سفارشات...';
-    
-    const { data: { session } } = await _supabase.auth.getSession();
-    if (!session) {
-        list.innerHTML = 'برای مشاهده سفارشات ابتدا وارد شوید.';
-        return;
-    }
-
-    // دریافت سفارشاتِ فقط همین کاربر از دیتابیس
-    const { data: orders, error } = await _supabase
-        .from('orders')
-        .select('*')
-        .eq('user_id', session.user.id)
-        .order('created_at', { ascending: false });
-
-    if (error || !orders || orders.length === 0) {
-        list.innerHTML = 'هنوز سفارشی ثبت نکرده‌اید.';
-        return;
-    }
-
-    list.innerHTML = orders.map(o => `
-        <div class="order-card">
-            <div style="display:flex; justify-content:space-between; font-weight:bold;">
-                <span>کد: ${o.tracking_code}</span>
-                <span style="color:var(--green);">${o.total_amount}</span>
-            </div>
-            <div class="order-meta">تاریخ: ${new Date(o.created_at).toLocaleDateString('fa-IR')}</div>
-            <div class="order-meta" style="color:var(--primary); margin-top:8px;">وضعیت: ${o.status}</div>
-        </div>
-    `).join('');
-}
-
-function trackOrder() {
-    const code = document.getElementById('trackInput').value.trim().toUpperCase();
-    if (!code) return showToast('کد رهگیری را وارد کنید.');
-    
-    const orders = JSON.parse(localStorage.getItem('iranGameOrders')) || [];
-    const found = orders.find(o => o.code === code);
-    
-    const res = document.getElementById('trackResult');
-    if (found) {
-        res.innerHTML = `<div class="admin-note" style="color:var(--green); border-color:var(--green);">سفارش شما با وضعیت «${found.status}» در حال پیگیری است.</div>`;
-    } else {
-        res.innerHTML = `<div class="admin-note" style="color:var(--red); border-color:var(--red);">سفارشی با این کد یافت نشد.</div>`;
-    }
-}
-
-function accessAdmin() {
-    const pass = prompt('رمز عبور مدیریت را وارد کنید:');
-    if (pass === 'admin') { // رمز عبور پیش‌فرض
-        showPage('admin');
-        renderAdminOrders();
-    } else if (pass !== null) {
-        alert('رمز عبور اشتباه است!');
-    }
-}
-
-// مقداردهی اولیه هنگام لود سایت
-document.addEventListener('DOMContentLoaded', () => {
-    updateCartCount();
-    
-    // چک کردن اینکه کاربر قبلا لاگین کرده یا نه
-    const user = localStorage.getItem('iranGameUser');
-    if (user) {
-        const loginBtn = document.getElementById('loginBtn');
-        if(loginBtn) {
-            loginBtn.innerText = 'پروفایل کاربری';
-            loginBtn.onclick = () => showPage('dashboard');
-            loginBtn.style.background = 'var(--green)';
-            loginBtn.style.color = 'white';
-        }
-    }
-});
-
-    // ================= رفع مشکل بسته نشدن مودال سبد خرید =================
-function addToCartFromModal() {
-    if (!selectedPackage) {
-        alert('لطفاً یک بسته را انتخاب کنید.');
-        return;
-    }
-    const idInput = document.getElementById('playerId').value.trim();
-    if (!idInput) {
-        alert('لطفاً آیدی بازیکن را وارد کنید.');
-        return;
-    }
-    
-    saveGameId(currentGame, idInput);
-    
-    const p = allProducts.find(x => x.id === selectedPackage);
-    if (p) {
-        const existing = cart.find(item => item.id === p.id && item.playerId === idInput);
-        if (existing) {
-            existing.qty = (existing.qty || 1) + 1;
-        } else {
-            cart.push({ id: p.id, game: p.game, name: p.name, price: finalPrice(p), playerId: idInput, qty: 1 });
-        }
-        localStorage.setItem('iranGameCart', JSON.stringify(cart));
-        
-        updateCartCount();
-        showToast('محصول به سبد خرید اضافه شد!');
-        
-        // بستن مودال به صورت قطعی
-        document.getElementById('buyModal').classList.remove('active');
-        document.getElementById('playerId').value = ''; // خالی کردن فیلد آیدی
-    }
-}
-
-// ================= رفع مشکل کار نکردن دکمه‌های "بیشتر" =================
-function toggleMore(type) {
-    if (type === 'faq') {
-        const el = document.getElementById('more-faqs');
-        const btn = document.getElementById('btn-faq');
-        if (el.style.display === 'none') {
-            el.style.display = 'block';
-            btn.innerText = '- بستن سوالات -';
-        } else {
-            el.style.display = 'none';
-            btn.innerText = '- سوالات بیشتر -';
-        }
-    } else if (type === 'about') {
-        const el = document.getElementById('more-about');
-        const btn = document.getElementById('btn-about');
-        if (el.style.display === 'none') {
-            el.style.display = 'block';
-            btn.innerText = '- بستن متن -';
-        } else {
-            el.style.display = 'none';
-            btn.innerText = '- ادامه متن درباره ما -';
-        }
-    }
-}
-
-// ================= رفع مشکل قلب‌ها (علاقه‌مندی‌ها) =================
-// این تابع جایگزین تابع قبلی می‌شود تا مطمئن شویم قلب‌ها درست رندر می‌شوند
-function toggleWishP(id) {
-    if(wishP.includes(id)) { 
-        wishP = wishP.filter(x => x !== id); 
-        showToast('بسته از علاقه‌مندی‌ها حذف شد'); 
-    } else { 
-        wishP.push(id); 
-        showToast('بسته به علاقه‌مندی‌ها اضافه شد'); 
-    }
-    localStorage.setItem('iranGameWishP', JSON.stringify(wishP));
-    
-    // رندر مجدد صفحه فعلی برای اعمال تغییرات روی همه قلب‌ها
-    if(currentPage === 'home') {
-        renderProducts();
-    } else if(currentPage === 'game' && currentGameSlug) {
-        renderGamePage(currentGameSlug);
-    }
-    renderWishlist();
-}
-
-// ================= رفع مشکل دکمه "بیشتر بخوانید" مقالات =================
-document.querySelectorAll('.blog-btn').forEach(btn => {
-    btn.onclick = () => showToast('صفحه مقالات به زودی راه‌اندازی می‌شود.');
-});
-
-    // ================= کد جادویی برای رفع تمام مشکلات =================
-document.addEventListener("DOMContentLoaded", function() {
-    // 1. اصلاح جهت تایمر
-    const timer = document.getElementById('countdown');
-    if(timer) timer.setAttribute('dir', 'ltr');
-
-    // 2. اصلاح عرض اسلایدر برای کشیدن راحت‌تر در گوشی
-    const style = document.createElement('style');
-    style.innerHTML = `
-        .slide-card { flex: 0 0 85% !important; }
-        .slider-track { -webkit-overflow-scrolling: touch !important; touch-action: pan-x !important; }
-    `;
-    document.head.appendChild(style);
-
-    // 3. اصلاح اسلایدر "جدیدترین ها" (اضافه کردن خرید و ۲ آیتم جدید)
-    const sliders = document.querySelectorAll('.slider-track');
-    if(sliders.length > 0) {
-        sliders[0].innerHTML = `
-            <div class="slide-card">
-                <div class="slide-info">
-                    <h3>خرید استارز تلگرام</h3>
-                    <div class="game-name" style="font-size:12px; color:var(--text-muted);">بازی: تلگرام</div>
-                    <div class="price" style="color:var(--green); font-weight:bold; margin-top:5px;">۶۳,۰۰۰ تومان</div>
-                    <button class="btn-buy" style="margin-top:10px; width:100%;" onclick="openBuyModal('تلگرام', 'Telegram')">خرید</button>
-                </div>
-                <div class="slide-icon" style="background: #0088cc;">Telegram</div>
-            </div>
-            <div class="slide-card">
-                <div class="slide-info">
-                    <h3>خرید ۱۰۶۰ جم فری فایر</h3>
-                    <div class="game-name" style="font-size:12px; color:var(--text-muted);">بازی: فری فایر</div>
-                    <div class="price" id="sliderFFPrice" style="color:var(--green); font-weight:bold; margin-top:5px;">۳,۱۷۹,۰۰۰ تومان</div>
-                    <button class="btn-buy" style="margin-top:10px; width:100%;" onclick="openBuyModal('فری فایر', 'Free Fire')">خرید</button>
-                </div>
-                <div class="slide-icon" style="background: #ff9900;">Free Fire</div>
-            </div>
-            <div class="slide-card">
-                <div class="slide-info">
-                    <h3>خرید ۶۰ یوسی پابجی</h3>
-                    <div class="game-name" style="font-size:12px; color:var(--text-muted);">بازی: پابجی موبایل</div>
-                    <div class="price" style="color:var(--green); font-weight:bold; margin-top:5px;">۳۲۷,۴۰۰ تومان</div>
-                    <button class="btn-buy" style="margin-top:10px; width:100%;" onclick="openBuyModal('پابجی موبایل', 'PUBG Mobile')">خرید</button>
-                </div>
-                <div class="slide-icon" style="background: #f59e0b;">PUBG</div>
-            </div>
-            <div class="slide-card">
-                <div class="slide-info">
-                    <h3>خرید گلد پس کلش</h3>
-                    <div class="game-name" style="font-size:12px; color:var(--text-muted);">بازی: کلش آف کلنز</div>
-                    <div class="price" style="color:var(--green); font-weight:bold; margin-top:5px;">۲,۲۲۵,۹۰۰ تومان</div>
-                    <button class="btn-buy" style="margin-top:10px; width:100%;" onclick="openBuyModal('کلش آف کلنز', 'Clash of Clans')">خرید</button>
-                </div>
-                <div class="slide-icon" style="background: #22c55e;">Clash</div>
-            </div>
-        `;
-    }
-
-    // 4. فعال کردن دکمه‌های "بیشتر بخوانید" مقالات
-    document.querySelectorAll('.blog-btn').forEach(btn => {
-        btn.onclick = () => showToast('صفحه کامل مقالات به زودی راه‌اندازی می‌شود! 📝');
-    });
-
-    // 5. رفع مشکل بسته نشدن مودال خرید و سبد
-    window.addToCartFromModal = function() {
-        if (!selectedPackage) {
-            alert('لطفاً یک بسته را انتخاب کنید.');
-            return;
-        }
-        const idInput = document.getElementById('playerId').value.trim();
-        if (!idInput) {
-            alert('لطفاً آیدی بازیکن را وارد کنید.');
-            return;
-        }
-        saveGameId(currentGame, idInput);
-        const p = allProducts.find(x => x.id === selectedPackage);
-        if (p) {
-            const existing = cart.find(item => item.id === p.id && item.playerId === idInput);
-            if (existing) {
-                existing.qty = (existing.qty || 1) + 1;
-            } else {
-                cart.push({ id: p.id, game: p.game, name: p.name, price: finalPrice(p), playerId: idInput, qty: 1 });
-            }
-            localStorage.setItem('iranGameCart', JSON.stringify(cart));
-            const totalQty = cart.reduce((sum, item) => sum + (item.qty || 1), 0);
-            const cartEl = document.getElementById('cartCount');
-            if (cartEl) cartEl.innerText = totalQty.toLocaleString('fa-IR');
-            showToast('محصول به سبد خرید اضافه شد!');
-            document.getElementById('buyModal').classList.remove('active');
-            document.getElementById('playerId').value = '';
-        }
-    };
-
-    // 6. رفع مشکل منوی پایین (محصولات)
-    window.goTo = function(id) {
-        const el = document.getElementById(id);
-        if (el) {
-            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        } else {
-            if (typeof showPage === 'function') showPage('home');
-            setTimeout(() => {
-                const target = document.getElementById(id);
-                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }, 100);
-        }
-    };
-
-    // 7. رفع مشکل تب‌های پنل ادمین
-    window.switchAdminTab = function(tabId, el) {
-        document.querySelectorAll('#page-admin .dashboard-tabs .dash-tab').forEach(t => t.classList.remove('active'));
-        if(el) el.classList.add('active');
+                    if(el) el.classList.add('active');
         document.querySelectorAll('#page-admin .dash-content').forEach(c => c.classList.add('hidden'));
         const target = document.getElementById('adminTab-' + tabId);
         if(target) target.classList.remove('hidden');
@@ -2267,44 +1833,247 @@ document.addEventListener("DOMContentLoaded", function() {
                     document.getElementById('authToggleText').innerText = 'حساب کاربری ندارید؟';
                     document.getElementById('authToggleLink').innerText = 'ثبت‌نام کنید';
                 }
-            } catch (error) {
-                msgEl.style.color = 'var(--red)';
-                if(error.message.includes('Invalid login credentials')) msgEl.innerText = '❌ ایمیل یا رمز عبور اشتباه است.';
-                else if(error.message.includes('already registered')) msgEl.innerText = '❌ این ایمیل قبلاً ثبت‌نام کرده است.';
-                else msgEl.innerText = '❌ خطا: ' + error.message;
-            } finally {
-                if (msgEl.style.color !== 'var(--green)') {
-                    btn.innerText = isLoginMode ? 'ورود به حساب' : 'ساخت حساب جدید';
-                }
-                btn.disabled = false;
-            }
-        });
-    }
 
-    // آپدیت UI
-    function updateLoginUI(user) {
-        const loginBtn = document.getElementById('loginBtn');
-        if (loginBtn) {
-            if (user) {
-                loginBtn.innerText = 'پروفایل کاربری';
-                loginBtn.onclick = () => showPage('dashboard');
-                loginBtn.style.background = 'var(--green)';
-                loginBtn.style.color = 'white';
-            } else {
-                loginBtn.innerText = 'ورود / ثبت‌نام';
-                loginBtn.onclick = () => showPage('login');
-                loginBtn.style.background = 'transparent';
-                loginBtn.style.color = 'var(--primary)';
+                    <!-- ================= کدهای یکپارچه بک‌اند و تکمیل سایت ================= -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        // 1. اتصال به ساباپیس
+        const supabaseUrl = 'https://einlxuhgruftfvptsoxs.supabase.co';
+        const supabaseKey = 'sb_publishable_3C7sEaSxjm25Jg4LSvU-CQ_Gg-L4IFk';
+        const _supabase = window.supabase.createClient(supabaseUrl, supabaseKey);
+
+        // 2. سیستم لاگین و ثبت‌نام
+        let isLoginMode = true;
+        document.addEventListener('DOMContentLoaded', () => {
+            const toggleLink = document.getElementById('authToggleLink');
+            const authForm = document.getElementById('authForm');
+
+            if (toggleLink) {
+                toggleLink.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    isLoginMode = !isLoginMode;
+                    document.getElementById('authTitle').innerText = isLoginMode ? 'ورود به ایران گیم' : 'ثبت‌نام در ایران گیم';
+                    document.getElementById('authSubmitBtn').innerText = isLoginMode ? 'ورود به حساب' : 'ساخت حساب جدید';
+                    document.getElementById('authToggleText').innerText = isLoginMode ? 'حساب کاربری ندارید؟' : 'قبلاً ثبت‌نام کرده‌اید؟';
+                    document.getElementById('authToggleLink').innerText = isLoginMode ? 'ثبت‌نام کنید' : 'وارد شوید';
+                    document.getElementById('authMessage').innerText = '';
+                });
+            }
+
+            if (authForm) {
+                authForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const email = document.getElementById('authEmail').value;
+                    const password = document.getElementById('authPassword').value;
+                    const msgEl = document.getElementById('authMessage');
+                    const btn = document.getElementById('authSubmitBtn');
+
+                    msgEl.innerText = ''; btn.innerText = 'صبر کنید...'; btn.disabled = true;
+
+                    if (password.length < 8) {
+                        msgEl.style.color = 'var(--red)'; msgEl.innerText = '❌ رمز عبور باید حداقل ۸ کاراکتر باشد.';
+                        btn.innerText = isLoginMode ? 'ورود' : 'ثبت‌نام'; btn.disabled = false; return;
+                    }
+
+                    try {
+                        if (isLoginMode) {
+                            const { data, error } = await _supabase.auth.signInWithPassword({ email, password });
+                            if (error) throw error;
+                            msgEl.style.color = 'var(--green)'; msgEl.innerText = '✅ با موفقیت وارد شدید!';
+                            setTimeout(() => { updateLoginUI(data.user); showPage('dashboard'); }, 1000);
+                        } else {
+                            const { data, error } = await _supabase.auth.signUp({ email, password });
+                            if (error) throw error;
+                            msgEl.style.color = 'var(--green)'; msgEl.innerText = '✅ ثبت‌نام موفق! حالا وارد شوید.';
+                            isLoginMode = true; document.getElementById('authTitle').innerText = 'ورود به ایران گیم';
+                            document.getElementById('authSubmitBtn').innerText = 'ورود به حساب';
+                        }
+                    } catch (error) {
+                        msgEl.style.color = 'var(--red)';
+                        msgEl.innerText = error.message.includes('Invalid login') ? '❌ ایمیل یا رمز اشتباه است.' : '❌ خطا: ' + error.message;
+                    } finally {
+                        if (msgEl.style.color !== 'var(--green)') btn.innerText = isLoginMode ? 'ورود' : 'ثبت‌نام';
+                        btn.disabled = false;
+                    }
+                });
+            }
+
+            _supabase.auth.getSession().then(({ data: { session } }) => {
+                updateLoginUI(session ? session.user : null);
+            });
+        });
+
+        function updateLoginUI(user) {
+            const loginBtn = document.getElementById('loginBtn');
+            if (loginBtn) {
+                if (user) {
+                    loginBtn.innerText = 'پروفایل کاربری'; loginBtn.onclick = () => showPage('dashboard');
+                    loginBtn.style.background = 'var(--green)'; loginBtn.style.color = 'white';
+                } else {
+                    loginBtn.innerText = 'ورود / ثبت‌نام'; loginBtn.onclick = () => showPage('login');
+                    loginBtn.style.background = 'transparent'; loginBtn.style.color = 'var(--primary)';
+                }
             }
         }
-    }
 
-    // چک کردن سشن
-    if(typeof _supabase !== 'undefined') {
-        _supabase.auth.getSession().then(({ data: { session } }) => {
-            updateLoginUI(session ? session.user : null);
-        });
-    }
-</script>
+        // 3. ثبت سفارش در دیتابیس
+        async function checkout() {
+            if (cart.length === 0) return showToast('سبد خرید شما خالی است!');
+            
+            const { data: { session } } = await _supabase.auth.getSession();
+            if (!session) {
+                showToast('برای ثبت سفارش، ابتدا وارد شوید.');
+                showPage('login');
+                return;
+            }
+
+            showToast('در حال ثبت سفارش...');
+            const trackingCode = 'IG-' + Math.random().toString(36).substring(2, 8).toUpperCase();
+            const totalPriceText = document.getElementById('totalPrice').innerText;
+
+            try {
+                const { error } = await _supabase.from('orders').insert({
+                    user_id: session.user.id,
+                    tracking_code: trackingCode,
+                    total_amount: totalPriceText,
+                    items: cart,
+                    status: 'در حال پردازش'
+                });
+
+                if (error) throw error;
+
+                cart = [];
+                localStorage.setItem('iranGameCart', JSON.stringify(cart));
+                updateCartCount();
+                appliedCoupon = null;
+                
+                triggerConfetti();
+                alert(`سفارش شما با موفقیت ثبت شد!\nکد رهگیری شما: ${trackingCode}`);
+                showPage('dashboard');
+                if(typeof renderOrders === 'function') renderOrders(); 
+                
+            } catch (error) {
+                alert('خطا در ثبت سفارش: ' + error.message);
+            }
+        }
+
+        // 4. توابع پنل کاربری و نمایش سفارشات
+        function switchDashTab(tabName, el) {
+            document.querySelectorAll('#page-dashboard .dashboard-tabs .dash-tab').forEach(t => t.classList.remove('active'));
+            if(el) el.classList.add('active');
+            document.querySelectorAll('#page-dashboard .dash-content').forEach(c => c.classList.add('hidden'));
+            const target = document.getElementById('dashTab-' + tabName);
+            if(target) target.classList.remove('hidden');
+            if (tabName === 'orders') renderOrders();
+        }
+
+        async function renderOrders() {
+            const list = document.getElementById('ordersList');
+            if(!list) return;
+            
+            list.innerHTML = 'در حال دریافت سفارشات...';
+            const { data: { session } } = await _supabase.auth.getSession();
+            if (!session) { list.innerHTML = 'ابتدا وارد شوید.'; return; }
+
+            const { data: orders, error } = await _supabase
+                .from('orders').select('*').eq('user_id', session.user.id).order('created_at', { ascending: false });
+
+            if (error || !orders || orders.length === 0) {
+                list.innerHTML = 'هنوز سفارشی ثبت نکرده‌اید.'; return;
+            }
+
+            list.innerHTML = orders.map(o => `
+                <div class="order-card">
+                    <div style="display:flex; justify-content:space-between; font-weight:bold;">
+                        <span>کد: ${o.tracking_code}</span>
+                        <span style="color:var(--green);">${o.total_amount}</span>
+                    </div>
+                    <div class="order-meta">تاریخ: ${new Date(o.created_at).toLocaleDateString('fa-IR')}</div>
+                    <div class="order-meta" style="color:var(--primary); margin-top:8px;">وضعیت: ${o.status}</div>
+                </div>
+            `).join('');
+        }
+
+        function trackOrder() {
+            const code = document.getElementById('trackInput').value.trim().toUpperCase();
+            if (!code) return showToast('کد رهگیری را وارد کنید.');
+            // (برای سادگی، پیگیری رو فعلا به همون لیست سفارشات ارجاع میدیم)
+            showToast('لطفا در لیست پایین وضعیت سفارش خود را ببینید.');
+        }
+
+        function accessAdmin() {
+            const pass = prompt('رمز عبور مدیریت را وارد کنید:');
+            if (pass === 'admin') {
+                showPage('admin');
+                if (typeof renderAdminOrders === 'function') renderAdminOrders();
+            } else if (pass !== null) {
+                alert('رمز عبور اشتباه است!');
+            }
+        }
+
+        // 5. توابع کمکی (مودال‌ها، علاقه‌مندی و...)
+        window.addToCartFromModal = function() {
+            if (!selectedPackage) { alert('لطفاً یک بسته را انتخاب کنید.'); return; }
+            const idInput = document.getElementById('playerId').value.trim();
+            if (!idInput) { alert('لطفاً آیدی بازیکن را وارد کنید.'); return; }
+            
+            saveGameId(currentGame, idInput);
+            const p = allProducts.find(x => x.id === selectedPackage);
+            if (p) {
+                const existing = cart.find(item => item.id === p.id && item.playerId === idInput);
+                if (existing) { existing.qty = (existing.qty || 1) + 1; }
+                else { cart.push({ id: p.id, game: p.game, name: p.name, price: finalPrice(p), playerId: idInput, qty: 1 }); }
+                
+                localStorage.setItem('iranGameCart', JSON.stringify(cart));
+                const totalQty = cart.reduce((sum, item) => sum + (item.qty || 1), 0);
+                const cartEl = document.getElementById('cartCount');
+                if (cartEl) cartEl.innerText = totalQty.toLocaleString('fa-IR');
+                
+                showToast('محصول به سبد خرید اضافه شد!');
+                document.getElementById('buyModal').classList.remove('active');
+                document.getElementById('playerId').value = ''; 
+            }
+        };
+
+        function toggleMore(type) {
+            if (type === 'faq') {
+                const el = document.getElementById('more-faqs');
+                const btn = document.getElementById('btn-faq');
+                if (el.style.display === 'none') { el.style.display = 'block'; btn.innerText = '- بستن سوالات -'; }
+                else { el.style.display = 'none'; btn.innerText = '- سوالات بیشتر -'; }
+            } else if (type === 'about') {
+                const el = document.getElementById('more-about');
+                const btn = document.getElementById('btn-about');
+                if (el.style.display === 'none') { el.style.display = 'block'; btn.innerText = '- بستن متن -'; }
+                else { el.style.display = 'none'; btn.innerText = '- ادامه متن درباره ما -'; }
+            }
+        }
+
+        window.toggleWishP = function(id) {
+            if(wishP.includes(id)) { wishP = wishP.filter(x => x !== id); showToast('بسته از علاقه‌مندی‌ها حذف شد'); }
+            else { wishP.push(id); showToast('بسته به علاقه‌مندی‌ها اضافه شد'); }
+            localStorage.setItem('iranGameWishP', JSON.stringify(wishP));
+            if(currentPage === 'home') renderProducts();
+            else if(currentPage === 'game' && currentGameSlug) renderGamePage(currentGameSlug);
+            renderWishlist();
+        };
+
+        window.goTo = function(id) {
+            const el = document.getElementById(id);
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            else { if (typeof showPage === 'function') showPage('home'); setTimeout(() => { const t = document.getElementById(id); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 100); }
+        };
+
+        window.switchAdminTab = function(tabId, el) {
+            document.querySelectorAll('#page-admin .dashboard-tabs .dash-tab').forEach(t => t.classList.remove('active'));
+            if(el) el.classList.add('active');
+            document.querySelectorAll('#page-admin .dash-content').forEach(c => c.classList.add('hidden'));
+            const target = document.getElementById('adminTab-' + tabId);
+            if(target) target.classList.remove('hidden');
+            if (tabId === 'admin-orders' && typeof renderAdminOrders === 'function') renderAdminOrders();
+        };
+    </script>
+</body>
+</html>
 </body>
 </html>
