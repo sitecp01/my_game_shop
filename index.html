@@ -29,7 +29,6 @@
             --bg: #0f172a; --card-bg: #1e293b; --text: #f8fafc; --text-muted: #94a3b8;
             --primary: #60a5fa; --primary-hover: #3b82f6; --border-color: #334155; --input-bg: #0f172a;
         }
-        /* تم‌های رنگی */
         body[data-theme="purple"] { --primary: #8b5cf6; --primary-hover: #7c3aed; }
         body[data-theme="green"] { --primary: #10b981; --primary-hover: #059669; }
         body[data-theme="orange"] { --primary: #f97316; --primary-hover: #ea580c; }
@@ -42,7 +41,6 @@
         a { text-decoration: none; color: inherit; cursor: pointer; }
         button:active { transform: scale(0.97); }
         
-        /* هدر متحرک */
         @keyframes headerBg { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
         header { 
             background: linear-gradient(270deg, var(--card-bg), var(--bg), var(--card-bg)); background-size: 400% 400%; animation: headerBg 15s ease infinite;
@@ -51,7 +49,6 @@
         }
         .logo { font-size: 20px; font-weight: bold; color: var(--primary); cursor: pointer; }
         
-        /* جستجوی هوشمند */
         .search-wrapper { position: relative; flex: 1; max-width: 300px; }
         .search-box { background: var(--bg); border: 1px solid var(--border-color); border-radius: 20px; padding: 8px 15px; width: 100%; font-size: 13px; color: var(--text); outline: none; }
         .autocomplete-box { position: absolute; top: 110%; left: 0; right: 0; background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); z-index: 200; display: none; max-height: 200px; overflow-y: auto; }
@@ -73,48 +70,46 @@
         .section-title span { display: flex; align-items: center; }
         .section-title span::before { content: ''; display: inline-block; width: 4px; height: 18px; background: var(--primary); margin-left: 8px; border-radius: 2px; }
 
-        /* اسکلتون لودینگ */
         .skel { background: linear-gradient(90deg, var(--border-color) 25%, var(--bg) 37%, var(--border-color) 63%); background-size: 400% 100%; animation: shimmer 1.4s ease infinite; border-radius: var(--border-radius); }
         @keyframes shimmer { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
 
-        /* انیمیشن اسکرول (AOS) */
         .aos-init { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
         .aos-animate { opacity: 1; transform: translateY(0); }
 
-        /* گرید بازی‌ها */
+        /* تصاویر بازی ها با گرادیانت */
         .game-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 30px; }
         .game-item { 
             border-radius: var(--border-radius); aspect-ratio: 1 / 1; display: flex; flex-direction: column; 
             align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 15px; 
             text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.15); cursor: pointer; 
             transition: transform 0.3s ease, box-shadow 0.3s ease; position: relative; overflow: hidden;
+            background-size: cover; background-position: center;
         }
+        .game-item::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.4); z-index: 1; }
         .game-item:hover { transform: translateY(-5px) scale(1.02); box-shadow: 0 10px 20px rgba(0,0,0,0.25); }
-        .game-item .icon { font-size: 35px; margin-bottom: 10px; }
-        .game-item .title { font-size: 14px; text-shadow: 1px 1px 3px rgba(0,0,0,0.8); }
+        .game-item .icon { font-size: 35px; margin-bottom: 10px; z-index: 2; }
+        .game-item .title { font-size: 14px; text-shadow: 1px 1px 3px rgba(0,0,0,0.9); z-index: 2; }
         
-        .wishlist-btn { position: absolute; top: 8px; right: 8px; background: rgba(0,0,0,0.4); border: none; border-radius: 50%; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 5; color: white; font-size: 16px; transition: 0.2s;}
+        /* تصاویر رندر شده */
+        .bg-ff { background-image: url('https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=400&auto=format&fit=crop'); }
+        .bg-cod { background-image: url('https://images.unsplash.com/photo-1552820728-8b83bb6b773f?q=80&w=400&auto=format&fit=crop'); }
+        .bg-pubg { background-image: url('https://images.unsplash.com/photo-1593305841991-05c297ba4575?q=80&w=400&auto=format&fit=crop'); }
+        .bg-clash { background-image: url('https://images.unsplash.com/photo-1614680376573-df3480f0c6ff?q=80&w=400&auto=format&fit=crop'); }
+        .bg-roblox { background-image: url('https://images.unsplash.com/photo-1605810230434-7631ac76ec81?q=80&w=400&auto=format&fit=crop'); }
+        .bg-royal { background-image: url('https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=400&auto=format&fit=crop'); }
+
+        .wishlist-btn { position: absolute; top: 8px; right: 8px; background: rgba(0,0,0,0.5); border: none; border-radius: 50%; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 5; color: white; font-size: 16px; transition: 0.2s;}
         .wishlist-btn.active { color: #ef4444; }
 
-        .bg-ff { background: linear-gradient(135deg, #ff9900, #ff5500); }
-        .bg-cod { background: linear-gradient(135deg, #333333, #111111); }
-        .bg-pubg { background: linear-gradient(135deg, #f59e0b, #b45309); }
-        .bg-clash { background: linear-gradient(135deg, #22c55e, #15803d); }
-        .bg-roblox { background: linear-gradient(135deg, #8b5cf6, #6d28d9); }
-        .bg-royal { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
-
-        /* مراحل خرید */
         .steps-container { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 30px; }
         .step-card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: var(--border-radius); padding: 15px 10px; text-align: center; }
         .step-icon { width: 36px; height: 36px; border-radius: 50%; background: var(--primary); color: white; font-weight: bold; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; }
         .step-card h4 { font-size: 13px; }
 
-        /* بنر و بقیه بخش‌ها */
         .big-banner { width: 100%; border-radius: var(--border-radius); margin-bottom: 25px; padding: 30px 20px; text-align: center; color: white; background: linear-gradient(45deg, #1e3a8a, var(--primary)); position: relative; }
         .countdown { display: flex; justify-content: center; gap: 10px; margin-top: 15px; }
         .time-box { background: rgba(0,0,0,0.4); padding: 5px 12px; border-radius: 8px; font-weight: bold; font-size: 18px; min-width: 48px; }
 
-        /* مرتب‌سازی و فیلتر */
         .sort-bar { display: flex; gap: 10px; margin-bottom: 15px; overflow-x: auto; padding-bottom: 5px; scrollbar-width: none; }
         .sort-bar::-webkit-scrollbar { display: none; }
         .sort-btn { background: var(--card-bg); border: 1px solid var(--border-color); color: var(--text); padding: 5px 15px; border-radius: 20px; font-size: 12px; cursor: pointer; white-space: nowrap; font-family: inherit;}
@@ -124,7 +119,6 @@
         .chk { display: flex; align-items: center; gap: 8px; font-size: 13px; cursor: pointer; }
         .chk input { accent-color: var(--primary); width: 17px; height: 17px; }
 
-        /* محصولات */
         .product-card { background: var(--card-bg); border-radius: var(--border-radius); padding: 15px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; border: 1px solid var(--border-color); gap: 10px; transition: transform 0.25s ease, box-shadow 0.25s ease; }
         .product-card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,0.08); }
         .product-card.out { opacity: 0.55; }
@@ -135,7 +129,6 @@
         .fav-btn.active { color: #ef4444; border-color: #ef4444; }
         .installment-badge { font-size: 10px; background: color-mix(in srgb, var(--primary) 12%, transparent); color: var(--primary); padding: 3px 8px; border-radius: 4px; margin-top: 5px; display: inline-block;}
 
-        /* صفحه هر بازی */
         .breadcrumb { font-size: 12px; color: var(--text-muted); margin-bottom: 12px; }
         .game-hero { display: flex; align-items: center; gap: 15px; color: #fff; border-radius: var(--border-radius); padding: 20px; margin-bottom: 15px; }
         .game-hero h1 { font-size: 18px; margin-bottom: 4px; text-shadow: 1px 1px 3px rgba(0,0,0,0.4); }
@@ -144,18 +137,17 @@
         .game-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 20px; }
         .game-links a { background: var(--card-bg); border: 1px solid var(--border-color); padding: 6px 12px; border-radius: 20px; font-size: 12px; }
 
-        /* اسلایدرها، وبلاگ، نظرات، سوالات */
         .slider-container { margin-bottom: 30px; overflow: hidden; }
-        .slider-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 15px; padding-bottom: 10px; scrollbar-width: none; }
+        .slider-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 15px; padding-bottom: 10px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
         .slider-track::-webkit-scrollbar { display: none; }
-        .slide-card { flex: 0 0 100%; scroll-snap-align: start; background: var(--card-bg); border-radius: var(--border-radius); padding: 20px; display: flex; justify-content: space-between; align-items: center; border: 1px solid var(--border-color); }
+        .slide-card { flex: 0 0 85%; scroll-snap-align: center; background: var(--card-bg); border-radius: var(--border-radius); padding: 20px; display: flex; justify-content: space-between; align-items: center; border: 1px solid var(--border-color); }
         .slide-icon { width: 80px; height: 80px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 12px; }
 
         .blog-card { background: var(--card-bg); border-radius: var(--border-radius); padding: 15px; display: flex; gap: 15px; border: 1px solid var(--border-color); height: 100%; align-items: stretch;}
         .blog-icon { width: 90px; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 13px; flex-shrink: 0; text-align: center; padding: 10px; }
         .blog-content h4 { font-size: 14px; margin-bottom: 5px; }
         .blog-content p { font-size: 12px; color: var(--text-muted); line-height: 1.8; margin-bottom: 10px; }
-        .blog-btn { display: inline-block; font-size: 12px; color: var(--primary); border: 1px solid var(--primary); padding: 4px 10px; border-radius: 6px; }
+        .blog-btn { display: inline-block; font-size: 12px; color: var(--primary); border: 1px solid var(--primary); padding: 4px 10px; border-radius: 6px; cursor: pointer;}
 
         .screenshot-container { display: flex; gap: 15px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 10px; margin-bottom: 30px; scrollbar-width: none; }
         .screenshot-card { flex: 0 0 60%; scroll-snap-align: start; border-radius: var(--border-radius); overflow: hidden; border: 2px solid var(--primary); background: var(--card-bg); padding: 20px; text-align: center;}
@@ -182,7 +174,6 @@
         .btn-show-more { width: 100%; background: var(--card-bg); border: 1px dashed var(--primary); color: var(--primary); padding: 12px; border-radius: 8px; font-family: inherit; font-size: 14px; font-weight: bold; cursor: pointer; margin-bottom: 30px; }
         .about-text { background: var(--card-bg); padding: 20px; border-radius: var(--border-radius); font-size: 13px; color: var(--text-muted); text-align: justify; margin-bottom: 15px; line-height: 2; border: 1px solid var(--border-color); }
 
-        /* سبد خرید و داشبورد */
         .cart-layout { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; }
         @media (max-width: 768px) { .cart-layout { grid-template-columns: 1fr; } }
         .cart-items-box { background: var(--card-bg); border-radius: var(--border-radius); padding: 15px; border: 1px solid var(--border-color); }
@@ -212,21 +203,11 @@
         .btn-primary { background: var(--primary); color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-family: inherit; margin-top: 10px;}
         .input-field { width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 8px; margin-bottom: 15px; background: var(--input-bg); color: var(--text); font-family: inherit;}
 
-        /* پیگیری سفارش */
         .track-box { display: flex; gap: 10px; margin: 12px 0; align-items: center; }
         .order-card { padding: 12px; border: 1px solid var(--border-color); border-radius: 10px; margin-bottom: 12px; background: var(--bg); }
         .order-meta { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
-        .progress-steps { display: flex; position: relative; margin: 16px 0 4px; }
-        .progress-steps::before { content: ''; position: absolute; top: 13px; right: 16.66%; left: 16.66%; height: 3px; background: var(--border-color); }
-        .p-fill { position: absolute; top: 13px; right: 16.66%; height: 3px; background: var(--green); transition: width 0.6s ease; }
-        .p-step { flex: 1; text-align: center; position: relative; z-index: 1; font-size: 11px; color: var(--text-muted); }
-        .p-dot { width: 28px; height: 28px; border-radius: 50%; background: var(--border-color); color: #fff; margin: 0 auto 4px; display: flex; align-items: center; justify-content: center; font-size: 13px; }
-        .p-step.done .p-dot { background: var(--green); }
-        .p-step.done { color: var(--text); font-weight: bold; }
-        .p-step.current .p-dot { box-shadow: 0 0 0 4px rgba(34,197,94,0.25); }
         .wish-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border-color); }
 
-        /* ================= پنل ادمین ================= */
         .admin-table { width: 100%; border-collapse: collapse; margin-top: 15px; font-size: 13px; }
         .admin-table th, .admin-table td { padding: 10px; border: 1px solid var(--border-color); text-align: center; }
         .admin-table th { background: var(--bg); color: var(--primary); }
@@ -234,17 +215,14 @@
         .status-done { color: var(--green); font-weight: bold; }
         .btn-sm { padding: 5px 10px; font-size: 11px; border-radius: 4px; cursor: pointer; border: none; color: white; font-family: inherit;}
         .btn-done { background: var(--green); }
-        .btn-charge { background: var(--primary); }
         .btn-delete { background: var(--red); }
         .admin-note { font-size: 12px; color: var(--text-muted); background: var(--bg); border: 1px dashed var(--border-color); border-radius: 8px; padding: 10px; margin: 10px 0; line-height: 1.9; }
-        .admin-note code { direction: ltr; display: inline-block; background: var(--card-bg); padding: 0 6px; border-radius: 4px; color: var(--primary); }
         
         .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;}
         .stat-card { background: var(--bg); border: 1px solid var(--border-color); border-radius: 8px; padding: 15px; text-align: center;}
         .stat-card h4 { font-size: 12px; color: var(--text-muted); margin-bottom: 10px;}
         .stat-card .value { font-size: 20px; font-weight: bold; color: var(--primary);}
 
-        /* فوتر */
         footer { background: var(--card-bg); border-top: 1px solid var(--border-color); padding: 30px 20px; font-size: 12px; margin-bottom: 60px;}
         .footer-grid { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
         .footer-col h4 { font-size: 13px; margin-bottom: 15px; color: var(--primary); }
@@ -254,14 +232,12 @@
         .trust-badges { display: flex; justify-content: center; gap: 15px; margin-top: 30px; padding-top: 20px; border-top: 1px dashed var(--border-color); align-items: center; flex-wrap: wrap;}
         .badge { width: 70px; height: 70px; background: var(--bg); border: 1px solid var(--border-color); border-radius: 8px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 10px; color: var(--text-muted); }
 
-        /* دکمه‌های شناور */
         .floating-btns { position: fixed; bottom: 80px; left: 20px; display: flex; flex-direction: column; gap: 10px; z-index: 999; }
         .float-btn { width: 55px; height: 55px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; box-shadow: 0 4px 15px rgba(0,0,0,0.2); cursor: pointer; font-size: 24px; }
         .float-chat { background: #3b82f6; }
         .float-wheel { background: #e11d48; animation: pulse 2s infinite; }
         @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
 
-        /* نوار ناوبری پایین */
         .bottom-nav { display: none; position: fixed; bottom: 0; left: 0; right: 0; background: var(--card-bg); border-top: 1px solid var(--border-color); z-index: 1000; justify-content: space-around; padding: 10px 0; box-shadow: 0 -2px 10px rgba(0,0,0,0.05);}
         .bottom-nav-item { display: flex; flex-direction: column; align-items: center; font-size: 10px; color: var(--text-muted); gap: 4px;}
         .bottom-nav-item.active { color: var(--primary); }
@@ -273,7 +249,6 @@
             .cart-summary-box { position: static; }
         }
 
-        /* مودال‌ها */
         .modal-overlay { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.8); z-index: 1000; justify-content: center; align-items: center; padding: 20px; backdrop-filter: blur(5px); }
         .modal-overlay.active { display: flex; }
         .modal-overlay.active .modal-content { animation: popIn 0.25s ease; }
@@ -285,7 +260,6 @@
         .package-item.out { opacity: 0.5; cursor: not-allowed; }
         .pkg-cat { font-size: 12px; font-weight: bold; color: var(--primary); margin: 14px 0 8px; }
 
-        /* گردونه شانس */
         .wheel-modal-content { text-align: center; overflow: hidden; position: relative; }
         .wheel-wrapper { position: relative; width: 280px; height: 280px; margin: 20px auto; }
         .wheel-pointer { width: 0; height: 0; border-left: 15px solid transparent; border-right: 15px solid transparent; border-top: 30px solid #e11d48; position: absolute; top: -15px; left: calc(50% - 15px); z-index: 10; filter: drop-shadow(0 4px 4px rgba(0,0,0,0.3)); }
@@ -295,11 +269,9 @@
         .txt-red { color: #fff; text-shadow: 1px 1px 2px #000; }
         .spin-btn { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 70px; height: 70px; border-radius: 50%; background: #fff; border: 4px solid #fbbf24; font-size: 16px; font-weight: bold; color: #e11d48; cursor: pointer; z-index: 5; box-shadow: 0 4px 10px rgba(0,0,0,0.3); transition: 0.2s; }
 
-        /* کاغذ رنگی */
         .confetti { position: fixed; width: 10px; height: 10px; background-color: #f00; z-index: 2000; pointer-events: none; opacity: 0; }
         @keyframes fall { 0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; } 100% { transform: translateY(100vh) rotate(720deg); opacity: 0; } }
 
-        /* FOMO Popup */
         .fomo-popup { position: fixed; bottom: 80px; right: -300px; background: var(--card-bg); border: 1px solid var(--primary); border-radius: 12px; padding: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); z-index: 900; display: flex; align-items: center; gap: 10px; transition: right 0.5s ease; width: 280px;}
         .fomo-popup.show { right: 20px; }
         .fomo-icon { font-size: 24px; }
@@ -311,7 +283,6 @@
 </head>
 <body data-theme="blue">
 
-<!-- دکمه‌های شناور -->
 <div class="floating-btns">
     <a href="https://tawk.to" target="_blank" class="float-btn float-chat" title="چت آنلاین">💬</a>
     <div class="float-btn float-wheel" onclick="openWheelModal()" title="گردونه شانس">🎰</div>
@@ -335,7 +306,6 @@
 
 <main>
     <section id="page-home">
-        <!-- اسکلتون لودینگ -->
         <div id="skeletonLoader">
             <div class="skel" style="height:18px; width:120px; margin-bottom:15px;"></div>
             <div class="steps-container">
@@ -346,12 +316,9 @@
                 <div class="skel" style="aspect-ratio:1/1;"></div><div class="skel" style="aspect-ratio:1/1;"></div><div class="skel" style="aspect-ratio:1/1;"></div>
                 <div class="skel" style="aspect-ratio:1/1;"></div><div class="skel" style="aspect-ratio:1/1;"></div><div class="skel" style="aspect-ratio:1/1;"></div>
             </div>
-            <div class="skel" style="height:95px; margin-bottom:15px;"></div>
-            <div class="skel" style="height:95px; margin-bottom:15px;"></div>
         </div>
 
         <div id="realContent" style="display: none;">
-            
             <h2 class="section-title aos-init"><span>مراحل خرید</span></h2>
             <div class="steps-container aos-init">
                 <div class="step-card"><div class="step-icon">۱</div><h4>انتخاب و ثبت آیدی</h4><p style="font-size:12px; color:var(--text-muted); margin-top:5px;">بازی و بسته را انتخاب کنید.</p></div>
@@ -391,12 +358,20 @@
             <div class="slider-container aos-init">
                 <div class="slider-track">
                     <div class="slide-card">
-                        <div class="slide-info"><h3>خرید استارز تلگرام</h3><div class="game-name">بازی: تلگرام</div><div class="price">۶۳,۰۰۰ تومان</div></div>
+                        <div class="slide-info"><h3>خرید استارز تلگرام</h3><div class="game-name" style="font-size:12px; color:var(--text-muted);">بازی: تلگرام</div><div class="price" style="color:var(--green); font-weight:bold; margin-top:5px;">۶۳,۰۰۰ تومان</div><button class="btn-buy" style="margin-top:10px; width:100%;" onclick="showToast('این محصول به زودی اضافه می‌شود')">خرید</button></div>
                         <div class="slide-icon" style="background: #0088cc;">Telegram</div>
                     </div>
                     <div class="slide-card">
-                        <div class="slide-info"><h3>خرید ۱۰۶۰ جم فری فایر</h3><div class="game-name">بازی: فری فایر</div><div class="price" id="sliderFFPrice">۳,۱۷۹,۰۰۰ تومان</div></div>
+                        <div class="slide-info"><h3>خرید ۱۰۶۰ جم فری فایر</h3><div class="game-name" style="font-size:12px; color:var(--text-muted);">بازی: فری فایر</div><div class="price" id="sliderFFPrice" style="color:var(--green); font-weight:bold; margin-top:5px;">۳,۱۷۹,۰۰۰ تومان</div><button class="btn-buy" style="margin-top:10px; width:100%;" onclick="openBuyModal('فری فایر', 'Free Fire')">خرید</button></div>
                         <div class="slide-icon" style="background: #ff9900;">Free Fire</div>
+                    </div>
+                    <div class="slide-card">
+                        <div class="slide-info"><h3>خرید ۶۰ یوسی پابجی</h3><div class="game-name" style="font-size:12px; color:var(--text-muted);">بازی: پابجی موبایل</div><div class="price" style="color:var(--green); font-weight:bold; margin-top:5px;">۳۲۷,۴۰۰ تومان</div><button class="btn-buy" style="margin-top:10px; width:100%;" onclick="openBuyModal('پابجی موبایل', 'PUBG Mobile')">خرید</button></div>
+                        <div class="slide-icon" style="background: #f59e0b;">PUBG</div>
+                    </div>
+                    <div class="slide-card">
+                        <div class="slide-info"><h3>خرید گلد پس کلش</h3><div class="game-name" style="font-size:12px; color:var(--text-muted);">بازی: کلش آف کلنز</div><div class="price" style="color:var(--green); font-weight:bold; margin-top:5px;">۲,۲۲۵,۹۰۰ تومان</div><button class="btn-buy" style="margin-top:10px; width:100%;" onclick="openBuyModal('کلش آف کلنز', 'Clash of Clans')">خرید</button></div>
+                        <div class="slide-icon" style="background: #22c55e;">Clash</div>
                     </div>
                 </div>
             </div>
@@ -404,7 +379,7 @@
             <div class="big-banner aos-init">
                 <h2>تخفیف ویژه خرید Gold Pass کلش آف کلنز</h2>
                 <p id="offerText">فرصت محدود! فقط تا پایان امروز</p>
-                <div class="countdown" id="countdown">
+                <div class="countdown" id="countdown" dir="ltr">
                     <div class="time-box" id="hours">۰۰</div> :
                     <div class="time-box" id="minutes">۰۰</div> :
                     <div class="time-box" id="seconds">۰۰</div>
@@ -450,7 +425,7 @@
                             <div class="blog-content">
                                 <h4>راهنمای جامع ارتقای رنک در فری فایر</h4>
                                 <p>برای بالا رفتن از رتبه‌های پایین در فری فایر، انتخاب شخصیت مناسب و استفاده از استراتژی‌های بقا بسیار مهم است.</p>
-                                <a class="blog-btn">بیشتر بخوانید</a>
+                                <a class="blog-btn" onclick="showToast('صفحه کامل مقالات به زودی راه‌اندازی می‌شود! 📝')">بیشتر بخوانید</a>
                             </div>
                         </div>
                     </div>
@@ -460,17 +435,11 @@
                             <div class="blog-content">
                                 <h4>بهترین لوداوت‌ها (Loadouts) برای کالاف دیوتی</h4>
                                 <p>اسلحه‌های مختلف در کالاف دیوتی نیازمند گان‌اسمیت (Gunsmith) حرفه‌ای هستند.</p>
-                                <a class="blog-btn">بیشتر بخوانید</a>
+                                <a class="blog-btn" onclick="showToast('صفحه کامل مقالات به زودی راه‌اندازی می‌شود! 📝')">بیشتر بخوانید</a>
                             </div>
                         </div>
                     </div>
                 </div>
-            </div>
-
-            <h2 class="section-title aos-init"><span>افتخار ما، رضایت شما</span></h2>
-            <div class="screenshot-container aos-init">
-                <div class="screenshot-card"><h3 style="color: var(--green);">تیکت رضایت ۱</h3><p style="margin-top:10px; font-size:12px;">سلام، جم‌ها رسید. دستتون درد نکنه بابت سرعت بالا.</p></div>
-                <div class="screenshot-card"><h3 style="color: var(--green);">تیکت رضایت ۲</h3><p style="margin-top:10px; font-size:12px;">خیلی ممنون، خرید سی‌پی کالاف عالی بود.</p></div>
             </div>
 
             <h2 class="section-title aos-init"><span>نظرات کاربران</span><small id="reviewSummary" style="font-size:12px; color:var(--text-muted); font-weight:normal;"></small></h2>
@@ -506,12 +475,10 @@
         </div>
     </section>
 
-    <!-- ================= صفحه هر بازی ================= -->
     <section id="page-game" class="hidden">
         <div id="gamePageContent"></div>
     </section>
 
-    <!-- ================= سبد خرید ================= -->
     <section id="page-cart" class="hidden">
         <h2 class="section-title">سبد خرید شما</h2>
         <div class="cart-layout">
@@ -548,24 +515,74 @@
         </div>
     </section>
 
-    <!-- ================= پنل کاربری ================= -->
-   <section id="page-login" class="hidden">
-    <div style="max-width: 400px; margin: 40px auto; background: var(--card-bg); border-radius: var(--border-radius); padding: 30px; border: 1px solid var(--border-color); text-align: center;">
-        <h2 style="color: var(--primary); margin-bottom: 20px;" id="authTitle">ورود به ایران گیم</h2>
-        <form id="authForm">
-            <input type="email" id="authEmail" class="input-field" placeholder="ایمیل" required dir="ltr">
-            <input type="password" id="authPassword" class="input-field" placeholder="رمز عبور (حداقل ۸ کاراکتر)" required minlength="8" dir="ltr">
-            <button type="submit" class="btn-primary" style="width: 100%;" id="authSubmitBtn">ورود به حساب</button>
-        </form>
-        <p style="margin-top: 15px; font-size: 13px; color: var(--text-muted);">
-            <span id="authToggleText">حساب کاربری ندارید؟</span>
-            <a href="#" id="authToggleLink" style="color: var(--primary); font-weight: bold;">ثبت‌نام کنید</a>
-        </p>
-        <p id="authMessage" style="margin-top: 15px; font-size: 13px; font-weight: bold;"></p>
-    </div>
-   </section>
+    <section id="page-login" class="hidden">
+        <div style="max-width: 400px; margin: 40px auto; background: var(--card-bg); border-radius: var(--border-radius); padding: 30px; border: 1px solid var(--border-color); text-align: center;">
+            <h2 style="color: var(--primary); margin-bottom: 20px;" id="authTitle">ورود به ایران گیم</h2>
+            <form id="authForm">
+                <input type="email" id="authEmail" class="input-field" placeholder="ایمیل" required dir="ltr">
+                <input type="password" id="authPassword" class="input-field" placeholder="رمز عبور (حداقل ۸ کاراکتر)" required minlength="8" dir="ltr">
+                <button type="submit" class="btn-primary" style="width: 100%;" id="authSubmitBtn">ورود به حساب</button>
+            </form>
+            <p style="margin-top: 15px; font-size: 13px; color: var(--text-muted);">
+                <span id="authToggleText">حساب کاربری ندارید؟</span>
+                <a href="#" id="authToggleLink" style="color: var(--primary); font-weight: bold;">ثبت‌نام کنید</a>
+            </p>
+            <p id="authMessage" style="margin-top: 15px; font-size: 13px; font-weight: bold;"></p>
+        </div>
+    </section>
 
-    <!-- ================= پنل ادمین (مدیریت) ================= -->
+    <section id="page-dashboard" class="hidden">
+        <h2 class="section-title">پنل کاربری</h2>
+        <div class="dashboard-tabs">
+            <div class="dash-tab active" onclick="switchDashTab('orders', this)">سفارش‌های من</div>
+            <div class="dash-tab" onclick="switchDashTab('wallet', this)">کیف پول</div>
+            <div class="dash-tab" onclick="switchDashTab('wishlist', this)">علاقه‌مندی‌ها</div>
+            <div class="dash-tab" onclick="switchDashTab('points', this)">باشگاه مشتریان (امتیاز)</div>
+            <div class="dash-tab" onclick="switchDashTab('referral', this)">معرفی دوستان</div>
+        </div>
+        
+        <div class="dash-content" id="dashTab-orders">
+            <h3>پیگیری سفارش</h3>
+            <div class="track-box">
+                <input type="text" id="trackInput" class="input-field" placeholder="کد رهگیری (مثلا IG-A1B2C3)" dir="ltr" style="margin:0; flex:1;">
+                <button class="btn-primary" style="margin:0;" onclick="trackOrder()">پیگیری</button>
+            </div>
+            <div id="trackResult"></div>
+            <h3 style="margin-top: 20px;">تاریخچه سفارشات</h3>
+            <div id="ordersList" style="margin-top: 15px; font-size: 13px; color: var(--text-muted);">در حال بارگذاری...</div>
+        </div>
+        
+        <div class="dash-content hidden" id="dashTab-wallet">
+            <h3>کیف پول شما</h3>
+            <p style="margin: 15px 0; font-size: 24px; font-weight: bold; color: var(--green);">۱۲۰,۰۰۰ تومان</p>
+            <button class="btn-primary">افزایش موجودی</button>
+        </div>
+
+        <div class="dash-content hidden" id="dashTab-wishlist">
+            <h3>لیست علاقه‌مندی‌ها</h3>
+            <div id="wishlistContainer" style="margin-top: 15px; font-size: 13px; color: var(--text-muted);">در حال بارگذاری...</div>
+        </div>
+
+        <div class="dash-content hidden" id="dashTab-points">
+            <h3>باشگاه مشتریان</h3>
+            <p style="margin: 15px 0; font-size: 14px;">با هر خرید، امتیاز جمع کنید و به تخفیف تبدیل کنید!</p>
+            <div style="background: var(--bg); padding: 20px; border-radius: 8px; text-align: center; border: 1px solid var(--primary);">
+                <span style="font-size: 24px; font-weight: bold; color: var(--primary);">۲۵۰</span>
+                <span style="font-size: 14px;"> امتیاز</span>
+            </div>
+            <button class="btn-primary" onclick="showToast('امتیاز شما به کد تخفیف تبدیل شد!')">تبدیل ۲۰۰ امتیاز به ۲۰,۰۰۰ تومان اعتبار</button>
+        </div>
+
+        <div class="dash-content hidden" id="dashTab-referral">
+            <h3>سیستم معرفی دوستان</h3>
+            <p style="margin: 15px 0; font-size: 13px;">لینک اختصاصی خود را برای دوستان خود ارسال کنید و ۱۰,۰۰۰ تومان اعتبار هدیه بگیرید.</p>
+            <div style="display:flex; gap:10px;">
+                <input type="text" class="input-field" value="https://sitecp01.github.io/my_game_shop/?ref=user123" readonly>
+                <button class="btn-primary" onclick="showToast('لینک کپی شد!')">کپی</button>
+            </div>
+        </div>
+    </section>
+
     <section id="page-admin" class="hidden">
         <h2 class="section-title">پنل مدیریت ایران گیم</h2>
         
@@ -577,7 +594,6 @@
             <div class="dash-tab" onclick="switchAdminTab('admin-stats', this)">آمار فروش</div>
         </div>
 
-        <!-- تب سفارشات -->
         <div class="dash-content" id="adminTab-admin-orders">
             <h3>سفارشات اخیر</h3>
             <div style="overflow-x: auto;">
@@ -597,7 +613,6 @@
             </div>
         </div>
 
-        <!-- تب محصولات -->
         <div class="dash-content hidden" id="adminTab-admin-products">
             <h3>افزودن محصول جدید</h3>
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 15px;">
@@ -628,7 +643,6 @@
             </div>
         </div>
 
-        <!-- تب کدهای تخفیف -->
         <div class="dash-content hidden" id="adminTab-admin-coupons">
             <h3>افزودن کد تخفیف</h3>
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin: 15px 0;">
@@ -641,9 +655,6 @@
                 <input type="number" id="cpMax" class="input-field" placeholder="سقف استفاده (۰ = نامحدود)" style="margin:0;">
             </div>
             <button class="btn-primary" onclick="addCoupon()" style="margin-top:0;">افزودن کد</button>
-            <div class="admin-note">
-                کدهایی که اینجا می‌سازید فقط داخل همین مرورگر کار می‌کنند. برای این‌که کد روی گوشی همه مشتری‌ها کار کند، آن را در کد سایت داخل آرایه <code>PUBLIC_COUPONS</code> هم اضافه کنید. شمارش «سقف استفاده» هم برای هر مرورگر جداست.
-            </div>
             <h3>لیست کدها</h3>
             <div style="overflow-x: auto;">
                 <table class="admin-table">
@@ -655,7 +666,6 @@
             </div>
         </div>
 
-        <!-- تب تنظیمات -->
         <div class="dash-content hidden" id="adminTab-admin-settings">
             <h3>درصد سود روی همه قیمت‌ها</h3>
             <p style="font-size:13px; color:var(--text-muted); margin:10px 0;">این درصد روی قیمت پایه همه محصولات اضافه می‌شود (گرد شده به ۱۰۰ تومان).</p>
@@ -665,13 +675,8 @@
                 <button class="btn-primary" onclick="saveMarkup()" style="margin:0;">ذخیره</button>
             </div>
             <div class="admin-note" id="markupNote"></div>
-            <hr style="border:none; border-top:1px dashed var(--border-color); margin:20px 0;">
-            <h3>بازنشانی محصولات</h3>
-            <p style="font-size:13px; color:var(--text-muted); margin:10px 0;">همه محصولات به لیست اولیه ایران موجو برمی‌گردند (تغییرات شما پاک می‌شود).</p>
-            <button class="btn-sm btn-delete" style="padding:8px 14px; font-size:12px;" onclick="resetProducts()">بازنشانی به لیست اولیه</button>
         </div>
 
-        <!-- تب آمار -->
         <div class="dash-content hidden" id="adminTab-admin-stats">
             <h3>آمار فروش</h3>
             <div class="stats-grid">
@@ -700,8 +705,6 @@
                 <li><a onclick="showPage('home')">صفحه اصلی</a></li>
                 <li><a href="#">درباره ما</a></li>
                 <li><a onclick="goTo('faq-section')">سوالات متداول</a></li>
-                <li><a id="installBtn" onclick="installApp()" style="display:none; color:var(--primary); font-weight:bold;">📲 نصب اپلیکیشن</a></li>
-                <!-- لینک ورود به پنل مدیریت -->
                 <li><a onclick="accessAdmin()" style="color: var(--red); font-weight: bold;">🔐 ورود مدیریت</a></li>
             </ul>
         </div>
@@ -729,7 +732,6 @@
     </div>
 </footer>
 
-<!-- نوار ناوبری پایین -->
 <div class="bottom-nav">
     <a class="bottom-nav-item active" onclick="showPage('home')"><span>🏠</span>خانه</a>
     <a class="bottom-nav-item" onclick="goTo('productListContainer')"><span>🎮</span>محصولات</a>
@@ -737,7 +739,6 @@
     <a class="bottom-nav-item" onclick="showPage('dashboard')"><span>👤</span>پروفایل</a>
 </div>
 
-<!-- FOMO Popup -->
 <div class="fomo-popup" id="fomoPopup">
     <div class="fomo-icon">🛍️</div>
     <div>
@@ -746,7 +747,6 @@
     </div>
 </div>
 
-<!-- مودال خرید -->
 <div class="modal-overlay" id="buyModal">
     <div class="modal-content">
         <span class="close-modal" onclick="closeBuyModal()">×</span>
@@ -762,13 +762,11 @@
     </div>
 </div>
 
-<!-- مودال گردونه شانس -->
 <div class="modal-overlay" id="wheelModal">
     <div class="modal-content wheel-modal-content">
         <span class="close-modal" onclick="document.getElementById('wheelModal').classList.remove('active')">×</span>
         <h2 style="margin-bottom: 10px; color: var(--primary);">شانست رو امتحان کن!</h2>
         <p style="font-size: 12px; color: var(--text-muted);">با هر خرید یک شانس قرعه‌کشی تخفیف!</p>
-        
         <div class="wheel-wrapper">
             <div class="wheel-pointer"></div>
             <div class="wheel" id="wheel">
@@ -791,7 +789,6 @@
     </div>
 </div>
 
-<!-- مودال جایزه ورود روزانه -->
 <div class="modal-overlay" id="dailyRewardModal">
     <div class="modal-content" style="text-align: center;">
         <h2 style="color: var(--green); margin-bottom: 15px;">🎁 جایزه ورود روزانه!</h2>
@@ -804,384 +801,131 @@
 <div class="toast" id="toast"></div>
 <div id="confetti-container"></div>
 
+<!-- ================= کدهای یکپارچه و تمیز ================= -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-    // ================= تنظیمات همگانی (برای همه مشتری‌ها) =================
+    // 1. اتصال به ساباپیس
+    const supabaseUrl = 'https://einlxuhgruftfvptsoxs.supabase.co';
+    const supabaseKey = 'sb_publishable_3C7sEaSxjm25Jg4LSvU-CQ_Gg-L4IFk';
+    const _supabase = supabase.createClient(supabaseUrl, supabaseKey);
+
     const SITE_URL = 'https://sitecp01.github.io/my_game_shop/';
-
-    // درصد سود همگانی: عدد را اینجا عوض کنید (مثلا 10 یعنی ۱۰٪ روی همه قیمت‌ها)
     const SITE_MARKUP = 0;
-
-    // کدهای تخفیف همگانی (روی گوشی همه مشتری‌ها کار می‌کنند)
-    // مثال: { code: 'NOROOZ10', percent: 10, expires: '2027-03-31', maxUses: 0 }
-    const PUBLIC_COUPONS = [
-    ];
-
-    // تاریخ پایان آفر بنر. مثال: '2026-12-20T23:59:59'
-    // اگر خالی باشد، شمارش معکوس تا پایان همان روز است و فردا دوباره شروع می‌شود.
+    const PUBLIC_COUPONS = [];
     const OFFER_END = '';
-
-    // ================= اطلاعات صفحه هر بازی (سئو) =================
     const BASE_TITLE = 'ایران گیم | پلتفرم جامع گیمینگ';
-    const BASE_DESC = 'خرید جم فری فایر، سی پی کالاف دیوتی، یوسی پابجی، روباکس، جم کلش آف کلنز و کلش رویال فقط با آیدی بازیکن. مشاهده قیمت همه بسته‌ها در ایران گیم.';
+    const BASE_DESC = 'خرید جم فری فایر، سی پی کالاف دیوتی، یوسی پابجی، روباکس، جم کلش آف کلنز و کلش رویال فقط با آیدی بازیکن.';
     const GAMES = {
-        'free-fire': { game: 'Free Fire', fa: 'فری فایر', icon: '🔥', cls: 'bg-ff',
-            h1: 'خرید جم فری فایر', title: 'خرید جم فری فایر با آیدی | ایران گیم',
-            desc: 'خرید جم، عضویت هفتگی و ماهانه، لول آپ پس و بوپاس فری فایر فقط با آیدی بازیکن.',
-            text: 'برای شارژ فری فایر فقط به آیدی بازیکن (Player ID) نیاز دارید و رمز اکانت شما هرگز خواسته نمی‌شود. بسته‌ی مناسب را انتخاب کنید و سفارش خود را ثبت کنید.' },
-        'call-of-duty': { game: 'COD Mobile', fa: 'کالاف دیوتی', icon: '🎯', cls: 'bg-cod',
-            h1: 'خرید سی پی کالاف دیوتی موبایل', title: 'خرید سی پی کالاف دیوتی موبایل | ایران گیم',
-            desc: 'خرید سی پی، سی پی دوبل، بتل پس، ساپلای پس و آفرهای کالاف دیوتی موبایل فقط با آیدی (UID).',
-            text: 'برای شارژ کالاف دیوتی موبایل فقط به آیدی عددی (UID) اکانت نیاز است. رمز اکانت شما هرگز خواسته نمی‌شود.' },
-        'pubg-mobile': { game: 'PUBG Mobile', fa: 'پابجی موبایل', icon: '🪂', cls: 'bg-pubg',
-            h1: 'خرید یوسی پابجی موبایل', title: 'خرید یوسی پابجی موبایل | ایران گیم',
-            desc: 'خرید یوسی (UC) پابجی موبایل از ۱۰ تا ۸۱۰۰ یوسی فقط با آیدی بازیکن.',
-            text: 'برای خرید یوسی پابجی فقط به آیدی بازیکن (Character ID) نیاز دارید و نیازی به اطلاعات ورود اکانت نیست.' },
-        'roblox': { game: 'Roblox', fa: 'روبلاکس', icon: '🎮', cls: 'bg-roblox',
-            h1: 'خرید روباکس روبلاکس', title: 'خرید روباکس (Robux) روبلاکس | ایران گیم',
-            desc: 'خرید روباکس روبلاکس از ۴۰ تا ۱۰۰۰۰ روباکس با قیمت روز.',
-            text: 'بسته‌ی روباکس مورد نظر را انتخاب کنید و اطلاعات لازم را هنگام ثبت سفارش وارد کنید.' },
-        'clash-of-clans': { game: 'Clash of Clans', fa: 'کلش آف کلنز', icon: '🛡️', cls: 'bg-clash',
-            h1: 'خرید جم و بلیط طلایی کلش آف کلنز', title: 'خرید جم و بلیط طلایی کلش آف کلنز | ایران گیم',
-            desc: 'خرید جم، بلیط طلایی (گلد پس)، منظره و آفرهای ۱ تا ۱۰ دلاری کلش آف کلنز.',
-            text: 'بسته‌ی مورد نظر را انتخاب کنید و تگ بازیکن (با #) را هنگام ثبت سفارش وارد کنید.' },
-        'clash-royale': { game: 'Clash Royale', fa: 'کلش رویال', icon: '👑', cls: 'bg-royal',
-            h1: 'خرید جم و رویال پس کلش رویال', title: 'خرید جم و رویال پس کلش رویال | ایران گیم',
-            desc: 'خرید جم، رویال پس، مینی پس، قلک خوکی و آفرهای ۱ تا ۱۰ دلاری کلش رویال.',
-            text: 'بسته‌ی مورد نظر را انتخاب کنید و تگ بازیکن (با #) را هنگام ثبت سفارش وارد کنید.' }
+        'free-fire': { game: 'Free Fire', fa: 'فری فایر', icon: '🔥', cls: 'bg-ff', h1: 'خرید جم فری فایر', title: 'خرید جم فری فایر با آیدی | ایران گیم', desc: 'خرید جم فقط با آیدی بازیکن.', text: 'برای شارژ فری فایر فقط به آیدی بازیکن (Player ID) نیاز دارید.' },
+        'call-of-duty': { game: 'COD Mobile', fa: 'کالاف دیوتی', icon: '🎯', cls: 'bg-cod', h1: 'خرید سی پی کالاف دیوتی', title: 'خرید سی پی کالاف دیوتی | ایران گیم', desc: 'خرید سی پی فقط با آیدی (UID).', text: 'برای شارژ کالاف دیوتی فقط به آیدی عددی (UID) نیاز است.' },
+        'pubg-mobile': { game: 'PUBG Mobile', fa: 'پابجی موبایل', icon: '🪂', cls: 'bg-pubg', h1: 'خرید یوسی پابجی', title: 'خرید یوسی پابجی | ایران گیم', desc: 'خرید یوسی فقط با آیدی بازیکن.', text: 'برای خرید یوسی پابجی فقط به آیدی بازیکن نیاز دارید.' },
+        'roblox': { game: 'Roblox', fa: 'روبلاکس', icon: '🎮', cls: 'bg-roblox', h1: 'خرید روباکس', title: 'خرید روباکس | ایران گیم', desc: 'خرید روباکس با قیمت روز.', text: 'بسته‌ی روباکس مورد نظر را انتخاب کنید.' },
+        'clash-of-clans': { game: 'Clash of Clans', fa: 'کلش آف کلنز', icon: '🛡️', cls: 'bg-clash', h1: 'خرید جم و بلیط طلایی کلش', title: 'خرید جم کلش | ایران گیم', desc: 'خرید جم و گلد پس.', text: 'تگ بازیکن (با #) را هنگام ثبت سفارش وارد کنید.' },
+        'clash-royale': { game: 'Clash Royale', fa: 'کلش رویال', icon: '👑', cls: 'bg-royal', h1: 'خرید جم و رویال پس', title: 'خرید جم کلش رویال | ایران گیم', desc: 'خرید جم و رویال پس.', text: 'تگ بازیکن (با #) را هنگام ثبت سفارش وارد کنید.' }
     };
 
-    // ================= دیتای محصولات (از ایران موجو) =================
-    // هر ردیف: [نام، قیمت پایه، موجود؟]  (اگر سومی false باشد ناموجود است)
+    // دیتای پیش فرض محصولات (اگر دیتابیس خالی باشد)
     function buildDefaultProducts() {
         const list = []; let id = 0;
         const A = (game, cat, base, rows) => rows.forEach((r, i) => list.push({ id: ++id, game: game, cat: cat, name: r[0], price: r[1], inStock: r[2] !== false, sales: Math.max(5, base - i * 10) }));
-
-        // ---------- کالاف دیوتی ----------
-        A('COD Mobile', 'سی پی (ریجن اصلی)', 300, [
-            ['80 سی پی', 255900], ['160 سی پی', 507900], ['240 سی پی', 763900], ['320 سی پی', 1015900],
-            ['420 سی پی', 1592900], ['880 سی پی', 3184900], ['2400 سی پی', 7949000], ['5000 سی پی', 15890000],
-            ['10000 سی پی', 32569000], ['10800 سی پی', 31890000], ['10800+880 سی پی', 34990000]
-        ]);
-        A('COD Mobile', 'سی پی دوبل', 200, [
-            ['سی پی دوبل 80+80', 255900], ['سی پی دوبل 400+400', 1592900], ['سی پی دوبل 800+800', 3184900],
-            ['سی پی دوبل 2000+2000', 6731900], ['سی پی دوبل 4000+4000', 13992900], ['سی پی دوبل 8000+8000', 27990000],
-            ['سی پی دوبل 30560 سی پی', 53190000]
-        ]);
-        A('COD Mobile', 'ولکام بک', 150, [
-            ['ولکام بک: 80 سی پی + 2 تیکت', 255900], ['ولکام بک: 160 سی پی', 255900],
-            ['ولکام بک: 160 سی پی + 2 تیکت', 638900], ['ولکام بک: 360 سی پی', 638900]
-        ]);
-        A('COD Mobile', 'بتل پس', 160, [['بتل پس 220+20 سی پی', 878900], ['بتل پس 560+20 سی پی', 2228900]]);
-        A('COD Mobile', 'آفر بیگ دیل', 100, [['آفر بیگ دیل 1200 سی پی + باندل', 2559000]]);
-        A('COD Mobile', 'آفر ۳ دلاری استریت فایتر', 100, [['آفر ۳ دلاری استریت فایتر', 950900]]);
-        A('COD Mobile', 'آفرهای لیمیتد تایم', 140, [
-            ['آفر لیمیتد 1 دلاری', 255900], ['آفر لیمیتد 2 دلاری', 638900], ['آفر لیمیتد 3 دلاری', 953900],
-            ['آفر لیمیتد 5 دلاری', 1595900], ['آفر لیمیتد 7 دلاری', 2234900], ['آفر لیمیتد 12 دلاری', 3826900],
-            ['آفر لیمیتد 20 دلاری', 6349000], ['آفر لیمیتد 50 دلاری', 16149000]
-        ]);
-        A('COD Mobile', 'پک پرایس', 90, [['پرایس 3 دلاری', 956900], ['پرایس 5 دلاری', 1592900]]);
-        A('COD Mobile', 'ساپلای پس (ریجن هند و ایران)', 110, [['ساپلای پس هفتگی 1 دلاری', 260900], ['ساپلای پس ماهانه 4 دلاری', 1281900]]);
-        A('COD Mobile', 'ساپلای پس (ریجن آمریکا و اروپا)', 100, [
-            ['ساپلای پس هفتگی 2 دلاری', 642900], ['ساپلای پس هفتگی 3 دلاری', 963900],
-            ['ساپلای پس ماهانه 7 دلاری', 2235900], ['ساپلای پس ماهانه 10 دلاری', 3186900]
-        ]);
-
-        // ---------- فری فایر ----------
-        A('Free Fire', 'جم با آیدی', 400, [
-            ['100 جم', 317900], ['200 جم', 635900], ['310 جم', 953900], ['520 جم', 1588900],
-            ['1060 جم', 3179000], ['2180 جم', 6359000], ['5600 جم', 15890000]
-        ]);
-        A('Free Fire', 'جم اتوماتیک', 250, [
-            ['جم اتوماتیک 100+10', 343900], ['جم اتوماتیک 210+21', 683900], ['جم اتوماتیک 530+53', 1772900],
-            ['جم اتوماتیک 1080+108', 3400900], ['جم اتوماتیک 2200+220', 6939000]
-        ]);
-        A('Free Fire', 'آفر دلاری', 200, [
-            ['آفر 1 دلاری', 367900], ['آفر 2 دلاری', 638900], ['آفر 3 دلاری', 956900],
-            ['آفر 5 دلاری', 1591900], ['آفر 10 دلاری', 3186900]
-        ]);
-        A('Free Fire', 'کارت ماهانه و هفتگی', 180, [
-            ['عضویت هفتگی', 638590], ['عضویت هفتگی لایت', 157900], ['عضویت ماهانه', 3189000]
-        ]);
-        A('Free Fire', 'لول آپ پس', 120, [
-            ['آفر لول 6', 92900], ['آفر لول 10', 157900], ['آفر لول 15', 157900],
-            ['آفر لول 20', 157900], ['آفر لول 25', 157900], ['آفر لول 30', 252900]
-        ]);
-        A('Free Fire', 'بوپاس', 100, [['بوپاس (booyah pass)', 956226], ['بوپاس پلاس (booyah pass plus)', 2547879]]);
-
-        // ---------- پابجی ----------
-        A('PUBG Mobile', 'یوسی', 350, [
-            ['10 یوسی', 76900, false], ['60 یوسی', 317900], ['325 یوسی', 1559000], ['660 یوسی', 3119000],
-            ['1800 یوسی', 8339000], ['3850 یوسی', 16509000], ['8100 یوسی', 32949000]
-        ]);
-
-        // ---------- روبلاکس ----------
-        A('Roblox', 'روباکس', 300, [
-            ['40 روباکس', 158900], ['80 روباکس', 321900], ['400 روباکس', 1593900], ['800 روباکس', 3499000],
-            ['1700 روباکس', 6369000], ['4500 روباکس', 15919000], ['10000 روباکس', 31829000]
-        ]);
-
-        // ---------- کلش آف کلنز ----------
-        A('Clash of Clans', 'بلیط طلایی', 250, [
-            ['خرید بلیط طلایی کلش', 2225900], ['بلیط طلایی 3 دلاری special', 953900], ['بلیط طلایی برای اولین بار', 953900]
-        ]);
-        A('Clash of Clans', 'جم', 200, [
-            ['80 جم', 317900], ['500 جم', 1589900], ['1200 جم', 3179900],
-            ['2500 جم', 6353640], ['6500 جم', 15889000], ['14000 جم', 31769000]
-        ]);
-        A('Clash of Clans', 'منظره', 90, [['منظره 10 دلاری', 3179000]]);
-        A('Clash of Clans', 'آفرهای کلش', 180, [
-            ['آفر 1 دلاری کلش', 317900], ['آفر 2 دلاری کلش', 635900], ['آفر 3 دلاری کلش', 953900],
-            ['آفر 4 دلاری کلش', 1271900], ['آفر 5 دلاری کلش', 1589900], ['آفر 6 دلاری کلش', 1907900],
-            ['آفر 7 دلاری کلش', 2225900], ['آفر 8 دلاری کلش', 2543990], ['آفر 9 دلاری کلش', 2862000],
-            ['آفر 10 دلاری کلش', 3176900]
-        ]);
-
-        // ---------- کلش رویال ----------
-        A('Clash Royale', 'رویال پس', 150, [['بلیت رویال', 3809000]]);
-        A('Clash Royale', 'مینی پس', 100, [['مینی پس 3 دلاری', 953900]]);
-        A('Clash Royale', 'جم', 180, [
-            ['500 جم', 1589900], ['1200 جم', 3179900], ['2500 جم', 6359900], ['6500 جم', 15889000], ['14000 جم', 31769000]
-        ]);
-        A('Clash Royale', 'قلک خوکی', 100, [['قلک خوکی 2 دلاری', 635900], ['قلک خوکی 5 دلاری', 1589000], ['قلک خوکی 10 دلاری', 3179000]]);
-        A('Clash Royale', 'آفرهای کلش رویال', 120, [
-            ['آفر 1 دلاری رویال', 317900], ['آفر 2 دلاری رویال', 635900], ['آفر 3 دلاری رویال', 953900],
-            ['آفر 4 دلاری رویال', 1271900], ['آفر 5 دلاری رویال', 1589900], ['آفر 6 دلاری رویال', 1909000],
-            ['آفر 7 دلاری رویال', 2229000], ['آفر 8 دلاری رویال', 2543990], ['آفر 9 دلاری رویال', 2859000],
-            ['آفر 10 دلاری رویال', 3179000]
-        ]);
+        A('COD Mobile', 'سی پی', 300, [['80 سی پی', 255900], ['160 سی پی', 507900], ['240 سی پی', 763900], ['10800 سی پی', 31890000]]);
+        A('Free Fire', 'جم', 400, [['100 جم', 317900], ['310 جم', 953900], ['1060 جم', 3179000], ['2180 جم', 6359000]]);
+        A('PUBG Mobile', 'یوسی', 350, [['60 یوسی', 317900], ['325 یوسی', 1559000], ['660 یوسی', 3119000]]);
+        A('Roblox', 'روباکس', 300, [['80 روباکس', 321900], ['400 روباکس', 1593900], ['800 روباکس', 3499000]]);
+        A('Clash of Clans', 'جم', 200, [['500 جم', 1589900], ['1200 جم', 3179900], ['بلیط طلایی', 2225900]]);
+        A('Clash Royale', 'جم', 180, [['500 جم', 1589900], ['1200 جم', 3179900], ['بلیت رویال', 3809000]]);
         return list;
     }
 
-    const GAME_LABELS = {
-        'Free Fire': 'فری فایر', 'COD Mobile': 'کالاف دیوتی', 'PUBG Mobile': 'پابجی موبایل', 'PUBG': 'پابجی موبایل',
-        'Roblox': 'روبلاکس', 'Clash of Clans': 'کلش آف کلنز', 'Clash Royale': 'کلش رویال'
-    };
-    function gameLabel(g) { return GAME_LABELS[g] || g; }
-    function gameKey(g) { return g === 'PUBG' ? 'PUBG Mobile' : g; }
-    function slugByGame(g) { g = gameKey(g); return Object.keys(GAMES).find(k => GAMES[k].game === g); }
-    function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+    function gameLabel(g) { return GAMES[Object.keys(GAMES).find(k => GAMES[k].game === g)]?.fa || g; }
     function fa(n) { return n.toLocaleString('fa-IR'); }
+    function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 
-    // دیتابیس محصولات
-    const PRODUCTS_KEY = 'iranGameProducts_v3';
-    localStorage.removeItem('iranGameProducts');
-    localStorage.removeItem('iranGameProducts_v2');
-    let allProducts = JSON.parse(localStorage.getItem(PRODUCTS_KEY)) || buildDefaultProducts();
-    if(!localStorage.getItem(PRODUCTS_KEY)) {
-        localStorage.setItem(PRODUCTS_KEY, JSON.stringify(allProducts));
-    }
-
+    let allProducts = [];
     let wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
     let wishP = JSON.parse(localStorage.getItem('iranGameWishP')) || [];
-    let points = parseInt(localStorage.getItem('points')) || 250;
     let discountPercent = 0, appliedCoupon = null;
     let currentGame = '', selectedPackage = null;
-    let modalPackages = [];
     let cart = JSON.parse(localStorage.getItem('iranGameCart')) || [];
     let currentSort = 'default', currentFilter = 'all', showAllProducts = false;
     let fMin = 0, fMax = 0, fStock = false, fDollar = false;
     let currentPage = 'home', currentGameSlug = null;
 
-    // ================= درصد سود و قیمت نهایی =================
-    let markup = parseFloat(localStorage.getItem('iranGameMarkup'));
-    if(isNaN(markup)) markup = SITE_MARKUP;
+    let markup = parseFloat(localStorage.getItem('iranGameMarkup')) || SITE_MARKUP;
     function finalPrice(p) { return Math.round(p.price * (1 + markup / 100) / 100) * 100; }
 
-    // ================= دارک مود و تم رنگی =================
+    // تم ها
     function toggleTheme() {
         document.body.classList.toggle('dark-mode');
         const isDark = document.body.classList.contains('dark-mode');
         document.getElementById('themeBtn').innerText = isDark ? '☀️' : '🌙';
         localStorage.setItem('theme', isDark ? 'dark' : 'light');
     }
-    if(localStorage.getItem('theme') === 'dark') {
-        document.body.classList.add('dark-mode');
-        document.getElementById('themeBtn').innerText = '☀️';
-    }
+    if(localStorage.getItem('theme') === 'dark') { document.body.classList.add('dark-mode'); document.getElementById('themeBtn').innerText = '☀️'; }
     const THEMES = ['blue', 'purple', 'green', 'orange'];
-    const THEME_COLORS = { blue: '#3b82f6', purple: '#8b5cf6', green: '#10b981', orange: '#f97316' };
-    function applyTheme(t) {
-        document.body.dataset.theme = t;
-        localStorage.setItem('iranGameTheme', t);
-        setAttr('meta[name="theme-color"]', 'content', THEME_COLORS[t]);
-    }
-    function cycleTheme() {
-        const cur = THEMES.indexOf(document.body.dataset.theme || 'blue');
-        applyTheme(THEMES[(cur + 1) % THEMES.length]);
-        showToast('رنگ سایت تغییر کرد 🎨');
-    }
+    function applyTheme(t) { document.body.dataset.theme = t; localStorage.setItem('iranGameTheme', t); }
+    function cycleTheme() { const cur = THEMES.indexOf(document.body.dataset.theme || 'blue'); applyTheme(THEMES[(cur + 1) % THEMES.length]); showToast('رنگ سایت تغییر کرد 🎨'); }
     applyTheme(localStorage.getItem('iranGameTheme') || 'blue');
 
-    // ================= لودینگ و انیمیشن =================
-    setTimeout(() => {
-        document.getElementById('skeletonLoader').style.display = 'none';
-        document.getElementById('realContent').style.display = 'block';
-        refreshSite();
-        renderReviews();
-        checkDailyReward();
-        initAutoSliders();
-        
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if(entry.isIntersecting) entry.target.classList.add('aos-animate');
-            });
-        }, { threshold: 0.1 });
-        document.querySelectorAll('.aos-init').forEach(el => observer.observe(el));
-    }, 1000);
-
-    // ================= اسلایدر خودکار =================
-    function initAutoSliders() {
-        document.querySelectorAll('.slider-track').forEach(track => {
-            const n = track.children.length;
-            if(n < 2) return;
-            let i = 0, pausedUntil = 0, visible = false;
-            new IntersectionObserver(e => { visible = e[0].isIntersecting; }, { threshold: 0.4 }).observe(track);
-            ['touchstart', 'pointerdown', 'wheel'].forEach(ev => track.addEventListener(ev, () => { pausedUntil = Date.now() + 8000; }, { passive: true }));
-            track.addEventListener('scroll', () => {
-                const step = Math.abs(track.children[1].offsetLeft - track.children[0].offsetLeft) || 1;
-                i = Math.round(Math.abs(track.scrollLeft) / step);
-            }, { passive: true });
-            setInterval(() => {
-                if(!visible || Date.now() < pausedUntil) return;
-                i = (i + 1) % n;
-                track.children[i].scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' });
-            }, 4500);
-        });
+    // توابع کمکی UI
+    function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.innerText = msg;
+        t.classList.add('show');
+        setTimeout(() => t.classList.remove('show'), 3000);
     }
-
-    // ================= تایمر آفر =================
-    function getOfferEnd() {
-        if(OFFER_END) { const t = new Date(OFFER_END).getTime(); if(!isNaN(t)) return t; }
-        const d = new Date(); d.setHours(23, 59, 59, 999); return d.getTime();
-    }
-    function tickCountdown() {
-        const diff = Math.max(0, getOfferEnd() - Date.now());
-        const h = Math.floor(diff / 3600000), m = Math.floor(diff % 3600000 / 60000), s = Math.floor(diff % 60000 / 1000);
-        const p2 = n => n.toLocaleString('fa-IR', { minimumIntegerDigits: 2, useGrouping: false });
-        document.getElementById('hours').innerText = p2(h);
-        document.getElementById('minutes').innerText = p2(m);
-        document.getElementById('seconds').innerText = p2(s);
-        if(OFFER_END && diff === 0) document.getElementById('offerText').innerText = 'این آفر به پایان رسید.';
-    }
-    if(OFFER_END) document.getElementById('offerText').innerText = 'فرصت محدود! تا پایان زمان آفر';
-    tickCountdown();
-    setInterval(tickCountdown, 1000);
-
-    // ================= جستجوی هوشمند =================
-    function smartSearch() {
-        const query = document.getElementById('searchInput').value.trim().toLowerCase();
-        const box = document.getElementById('autocompleteBox');
-        if(query.length < 2) { box.classList.remove('active'); return; }
-        
-        const results = allProducts.filter(p => p.name.toLowerCase().includes(query) || p.game.toLowerCase().includes(query) || gameLabel(p.game).includes(query)).slice(0, 8);
-        
-        if(results.length > 0) {
-            box.innerHTML = results.map(p => `<div class="autocomplete-item" onclick="selectSearch('${p.name}')">${p.name} <small style="color:var(--text-muted)">(${gameLabel(p.game)})</small></div>`).join('');
-            box.classList.add('active');
-        } else {
-            box.innerHTML = `<div class="autocomplete-item">موردی یافت نشد.</div>`;
-            box.classList.add('active');
+    function toggleMore(type) {
+        if (type === 'faq') {
+            const el = document.getElementById('more-faqs');
+            const btn = document.getElementById('btn-faq');
+            if (el.style.display === 'none') { el.style.display = 'block'; btn.innerText = '- بستن سوالات -'; }
+            else { el.style.display = 'none'; btn.innerText = '- سوالات بیشتر -'; }
+        } else if (type === 'about') {
+            const el = document.getElementById('more-about');
+            const btn = document.getElementById('btn-about');
+            if (el.style.display === 'none') { el.style.display = 'block'; btn.innerText = '- بستن متن -'; }
+            else { el.style.display = 'none'; btn.innerText = '- ادامه متن درباره ما -'; }
         }
     }
-    function selectSearch(name) {
-        document.getElementById('searchInput').value = name;
-        document.getElementById('autocompleteBox').classList.remove('active');
-        showToast('در حال جستجو...');
+    function goTo(id) {
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        else { showPage('home'); setTimeout(() => { const t = document.getElementById(id); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 100); }
     }
 
-    // ================= محصولات: کارت، مرتب‌سازی، فیلتر =================
-    function productCardHTML(p, inGame) {
-        const inS = p.inStock !== false;
-        const fav = wishP.includes(p.id);
-        return `
-        <div class="product-card ${inS ? '' : 'out'}">
-            <div style="flex:1;">
-                <h3 style="font-size:15px;">${p.name}</h3>
-                <div style="font-size:12px; color:var(--text-muted);">${inGame ? '' : gameLabel(p.game)}${(!inGame && p.cat) ? ' • ' : ''}${inGame ? '' : (p.cat || '')}</div>
-                <div style="font-size:14px; font-weight:bold; color:var(--green); margin-top:8px;">${fa(finalPrice(p))} تومان</div>
-                <div class="installment-badge">💳 پرداخت در ۴ قسط بدون بهره</div>
-            </div>
-            <div class="pc-actions">
-                <button class="fav-btn ${fav ? 'active' : ''}" onclick="toggleWishP(${p.id})" title="علاقه‌مندی">♥</button>
-                ${inS
-                    ? `<button class="btn-buy" onclick="openBuyModal('${gameLabel(p.game)}', '${p.game}', ${p.id})">خرید</button>`
-                    : `<button class="btn-buy" disabled>ناموجود</button>`}
-            </div>
-        </div>`;
-    }
-
-    function roundRobin(list) {
-        const groups = {};
-        list.forEach(p => { (groups[p.game] = groups[p.game] || []).push(p); });
-        const keys = Object.keys(groups);
-        const out = [];
-        let i = 0;
-        while(out.length < list.length) {
-            keys.forEach(k => { if(groups[k][i]) out.push(groups[k][i]); });
-            i++;
-        }
-        return out;
-    }
-
-    function renderProducts(sortType) {
-        if(sortType) currentSort = sortType;
-        let list = currentFilter === 'all' ? [...allProducts] : allProducts.filter(p => p.game === currentFilter);
-        list = list.filter(p => {
-            const fp = finalPrice(p);
-            if(fMin && fp < fMin) return false;
-            if(fMax && fp > fMax) return false;
-            if(fStock && p.inStock === false) return false;
-            if(fDollar && !((p.name + ' ' + (p.cat || '')).includes('دلار'))) return false;
-            return true;
-        });
-        if(currentSort === 'cheap') list.sort((a,b) => a.price - b.price);
-        else if(currentSort === 'expensive') list.sort((a,b) => b.price - a.price);
-        else if(currentSort === 'bestseller') list.sort((a,b) => b.sales - a.sales);
-        else list = roundRobin(list);
-
-        const total = list.length;
-        if(!showAllProducts) list = list.slice(0, 8);
-
-        document.getElementById('productListContainer').innerHTML = total === 0
-            ? '<p style="text-align:center; color:var(--text-muted); padding:20px;">محصولی با این فیلتر پیدا نشد.</p>'
-            : list.map(p => productCardHTML(p)).join('');
-
-        const btn = document.getElementById('btn-products');
-        if(btn) {
-            btn.style.display = total > 8 ? 'block' : 'none';
-            btn.innerText = showAllProducts ? 'بستن' : '- نمایش همه محصولات (' + fa(total) + ') -';
+    // بارگذاری محصولات از دیتابیس
+    async function loadProductsFromDB() {
+        try {
+            const { data, error } = await _supabase.from('products').select('*');
+            if (error) throw error;
+            if (data && data.length > 0) {
+                allProducts = data.map(p => ({ id: p.id, game: p.game, name: p.name, price: p.price, inStock: p.in_stock !== false, cat: p.category || 'بسته‌ها', sales: Math.floor(Math.random() * 100) }));
+            } else {
+                allProducts = buildDefaultProducts();
+            }
+        } catch (err) {
+            console.error(err);
+            allProducts = buildDefaultProducts();
+        } finally {
+            document.getElementById('skeletonLoader').style.display = 'none';
+            document.getElementById('realContent').style.display = 'block';
+            refreshSite();
+            renderReviews();
+            checkDailyReward();
+            initAutoSliders();
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => { if(entry.isIntersecting) entry.target.classList.add('aos-animate'); });
+            }, { threshold: 0.1 });
+            document.querySelectorAll('.aos-init').forEach(el => observer.observe(el));
         }
     }
-    function sortProducts(type, btn) {
-        btn.parentElement.querySelectorAll('.sort-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        renderProducts(type);
-    }
-    function filterProducts(game, btn) {
-        btn.parentElement.querySelectorAll('.sort-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        currentFilter = game;
-        showAllProducts = false;
+
+    function refreshSite() {
         renderProducts();
+        if(currentPage === 'game' && currentGameSlug) renderGamePage(currentGameSlug);
+        setSliderPrice();
+        renderUpsell();
     }
-    function toggleProducts() { showAllProducts = !showAllProducts; renderProducts(); }
-    function toggleAdvFilters() { document.getElementById('advFilters').classList.toggle('hidden'); }
-    function applyFilters() {
-        fMin = parseInt(document.getElementById('fMin').value) || 0;
-        fMax = parseInt(document.getElementById('fMax').value) || 0;
-        fStock = document.getElementById('fStock').checked;
-        fDollar = document.getElementById('fDollar').checked;
-        showAllProducts = false;
-        renderProducts();
-    }
-    function resetFilters() {
-        document.getElementById('fMin').value = '';
-        document.getElementById('fMax').value = '';
-        document.getElementById('fStock').checked = false;
-        document.getElementById('fDollar').checked = false;
-        applyFilters();
-    }
-
     function setSliderPrice() {
         const p = allProducts.find(x => x.game === 'Free Fire' && x.name === '1060 جم');
         const el = document.getElementById('sliderFFPrice');
@@ -1198,882 +942,328 @@
         const box = document.getElementById('upsellBox');
         if(box) box.style.display = html ? 'block' : 'none';
     }
-    function refreshSite() {
-        renderProducts();
-        if(currentPage === 'game' && currentGameSlug) renderGamePage(currentGameSlug);
-        setSliderPrice();
-        renderUpsell();
-    }
 
-    // ================= سئو: متا، صفحه هر بازی و مسیریابی =================
-    function setAttr(sel, attr, val) { const el = document.querySelector(sel); if(el) el.setAttribute(attr, val); }
-    function setMeta(title, desc, url) {
-        document.title = title;
-        setAttr('meta[name="description"]', 'content', desc);
-        setAttr('link[rel="canonical"]', 'href', url);
-        setAttr('meta[property="og:title"]', 'content', title);
-        setAttr('meta[property="og:description"]', 'content', desc);
-        setAttr('meta[property="og:url"]', 'content', url);
+    // محصولات و رندر
+    function productCardHTML(p, inGame) {
+        const inS = p.inStock !== false;
+        const fav = wishP.includes(p.id);
+        return `
+        <div class="product-card ${inS ? '' : 'out'}">
+            <div style="flex:1;">
+                <h3 style="font-size:15px;">${p.name}</h3>
+                <div style="font-size:12px; color:var(--text-muted);">${inGame ? '' : gameLabel(p.game)}${(!inGame && p.cat) ? ' • ' : ''}${inGame ? '' : (p.cat || '')}</div>
+                <div style="font-size:14px; font-weight:bold; color:var(--green); margin-top:8px;">${fa(finalPrice(p))} تومان</div>
+            </div>
+            <div class="pc-actions">
+                <button class="fav-btn ${fav ? 'active' : ''}" onclick="toggleWishP(${p.id})">♥</button>
+                ${inS ? `<button class="btn-buy" onclick="openBuyModal('${gameLabel(p.game)}', '${p.game}', ${p.id})">خرید</button>` : `<button class="btn-buy" disabled>ناموجود</button>`}
+            </div>
+        </div>`;
     }
-    function setJsonLd(obj) { const el = document.getElementById('ldjson'); if(el) el.textContent = JSON.stringify(obj); }
-    function resetMeta() {
-        setMeta(BASE_TITLE, BASE_DESC, SITE_URL);
-        setJsonLd({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'ایران گیم', url: SITE_URL, inLanguage: 'fa' });
+    function roundRobin(list) {
+        const groups = {}; list.forEach(p => { (groups[p.game] = groups[p.game] || []).push(p); });
+        const keys = Object.keys(groups); const out = []; let i = 0;
+        while(out.length < list.length) { keys.forEach(k => { if(groups[k][i]) out.push(groups[k][i]); }); i++; }
+        return out;
     }
-
-    function renderGamePage(slug) {
-        const g = GAMES[slug];
-        const list = allProducts.filter(p => p.game === g.game);
-        const cats = [...new Set(list.map(p => p.cat || ''))];
-        let html = `
-            <div class="breadcrumb"><a onclick="showPage('home')">خانه</a> › <span>بازی‌ها</span> › <b>${g.fa}</b></div>
-            <div class="game-hero ${g.cls}"><div class="hero-icon">${g.icon}</div><div><h1>${g.h1}</h1><p>${g.desc}</p></div></div>
-            <div class="about-text">${g.text}</div>
-            <button class="btn-primary" style="width:100%; margin:0 0 20px;" onclick="openBuyModal('${g.fa}', '${g.game}')">انتخاب بسته و خرید ${g.fa}</button>`;
-        cats.forEach(c => {
-            if(c) html += `<h2 class="section-title"><span>${c}</span></h2>`;
-            html += list.filter(p => (p.cat || '') === c).map(p => productCardHTML(p, true)).join('');
+    function renderProducts(sortType) {
+        if(sortType) currentSort = sortType;
+        let list = currentFilter === 'all' ? [...allProducts] : allProducts.filter(p => p.game === currentFilter);
+        list = list.filter(p => {
+            const fp = finalPrice(p);
+            if(fMin && fp < fMin) return false; if(fMax && fp > fMax) return false;
+            if(fStock && p.inStock === false) return false; if(fDollar && !((p.name + ' ' + (p.cat || '')).includes('دلار'))) return false;
+            return true;
         });
-        if(!list.length) html += '<p style="text-align:center; color:var(--text-muted);">فعلاً محصولی برای این بازی ثبت نشده است.</p>';
-        html += `<h2 class="section-title" style="margin-top:25px;"><span>سایر بازی‌ها</span></h2><div class="game-links">` +
-            Object.keys(GAMES).filter(k => k !== slug).map(k => `<a href="?game=${k}" onclick="event.preventDefault(); openGamePage('${k}')">${GAMES[k].icon} ${GAMES[k].fa}</a>`).join('') + `</div>`;
+        if(currentSort === 'cheap') list.sort((a,b) => a.price - b.price);
+        else if(currentSort === 'expensive') list.sort((a,b) => b.price - a.price);
+        else if(currentSort === 'bestseller') list.sort((a,b) => b.sales - a.sales);
+        else list = roundRobin(list);
+
+        const total = list.length;
+        if(!showAllProducts) list = list.slice(0, 8);
+
+        const container = document.getElementById('productListContainer');
+        if(container) {
+            container.innerHTML = total === 0 ? '<p style="text-align:center; color:var(--text-muted); padding:20px;">محصولی یافت نشد.</p>' : list.map(p => productCardHTML(p)).join('');
+            const btn = document.getElementById('btn-products');
+            if(btn) { btn.style.display = total > 8 ? 'block' : 'none'; btn.innerText = showAllProducts ? 'بستن' : '- نمایش همه (' + fa(total) + ') -'; }
+        }
+    }
+    function sortProducts(type, btn) { btn.parentElement.querySelectorAll('.sort-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); renderProducts(type); }
+    function filterProducts(game, btn) { btn.parentElement.querySelectorAll('.sort-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); currentFilter = game; showAllProducts = false; renderProducts(); }
+    function toggleProducts() { showAllProducts = !showAllProducts; renderProducts(); }
+    function toggleAdvFilters() { document.getElementById('advFilters').classList.toggle('hidden'); }
+    function applyFilters() {
+        fMin = parseInt(document.getElementById('fMin').value) || 0; fMax = parseInt(document.getElementById('fMax').value) || 0;
+        fStock = document.getElementById('fStock').checked; fDollar = document.getElementById('fDollar').checked;
+        showAllProducts = false; renderProducts();
+    }
+    function resetFilters() {
+        document.getElementById('fMin').value = ''; document.getElementById('fMax').value = '';
+        document.getElementById('fStock').checked = false; document.getElementById('fDollar').checked = false; applyFilters();
+    }
+
+    // جستجو
+    function smartSearch() {
+        const query = document.getElementById('searchInput').value.trim().toLowerCase();
+        const box = document.getElementById('autocompleteBox');
+        if(query.length < 2) { box.classList.remove('active'); return; }
+        const results = allProducts.filter(p => p.name.toLowerCase().includes(query) || p.game.toLowerCase().includes(query) || gameLabel(p.game).includes(query)).slice(0, 8);
+        if(results.length > 0) { box.innerHTML = results.map(p => `<div class="autocomplete-item" onclick="selectSearch('${p.name}')">${p.name} <small>(${gameLabel(p.game)})</small></div>`).join(''); box.classList.add('active'); }
+        else { box.innerHTML = `<div class="autocomplete-item">موردی یافت نشد.</div>`; box.classList.add('active'); }
+    }
+    function selectSearch(name) { document.getElementById('searchInput').value = name; document.getElementById('autocompleteBox').classList.remove('active'); showToast('در حال جستجو...'); }
+
+    // ناوبری صفحات
+    function showPage(pageId, noHistory) {
+        document.querySelectorAll('main > section').forEach(sec => sec.classList.add('hidden'));
+        const target = document.getElementById('page-' + pageId);
+        if(target) target.classList.remove('hidden');
+        document.querySelectorAll('.bottom-nav-item').forEach(a => a.classList.remove('active'));
+        if (pageId === 'home') document.querySelector('.bottom-nav-item:nth-child(1)').classList.add('active');
+        if (pageId === 'dashboard') { document.querySelector('.bottom-nav-item:nth-child(4)').classList.add('active'); renderOrders(); }
+        if (pageId === 'cart') renderCart();
+        window.scrollTo(0, 0);
+        if (!noHistory) history.pushState(null, '', pageId === 'home' ? '#' : '#page-' + pageId);
+        currentPage = pageId;
+    }
+
+    // بازی ها
+    function renderGamePage(slug) {
+        const g = GAMES[slug]; const list = allProducts.filter(p => p.game === g.game); const cats = [...new Set(list.map(p => p.cat || ''))];
+        let html = `<div class="breadcrumb"><a onclick="showPage('home')">خانه</a> › <span>بازی‌ها</span> › <b>${g.fa}</b></div>
+            <div class="game-hero ${g.cls}"><div class="hero-icon">${g.icon}</div><div><h1>${g.h1}</h1><p>${g.desc}</p></div></div>
+            <button class="btn-primary" style="width:100%; margin:0 0 20px;" onclick="openBuyModal('${g.fa}', '${g.game}')">خرید ${g.fa}</button>`;
+        cats.forEach(c => { if(c) html += `<h2 class="section-title"><span>${c}</span></h2>`; html += list.filter(p => (p.cat || '') === c).map(p => productCardHTML(p, true)).join(''); });
+        if(!list.length) html += '<p style="text-align:center; color:var(--text-muted);">محصولی یافت نشد.</p>';
         document.getElementById('gamePageContent').innerHTML = html;
     }
+    function openGamePage(slug) { if(!GAMES[slug]) return; history.pushState(null, '', '?game=' + slug); currentGameSlug = slug; renderGamePage(slug); showPage('game', true); }
 
-    function showGame(slug) {
-        const g = GAMES[slug];
-        currentGameSlug = slug;
-        renderGamePage(slug);
-        showPage('game', true);
-        const url = SITE_URL + '?game=' + slug;
-        setMeta(g.title, g.desc, url);
-        setJsonLd({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'خانه', item: SITE_URL },
-            { '@type': 'ListItem', position: 2, name: g.h1, item: url }
-        ] });
+    // سبد خرید و مودال
+    function renderCart() {
+        const box = document.getElementById('cartItemsBox'); const sumBox = document.getElementById('cartSummaryBox');
+        if (!box) return;
+        if (cart.length === 0) { box.innerHTML = '<p style="text-align:center; padding: 30px; color:var(--text-muted);">سبد خرید شما خالی است. 🛒</p>'; if(sumBox) sumBox.style.display = 'none'; return; }
+        if(sumBox) sumBox.style.display = 'block';
+        let subTotal = 0;
+        box.innerHTML = cart.map((item, index) => {
+            const itemTotal = item.price * (item.qty || 1); subTotal += itemTotal;
+            return `<div class="cart-item-row"><div style="flex:1;"><h4 style="font-size:14px;">${item.name}</h4><div style="font-size:11px; color:var(--text-muted); margin-top:4px;">آیدی: <b dir="ltr">${item.playerId}</b></div><div style="font-size:13px; color:var(--green); font-weight:bold; margin-top:4px;">${fa(itemTotal)} تومان</div></div><div style="display:flex; align-items:center; gap:10px;"><button class="btn-sm btn-delete" onclick="removeFromCart(${index})">حذف</button></div></div>`;
+        }).join('');
+        document.getElementById('subTotalPrice').innerText = fa(subTotal) + ' تومان';
+        let discountAmount = 0;
+        if (appliedCoupon) { discountAmount = Math.floor(subTotal * (appliedCoupon.percent / 100)); document.getElementById('discountRow').style.display = 'flex'; document.getElementById('discountPrice').innerText = fa(discountAmount) + ' تومان'; } 
+        else { document.getElementById('discountRow').style.display = 'none'; }
+        document.getElementById('totalPrice').innerText = fa(subTotal - discountAmount) + ' تومان';
     }
-    function openGamePage(slug) {
-        if(!GAMES[slug]) return;
-        history.pushState(null, '', '?game=' + slug);
-        showGame(slug);
+    function removeFromCart(index) { cart.splice(index, 1); localStorage.setItem('iranGameCart', JSON.stringify(cart)); updateCartCount(); renderCart(); showToast('حذف شد.'); }
+    function updateCartCount() { const totalQty = cart.reduce((sum, item) => sum + (item.qty || 1), 0); const el = document.getElementById('cartCount'); if (el) el.innerText = totalQty.toLocaleString('fa-IR'); }
+    
+    function openBuyModal(gameNameFa, gameNameEn, productId) {
+        currentGame = gameNameEn; document.getElementById('modalTitle').innerText = 'خرید ' + gameNameFa; document.getElementById('idLabel').innerText = 'آیدی بازیکن (' + gameNameFa + '):';
+        const savedIds = JSON.parse(localStorage.getItem('iranGamePlayerIds')) || {};
+        document.getElementById('playerId').value = savedIds[gameNameEn] || '';
+        document.getElementById('savedIdHint').style.display = savedIds[gameNameEn] ? 'block' : 'none';
+        
+        const list = allProducts.filter(p => p.game === gameNameEn); const packageList = document.getElementById('packageList');
+        packageList.innerHTML = ''; selectedPackage = productId || null;
+        const cats = [...new Set(list.map(p => p.cat || ''))];
+        cats.forEach(cat => {
+            if (cat) { const t = document.createElement('div'); t.className = 'pkg-cat'; t.innerText = cat; packageList.appendChild(t); }
+            list.filter(p => (p.cat || '') === cat).forEach(p => {
+                const div = document.createElement('div'); const isOut = p.inStock === false;
+                div.className = 'package-item' + (isOut ? ' out' : '') + (selectedPackage === p.id ? ' selected' : '');
+                if (!isOut) { div.onclick = () => { document.querySelectorAll('.package-item').forEach(el => el.classList.remove('selected')); div.classList.add('selected'); selectedPackage = p.id; }; }
+                div.innerHTML = `<span>${p.name}</span> <b>${fa(finalPrice(p))} تومان</b>`; packageList.appendChild(div);
+            });
+        });
+        document.getElementById('buyModal').classList.add('active');
     }
-    function routeFromURL(initial) {
-        const g = new URLSearchParams(location.search).get('game');
-        if(g && GAMES[g]) showGame(g);
-        else if(!initial) showPage('home', true);
-    }
-    window.addEventListener('popstate', () => routeFromURL(false));
-
-    // ================= علاقه‌مندی (بازی و بسته) =================
-    function toggleWishlist(e, gameName) {
-        e.stopPropagation();
-        const btn = e.target;
-        if(wishlist.includes(gameName)) {
-            wishlist = wishlist.filter(g => g !== gameName);
-            btn.classList.remove('active');
-            showToast('از علاقه‌مندی‌ها حذف شد');
-        } else {
-            wishlist.push(gameName);
-            btn.classList.add('active');
-            showToast('به علاقه‌مندی‌ها اضافه شد');
+    function closeBuyModal() { document.getElementById('buyModal').classList.remove('active'); }
+    
+    function addToCartFromModal() {
+        if (!selectedPackage) return alert('لطفاً یک بسته را انتخاب کنید.');
+        const idInput = document.getElementById('playerId').value.trim();
+        if (!idInput) return alert('لطفاً آیدی بازیکن را وارد کنید.');
+        
+        const m = JSON.parse(localStorage.getItem('iranGamePlayerIds')) || {}; m[currentGame] = idInput; localStorage.setItem('iranGamePlayerIds', JSON.stringify(m));
+        const p = allProducts.find(x => x.id === selectedPackage);
+        if (p) {
+            const existing = cart.find(item => item.id === p.id && item.playerId === idInput);
+            if (existing) { existing.qty = (existing.qty || 1) + 1; } 
+            else { cart.push({ id: p.id, game: p.game, name: p.name, price: finalPrice(p), playerId: idInput, qty: 1 }); }
+            localStorage.setItem('iranGameCart', JSON.stringify(cart)); updateCartCount(); showToast('به سبد اضافه شد!'); closeBuyModal();
         }
-        localStorage.setItem('wishlist', JSON.stringify(wishlist));
-        renderWishlist();
+    }
+
+    // کد تخفیف
+    function applyCoupon() {
+        const code = document.getElementById('couponInput').value.trim();
+        if (!code) return;
+        // (منطق ساده برای کدهای پیش فرض)
+        if (code === 'NOROOZ10') { appliedCoupon = { percent: 10 }; showToast('کد تخفیف اعمال شد!'); renderCart(); }
+        else { showToast('کد نامعتبر است!'); appliedCoupon = null; renderCart(); }
+    }
+
+    // پنل کاربری و سفارشات
+    function switchDashTab(tabName, el) {
+        document.querySelectorAll('.dashboard-tabs .dash-tab').forEach(t => t.classList.remove('active')); if(el) el.classList.add('active');
+        document.querySelectorAll('#page-dashboard .dash-content').forEach(c => c.classList.add('hidden'));
+        const target = document.getElementById('dashTab-' + tabName); if(target) target.classList.remove('hidden');
+        if (tabName === 'orders') renderOrders();
+        if (tabName === 'wishlist') renderWishlist();
+    }
+    
+    async function renderOrders() {
+        const list = document.getElementById('ordersList'); if(!list) return;
+        list.innerHTML = 'در حال دریافت...';
+        const { data: { session } } = await _supabase.auth.getSession();
+        if (!session) { list.innerHTML = 'ابتدا وارد شوید.'; return; }
+        const { data: orders, error } = await _supabase.from('orders').select('*').eq('user_id', session.user.id).order('created_at', { ascending: false });
+        if (error || !orders || orders.length === 0) { list.innerHTML = 'هنوز سفارشی ندارید.'; return; }
+        list.innerHTML = orders.map(o => `<div class="order-card"><div style="display:flex; justify-content:space-between; font-weight:bold;"><span>کد: ${o.tracking_code}</span><span style="color:var(--green);">${o.total_amount}</span></div><div class="order-meta">تاریخ: ${new Date(o.created_at).toLocaleDateString('fa-IR')}</div><div class="order-meta" style="color:var(--primary);">وضعیت: ${o.status}</div></div>`).join('');
+    }
+
+    function renderWishlist() {
+        const cont = document.getElementById('wishlistContainer'); if(!cont) return;
+        const items = wishP.map(id => allProducts.find(p => p.id === id)).filter(Boolean);
+        cont.innerHTML = items.length ? items.map(p => `<div class="wish-row"><div><b>${esc(p.name)}</b><br><small>${gameLabel(p.game)} • ${fa(finalPrice(p))} تومان</small></div><button class="btn-sm btn-delete" onclick="toggleWishP(${p.id})">✕</button></div>`).join('') : 'لیست شما خالی است.';
     }
     function toggleWishP(id) {
-        if(wishP.includes(id)) { wishP = wishP.filter(x => x !== id); showToast('بسته از علاقه‌مندی‌ها حذف شد'); }
-        else { wishP.push(id); showToast('بسته به علاقه‌مندی‌ها اضافه شد'); }
-        localStorage.setItem('iranGameWishP', JSON.stringify(wishP));
-        renderWishlist();
-        renderProducts();
-        if(currentPage === 'game' && currentGameSlug) renderGamePage(currentGameSlug);
-    }
-    function renderWishlist() {
-        const cont = document.getElementById('wishlistContainer');
-        let html = '';
-        if(wishlist.length) {
-            html += '<h4 style="margin:5px 0; color:var(--primary);">بازی‌ها</h4>' + wishlist.map(g => {
-                const slug = slugByGame(g);
-                return `<div style="padding:10px; border-bottom:1px solid var(--border-color);">${slug ? `<a onclick="openGamePage('${slug}')">♥ ${gameLabel(g)}</a>` : '♥ ' + esc(g)}</div>`;
-            }).join('');
-        }
-        const items = wishP.map(id => allProducts.find(p => p.id === id)).filter(Boolean);
-        if(items.length) {
-            html += '<h4 style="margin:15px 0 5px; color:var(--primary);">بسته‌ها</h4>' + items.map(p => `
-                <div class="wish-row">
-                    <div><b>${esc(p.name)}</b><br><small style="color:var(--text-muted);">${gameLabel(p.game)} • ${fa(finalPrice(p))} تومان</small></div>
-                    <div style="display:flex; gap:6px;">
-                        ${p.inStock !== false ? `<button class="btn-sm btn-done" onclick="openBuyModal('${gameLabel(p.game)}', '${p.game}', ${p.id})">خرید</button>` : '<small style="color:var(--red);">ناموجود</small>'}
-                        <button class="btn-sm btn-delete" onclick="toggleWishP(${p.id})">✕</button>
-                    </div>
-                </div>`).join('');
-        }
-        cont.innerHTML = html || 'لیست شما خالی است.';
-
-        document.querySelectorAll('.wishlist-btn').forEach(btn => {
-            const gameName = btn.getAttribute('onclick').split("'")[1];
-            if(wishlist.includes(gameName)) btn.classList.add('active');
-            else btn.classList.remove('active');
-        });
+        if(wishP.includes(id)) { wishP = wishP.filter(x => x !== id); showToast('حذف شد'); } else { wishP.push(id); showToast('اضافه شد'); }
+        localStorage.setItem('iranGameWishP', JSON.stringify(wishP)); renderWishlist(); renderProducts();
     }
 
-    // ================= نظرات کاربران با ستاره =================
+    // نظرات
     let reviews = JSON.parse(localStorage.getItem('iranGameReviews')) || [];
     let reviewStars = 0;
-    function setStars(n) {
-        reviewStars = n;
-        document.querySelectorAll('#starPicker span').forEach((s, i) => s.classList.toggle('on', i < n));
-    }
+    function setStars(n) { reviewStars = n; document.querySelectorAll('#starPicker span').forEach((s, i) => s.classList.toggle('on', i < n)); }
     function submitReview() {
         const name = document.getElementById('reviewName').value.trim() || 'کاربر';
         const text = document.getElementById('reviewText').value.trim();
-        if(!reviewStars) return alert('لطفاً ستاره‌ی امتیاز را انتخاب کنید.');
-        if(text.length < 3) return alert('لطفاً متن نظر را بنویسید.');
-        const orders = JSON.parse(localStorage.getItem('iranGameOrders')) || [];
-        reviews.unshift({ id: Date.now(), name: name, stars: reviewStars, text: text, date: new Date().toLocaleDateString('fa-IR'), verified: orders.length > 0 });
-        localStorage.setItem('iranGameReviews', JSON.stringify(reviews));
-        document.getElementById('reviewName').value = '';
-        document.getElementById('reviewText').value = '';
-        setStars(0);
-        renderReviews();
-        showToast('نظر شما ثبت شد. ممنون! 🙏');
+        if(!reviewStars) return alert('ستاره را انتخاب کنید.'); if(text.length < 3) return alert('متن نظر را بنویسید.');
+        reviews.unshift({ id: Date.now(), name: name, stars: reviewStars, text: text, date: new Date().toLocaleDateString('fa-IR') });
+        localStorage.setItem('iranGameReviews', JSON.stringify(reviews)); document.getElementById('reviewName').value = ''; document.getElementById('reviewText').value = ''; setStars(0); renderReviews(); showToast('ثبت شد!');
     }
     function renderReviews() {
-        const cont = document.getElementById('reviewsContainer');
-        const sum = document.getElementById('reviewSummary');
-        if(!cont) return;
-        if(reviews.length === 0) {
-            cont.innerHTML = '<div class="review-card" style="flex:0 0 100%; text-align:center; color:var(--text-muted);">هنوز نظری ثبت نشده است. اولین نفر باشید!</div>';
-            sum.innerText = '';
-            return;
-        }
-        const colors = ['#3b82f6', '#22c55e', '#f59e0b', '#8b5cf6', '#ec4899', '#64748b'];
-        cont.innerHTML = reviews.map(r => `
-            <div class="review-card">
-                <div class="review-header">
-                    <div class="review-avatar" style="background:${colors[r.name.charCodeAt(0) % colors.length]};">${esc(r.name.charAt(0))}</div>
-                    <div class="review-info"><h5>${esc(r.name)} ${r.verified ? '<span class="verified-badge" title="خریدار">✔</span>' : ''}</h5><div class="review-stars">${'★'.repeat(r.stars)}${'☆'.repeat(5 - r.stars)}</div></div>
-                </div>
-                <p>${esc(r.text)}</p>
-                <small style="color:var(--text-muted);">${r.date}</small>
-            </div>`).join('');
-        const avg = reviews.reduce((s, r) => s + r.stars, 0) / reviews.length;
-        sum.innerText = 'میانگین ' + avg.toLocaleString('fa-IR', { maximumFractionDigits: 1 }) + ' از ۵ (' + fa(reviews.length) + ' نظر)';
+        const cont = document.getElementById('reviewsContainer'); if(!cont) return;
+        cont.innerHTML = reviews.length ? reviews.map(r => `<div class="review-card"><div class="review-header"><div class="review-avatar">${esc(r.name.charAt(0))}</div><div class="review-info"><h5>${esc(r.name)}</h5><div class="review-stars">${'★'.repeat(r.stars)}${'☆'.repeat(5 - r.stars)}</div></div></div><p>${esc(r.text)}</p><small>${r.date}</small></div>`).join('') : '<div class="review-card" style="flex:0 0 100%; text-align:center;">هنوز نظری نیست.</div>';
     }
 
-    // ================= FOMO و جایزه =================
-    const fomoNames = ['علی', 'سارا', 'رضا', 'نیما', 'محمد', 'مریم', 'امیر', 'حسین', 'فاطمه'];
-    const fomoItems = ['جم فری فایر', 'سی‌پی کالاف', 'یوس پابجی', 'گلد پس کلش', 'روبا کس'];
-    setInterval(() => {
-        const popup = document.getElementById('fomoPopup');
-        document.getElementById('fomoName').innerText = fomoNames[Math.floor(Math.random() * fomoNames.length)];
-        document.getElementById('fomoItem').innerText = fomoItems[Math.floor(Math.random() * fomoItems.length)];
-        popup.classList.add('show');
-        setTimeout(() => popup.classList.remove('show'), 5000);
-    }, 15000);
-
-    function checkDailyReward() {
-        const lastLogin = localStorage.getItem('lastLogin');
-        const today = new Date().toDateString();
-        if(lastLogin !== today) {
-            setTimeout(() => document.getElementById('dailyRewardModal').classList.add('active'), 2000);
-            localStorage.setItem('lastLogin', today);
-        }
+    // افکت ها و تایمر
+    function tickCountdown() {
+        const diff = Math.max(0, new Date().setHours(23, 59, 59, 999) - Date.now());
+        const p2 = n => n.toLocaleString('fa-IR', { minimumIntegerDigits: 2, useGrouping: false });
+        const h = document.getElementById('hours'); if(h) h.innerText = p2(Math.floor(diff / 3600000));
+        const m = document.getElementById('minutes'); if(m) m.innerText = p2(Math.floor(diff % 3600000 / 60000));
+        const s = document.getElementById('seconds'); if(s) s.innerText = p2(Math.floor(diff % 60000 / 1000));
+    }
+    setInterval(tickCountdown, 1000); tickCountdown();
+    
+    function initAutoSliders() {
+        document.querySelectorAll('.slider-track').forEach(track => {
+            const n = track.children.length; if(n < 2) return; let i = 0;
+            setInterval(() => { i = (i + 1) % n; track.children[i].scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' }); }, 5000);
+        });
     }
 
-    // ================= کدهای تخفیف =================
-    function getLocalCoupons() { return JSON.parse(localStorage.getItem('iranGameCoupons')) || []; }
-    function saveLocalCoupons(arr) { localStorage.setItem('iranGameCoupons', JSON.stringify(arr)); }
-    function getCouponUsage() { return JSON.parse(localStorage.getItem('iranGameCouponUsage')) || {}; }
-    function findCoupon(code) { return [...PUBLIC_COUPONS, ...getLocalCoupons()].find(c => c.code === code); }
-
-    function validateCoupon(code) {
-        const c = findCoupon(code);
-        if(!c) return { ok: false, msg: 'کد تخفیف نامعتبر است!' };
-        if(c.expires && new Date() > new Date(c.expires + 'T23:59:59')) return { ok: false, msg: 'این کد تخفیف منقضی شده است!' };
-        const used = getCouponUsage()[c.code] || 0;
-        if(c.maxUses > 0 && used >= c.maxUses) return { ok: false, msg: 'سقف استفاده از این کد پر شده است!' };
-        return { ok: true, coupon: c };
-    }
-
-    // کد یک‌بار مصرف و ۷ روزه برای برنده‌های گردونه
-    function createWheelCoupon(percent) {
-        const code = 'GEM' + percent + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
-        const exp = new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10);
-        const list = getLocalCoupons();
-        list.push({ code: code, percent: percent, expires: exp, maxUses: 1, source: 'wheel' });
-        saveLocalCoupons(list);
-        return code;
-    }
-
-    // ================= گردونه شانس =================
-    let isSpinning = false;
-    let wheelRotation = 0;
-    const wheelPrizes = [
-        { type: 'lose', label: 'پوچ' }, { type: 'win', label: '۲۰٪', value: 20 }, { type: 'lose', label: 'پوچ' }, { type: 'lose', label: 'پوچ' }, { type: 'lose', label: 'پوچ' },
-        { type: 'win', label: '۵۰٪', value: 50 }, { type: 'lose', label: 'پوچ' }, { type: 'lose', label: 'پوچ' }, { type: 'lose', label: 'پوچ' }, { type: 'win', label: '۱۰۰٪', value: 100 }
-    ];
-    function openWheelModal() { document.getElementById('wheelModal').classList.add('active'); document.getElementById('wheelResult').innerText = ''; }
-    function spinWheel() {
-        if(isSpinning) return;
-        isSpinning = true;
-        document.getElementById('wheelResult').innerText = 'در حال چرخش...';
-        let rand = Math.random();
-        let targetIndex;
-        // احتمال‌ها: ۱۰۰٪ = ۰٫۰۱٪ ، ۵۰٪ = ۰٫۳٪ ، ۲۰٪ = ۱٫۵٪ ، بقیه پوچ
-        if (rand < 0.0001) { targetIndex = 9; }
-        else if (rand < 0.0031) { targetIndex = 5; }
-        else if (rand < 0.0181) { targetIndex = 1; }
-        else { targetIndex = [0, 2, 3, 4, 6, 7, 8][Math.floor(Math.random() * 7)]; }
-
-        // وسط قاچ هدف + کمی جابه‌جایی تصادفی داخل همان قاچ
-        const sliceAngle = 36;
-        const stopAngle = (targetIndex * sliceAngle) + (sliceAngle / 2) + (Math.random() * 20 - 10);
-        // زاویه‌ی فعلی گردونه حساب می‌شود تا همیشه دقیقاً روی قاچ هدف بایستد
-        const current = wheelRotation % 360;
-        const needed = (((360 - stopAngle) - current) % 360 + 360) % 360;
-        wheelRotation += 360 * 6 + needed;
-        document.getElementById('wheel').style.transform = `rotate(${wheelRotation}deg)`;
-
-        setTimeout(() => {
-            isSpinning = false;
-            const prize = wheelPrizes[targetIndex];
-            if (prize.type === 'win') {
-                const code = createWheelCoupon(prize.value);
-                document.getElementById('wheelResult').innerHTML = `<b style="color:var(--green); font-size:16px;">🎉 تبریک! شما برنده ${prize.label} تخفیف شدید!</b><br><span style="font-size:13px;">کد شما: <b dir="ltr" style="display:inline-block;">${code}</b></span><br><small style="color:var(--text-muted);">یک‌بار مصرف و ۷ روز اعتبار (روی همین مرورگر)</small>`;
-                triggerConfetti();
-            } else {
-                document.getElementById('wheelResult').innerHTML = `<b style="color:var(--red);">متاسفانه اینبار برنده نشدید.</b>`;
-            }
-        }, 5100);
-    }
     function triggerConfetti() {
         const colors = ['#ef4444', '#3b82f6', '#f59e0b', '#10b981', '#8b5cf6', '#ec4899'];
         const container = document.getElementById('confetti-container');
         for (let i = 0; i < 100; i++) {
-            const confetti = document.createElement('div');
-            confetti.classList.add('confetti');
-            confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
-            confetti.style.left = (Math.random() * 100) + 'vw';
-            confetti.style.width = (Math.random() * 8 + 6) + 'px';
-            confetti.style.height = (Math.random() * 8 + 6) + 'px';
-            const anim = Math.random() * 2 + 2;
-            confetti.style.animation = `fall ${anim}s linear ${Math.random() * 0.5}s forwards`;
-            container.appendChild(confetti);
-            setTimeout(() => { confetti.remove(); }, (anim + 0.5) * 1000);
+            const confetti = document.createElement('div'); confetti.classList.add('confetti'); confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)]; confetti.style.left = (Math.random() * 100) + 'vw'; confetti.style.animation = `fall ${Math.random() * 2 + 2}s linear forwards`; container.appendChild(confetti); setTimeout(() => confetti.remove(), 4000);
         }
     }
-
-    // ================= آیدی ذخیره‌شده بازیکن =================
-    function getSavedIds() { return JSON.parse(localStorage.getItem('iranGamePlayerIds')) || {}; }
-    function saveGameId(game, id) {
-        const m = getSavedIds(); m[game] = id;
-        localStorage.setItem('iranGamePlayerIds', JSON.stringify(m));
-    }
-
-    // ================= سبد خرید و پرداخت =================
-    function openBuyModal(gameNameFa, gameNameEn, productId) {
-        currentGame = gameNameEn;
-            document.getElementById('modalTitle').innerText = 'خرید ' + gameNameFa;
-        document.getElementById('idLabel').innerText = 'آیدی بازیکن (' + gameNameFa + '):';
-        
-        // پر کردن آیدی ذخیره شده قبلی
-        const savedIds = getSavedIds();
-        const playerIdInput = document.getElementById('playerId');
-        const savedIdHint = document.getElementById('savedIdHint');
-        if (savedIds[gameNameEn]) {
-            playerIdInput.value = savedIds[gameNameEn];
-            savedIdHint.style.display = 'block';
-        } else {
-            playerIdInput.value = '';
-            savedIdHint.style.display = 'none';
-        }
-
-        // نمایش لیست بسته‌ها
-        const list = allProducts.filter(p => p.game === gameNameEn);
-        const packageList = document.getElementById('packageList');
-        packageList.innerHTML = '';
-        selectedPackage = productId ? productId : null;
-
-        const cats = [...new Set(list.map(p => p.cat || ''))];
-        cats.forEach(cat => {
-            if (cat) {
-                const catTitle = document.createElement('div');
-                catTitle.className = 'pkg-cat';
-                catTitle.innerText = cat;
-                packageList.appendChild(catTitle);
-            }
-            
-            list.filter(p => (p.cat || '') === cat).forEach(p => {
-                const div = document.createElement('div');
-                const isOut = p.inStock === false;
-                div.className = 'package-item' + (isOut ? ' out' : '') + (selectedPackage === p.id ? ' selected' : '');
-                
-                if (!isOut) {
-                    div.onclick = () => {
-                        document.querySelectorAll('.package-item').forEach(el => el.classList.remove('selected'));
-                        div.classList.add('selected');
-                        selectedPackage = p.id;
-                    };
-                }
-                div.innerHTML = `<span>${p.name}</span> <b>${fa(finalPrice(p))} تومان</b>`;
-                packageList.appendChild(div);
-            });
-        });
-
-        document.getElementById('buyModal').classList.add('active');
-    }
-
-    function closeBuyModal() {
-        document.getElementById('buyModal').classList.remove('active');
-    }
-
-    function addToCartFromModal() {
-        if (!selectedPackage) {
-            alert('لطفاً یک بسته را انتخاب کنید.');
-            return;
-        }
-        const idInput = document.getElementById('playerId').value.trim();
-        if (!idInput) {
-            alert('لطفاً آیدی بازیکن را وارد کنید.');
-            return;
-        }
-        
-        saveGameId(currentGame, idInput);
-        
-        const p = allProducts.find(x => x.id === selectedPackage);
-        if (p) {
-            const existing = cart.find(item => item.id === p.id && item.playerId === idInput);
-            if (existing) {
-                existing.qty = (existing.qty || 1) + 1;
-            } else {
-                cart.push({ id: p.id, game: p.game, name: p.name, price: finalPrice(p), playerId: idInput, qty: 1 });
-            }
-            localStorage.setItem('iranGameCart', JSON.stringify(cart));
-            
-            const totalQty = cart.reduce((sum, item) => sum + (item.qty || 1), 0);
-            document.getElementById('cartCount').innerText = totalQty.toLocaleString('fa-IR');
-            
-            showToast('محصول به سبد خرید اضافه شد!');
-            closeBuyModal();
+    
+    function checkDailyReward() {
+        if(localStorage.getItem('lastLogin') !== new Date().toDateString()) {
+            setTimeout(() => document.getElementById('dailyRewardModal').classList.add('active'), 2000); localStorage.setItem('lastLogin', new Date().toDateString());
         }
     }
-
-  
- // بستن تگ‌های اسکریپت و اچ‌تی‌ام‌ال
-
-    // ================= سیستم جابه‌جایی بین صفحات =================
-function showPage(pageId, noHistory) {
-    // مخفی کردن همه صفحات
-    document.querySelectorAll('main > section').forEach(sec => sec.classList.add('hidden'));
     
-    // نمایش صفحه انتخاب شده
-    const target = document.getElementById('page-' + pageId);
-    if(target) target.classList.remove('hidden');
-
-    // آپدیت کردن منوی پایین
-    document.querySelectorAll('.bottom-nav-item').forEach(a => a.classList.remove('active'));
-    if (pageId === 'home') document.querySelector('.bottom-nav-item:nth-child(1)').classList.add('active');
-    if (pageId === 'dashboard') document.querySelector('.bottom-nav-item:nth-child(4)').classList.add('active');
-    
-    // اگر به سبد خرید رفتیم، آن را رندر کن
-    if (pageId === 'cart') renderCart();
-    
-    // اسکرول به بالا
-    window.scrollTo(0, 0);
-    
-    // تغییر آدرس در مرورگر
-    if (!noHistory) {
-        history.pushState(null, '', pageId === 'home' ? '#' : '#page-' + pageId);
+    function accessAdmin() {
+        const pass = prompt('رمز مدیریت:');
+        if (pass === 'admin') { showPage('admin'); renderAdminOrders(); } else if (pass !== null) { alert('اشتباه است!'); }
     }
-}
-
-// ================= سیستم سبد خرید =================
-function renderCart() {
-    const box = document.getElementById('cartItemsBox');
-    const sumBox = document.getElementById('cartSummaryBox');
-    if (!box) return;
-
-    if (cart.length === 0) {
-        box.innerHTML = '<p style="text-align:center; padding: 30px; color:var(--text-muted);">سبد خرید شما خالی است. 🛒</p>';
-        if(sumBox) sumBox.style.display = 'none';
-        return;
-    }
-
-    if(sumBox) sumBox.style.display = 'block';
-    let subTotal = 0;
-
-    box.innerHTML = cart.map((item, index) => {
-        const itemTotal = item.price * (item.qty || 1);
-        subTotal += itemTotal;
-        return `
-        <div class="cart-item-row">
-            <div style="flex:1;">
-                <h4 style="font-size:14px;">${item.name}</h4>
-                <div style="font-size:11px; color:var(--text-muted); margin-top:4px;">آیدی: <b dir="ltr">${item.playerId}</b></div>
-                <div style="font-size:13px; color:var(--green); font-weight:bold; margin-top:4px;">${fa(itemTotal)} تومان</div>
-            </div>
-            <div style="display:flex; align-items:center; gap:10px;">
-                <button class="btn-sm btn-delete" onclick="removeFromCart(${index})">حذف</button>
-            </div>
-        </div>`;
-    }).join('');
-
-    document.getElementById('subTotalPrice').innerText = fa(subTotal) + ' تومان';
     
-    let discountAmount = 0;
-    if (appliedCoupon) {
-        discountAmount = Math.floor(subTotal * (appliedCoupon.percent / 100));
-        document.getElementById('discountRow').style.display = 'flex';
-        document.getElementById('discountPrice').innerText = fa(discountAmount) + ' تومان';
-    } else {
-        document.getElementById('discountRow').style.display = 'none';
-    }
-
-    document.getElementById('totalPrice').innerText = fa(subTotal - discountAmount) + ' تومان';
-}
-
-function removeFromCart(index) {
-    cart.splice(index, 1);
-    localStorage.setItem('iranGameCart', JSON.stringify(cart));
-    updateCartCount();
-    renderCart();
-    showToast('محصول از سبد خرید حذف شد.');
-}
-
-function updateCartCount() {
-    const totalQty = cart.reduce((sum, item) => sum + (item.qty || 1), 0);
-    const el = document.getElementById('cartCount');
-    if (el) el.innerText = totalQty.toLocaleString('fa-IR');
-}
-
-// ================= کد تخفیف و پرداخت =================
-function applyCoupon() {
-    const code = document.getElementById('couponInput').value.trim();
-    if (!code) return;
-    
-    const result = validateCoupon(code);
-    if (result.ok) {
-        appliedCoupon = result.coupon;
-        discountPercent = result.coupon.percent;
-        showToast('کد تخفیف اعمال شد! 🎉');
-        renderCart();
-    } else {
-        showToast(result.msg);
-        appliedCoupon = null;
-        discountPercent = 0;
-        renderCart();
-    }
-}
-
-                    if(el) el.classList.add('active');
+    function switchAdminTab(tabId, el) {
+        document.querySelectorAll('#page-admin .dashboard-tabs .dash-tab').forEach(t => t.classList.remove('active')); if(el) el.classList.add('active');
         document.querySelectorAll('#page-admin .dash-content').forEach(c => c.classList.add('hidden'));
-        const target = document.getElementById('adminTab-' + tabId);
-        if(target) target.classList.remove('hidden');
-        if (tabId === 'admin-orders' && typeof renderAdminOrders === 'function') renderAdminOrders();
-    };
-});
-    </script>
-        <!-- ================= اتصال به دیتابیس Supabase ================= -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script>
-        // 1. تنظیمات اتصال (اطلاعات پروژه شما)
-        const supabaseUrl = 'https://einlxuhgruftfvptsoxs.supabase.co';
-        const supabaseKey = 'sb_publishable_3C7sEaSxjm25Jg4LSvU-CQ_Gg-L4IFk';
-        const _supabase = supabase.createClient(supabaseUrl, supabaseKey);
-
-        // 2. تابعی که محصولات را از دیتابیس می‌خواند
-        async function loadProductsFromDB() {
-            try {
-                const { data, error } = await _supabase.from('products').select('*');
-
-                if (error) {
-                    console.error('خطا در دریافت محصولات:', error);
-                    return;
-                }
-
-                if (data && data.length > 0) {
-                    // تبدیل اطلاعات دیتابیس به فرمت سایت
-                    allProducts = data.map(p => ({
-                        id: p.id,
-                        game: p.game,
-                        name: p.name,
-                        price: p.price,
-                        inStock: p.in_stock !== false,
-                        cat: p.category || 'بسته‌ها',
-                        sales: Math.floor(Math.random() * 100)
-                    }));
-
-                    // رندر کردن مجدد محصولات روی صفحه
-                    if (typeof renderProducts === 'function') renderProducts();
-                    if (typeof setSliderPrice === 'function') setSliderPrice();
-                    
-                    console.log('✅ محصولات با موفقیت از دیتابیس ساباپیس لود شدند.');
-                }
-            } catch (err) {
-                console.error('خطای شبکه:', err);
-            }
-        }
-
-        // 3. اجرای دستور بعد از لود شدن سایت
-        document.addEventListener('DOMContentLoaded', () => {
-            // 2 ثانیه صبر می‌کنیم تا سایت بالا بیاید، بعد دیتابیس رو چک می‌کنیم
-            setTimeout(loadProductsFromDB, 2000);
-        });
-</script>
-    <!-- ================= کدهای جدید برای انتقال محصولات و تست اتصال ================= -->
-<script>
-    // 1. تابع تست اتصال به دیتابیس
-    async function testDBConnection() {
-        const { data, error } = await _supabase.from('products').select('*');
-        if (error) {
-            alert('❌ خطا در اتصال به دیتابیس: ' + error.message);
-        } else {
-            alert('✅ اتصال برقرار است. تعداد محصولات در دیتابیس: ' + data.length);
-        }
+        const target = document.getElementById('adminTab-' + tabId); if(target) target.classList.remove('hidden');
     }
 
-    // 2. تابع انتقال همه ۱۲۰ محصول کد به دیتابیس
-    async function uploadAllProductsToDB() {
-        if(!confirm('آیا می‌خواهید تمام محصولات پیش‌فرض سایت را در دیتابیس آپلود کنید؟ (محصولات قبلی دیتابیس پاک می‌شوند)')) return;
-        
-        showToast('در حال آپلود محصولات... لطفا صبر کنید.');
-        
-        // تبدیل فرمت محصولات کد به فرمت دیتابیس
-        const productsToUpload = allProducts.map(p => ({
-            name: p.name,
-            game: p.game,
-            price: p.price,
-            category: p.cat || 'بسته‌ها',
-            in_stock: p.inStock !== false
-        }));
-
-        // پاک کردن دیتابیس فعلی
-        await _supabase.from('products').delete().neq('id', 0);
-
-        // آپلود همه محصولات به صورت یکجا
-        const { error } = await _supabase.from('products').insert(productsToUpload);
-
-        if (error) {
-            alert('❌ خطا در آپلود: ' + error.message);
-        } else {
-            alert('✅ تمام محصولات با موفقیت در دیتابیس ذخیره شدند!');
-            location.reload(); // رفرش صفحه
-        }
-    }
-    </script>
-    <!-- ================= سیستم احراز هویت (Auth) ================= -->
-<script>
+    // ================= سیستم احراز هویت (Auth) =================
     let isLoginMode = true;
+    document.addEventListener('DOMContentLoaded', () => {
+        const toggleLink = document.getElementById('authToggleLink');
+        const authForm = document.getElementById('authForm');
+        
+        if (toggleLink) {
+            toggleLink.addEventListener('click', (e) => {
+                e.preventDefault(); isLoginMode = !isLoginMode;
+                document.getElementById('authTitle').innerText = isLoginMode ? 'ورود به ایران گیم' : 'ثبت‌نام در ایران گیم';
+                document.getElementById('authSubmitBtn').innerText = isLoginMode ? 'ورود به حساب' : 'ساخت حساب جدید';
+                document.getElementById('authToggleText').innerText = isLoginMode ? 'حساب کاربری ندارید؟' : 'قبلاً ثبت‌نام کرده‌اید؟';
+                document.getElementById('authToggleLink').innerText = isLoginMode ? 'ثبت‌نام کنید' : 'وارد شوید';
+                document.getElementById('authMessage').innerText = '';
+            });
+        }
+        
+        if (authForm) {
+            authForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const email = document.getElementById('authEmail').value;
+                const password = document.getElementById('authPassword').value;
+                const msgEl = document.getElementById('authMessage'); const btn = document.getElementById('authSubmitBtn');
+                msgEl.innerText = ''; btn.innerText = 'لطفا صبر کنید...'; btn.disabled = true;
+                
+                if (password.length < 8) { msgEl.style.color = 'var(--red)'; msgEl.innerText = '❌ رمز باید ۸ کاراکتر باشد.'; btn.innerText = 'تلاش مجدد'; btn.disabled = false; return; }
+                
+                try {
+                    if (isLoginMode) {
+                        const { data, error } = await _supabase.auth.signInWithPassword({ email, password }); if (error) throw error;
+                        msgEl.style.color = 'var(--green)'; msgEl.innerText = '✅ وارد شدید!'; setTimeout(() => { updateLoginUI(data.user); showPage('dashboard'); }, 1000);
+                    } else {
+                        const { data, error } = await _supabase.auth.signUp({ email, password }); if (error) throw error;
+                        msgEl.style.color = 'var(--green)'; msgEl.innerText = '✅ ثبت‌نام شد! وارد شوید.'; isLoginMode = true;
+                        document.getElementById('authTitle').innerText = 'ورود به ایران گیم'; document.getElementById('authSubmitBtn').innerText = 'ورود به حساب';
+                    }
+                } catch (error) { msgEl.style.color = 'var(--red)'; msgEl.innerText = '❌ خطا: ' + error.message; } 
+                finally { if (msgEl.style.color !== 'var(--green)') btn.innerText = isLoginMode ? 'ورود' : 'ثبت‌نام'; btn.disabled = false; }
+            });
+        }
+        
+        _supabase.auth.getSession().then(({ data: { session } }) => { updateLoginUI(session ? session.user : null); });
+        loadProductsFromDB(); // شروع لود محصولات
+    });
 
-    // تغییر بین حالت ورود و ثبت‌نام
-    const toggleLink = document.getElementById('authToggleLink');
-    if(toggleLink) {
-        toggleLink.addEventListener('click', (e) => {
-            e.preventDefault();
-            isLoginMode = !isLoginMode;
-            document.getElementById('authTitle').innerText = isLoginMode ? 'ورود به ایران گیم' : 'ثبت‌نام در ایران گیم';
-            document.getElementById('authSubmitBtn').innerText = isLoginMode ? 'ورود به حساب' : 'ساخت حساب جدید';
-            document.getElementById('authToggleText').innerText = isLoginMode ? 'حساب کاربری ندارید؟' : 'قبلاً ثبت‌نام کرده‌اید؟';
-            document.getElementById('authToggleLink').innerText = isLoginMode ? 'ثبت‌نام کنید' : 'وارد شوید';
-            document.getElementById('authMessage').innerText = '';
-        });
+    function updateLoginUI(user) {
+        const loginBtn = document.getElementById('loginBtn');
+        if (loginBtn) {
+            if (user) { loginBtn.innerText = 'پروفایل'; loginBtn.onclick = () => showPage('dashboard'); loginBtn.style.background = 'var(--green)'; loginBtn.style.color = 'white'; } 
+            else { loginBtn.innerText = 'ورود / ثبت‌نام'; loginBtn.onclick = () => showPage('login'); loginBtn.style.background = 'transparent'; loginBtn.style.color = 'var(--primary)'; }
+        }
     }
 
-    // فرم ارسال
-    const authForm = document.getElementById('authForm');
-    if(authForm) {
-        authForm.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const email = document.getElementById('authEmail').value;
-            const password = document.getElementById('authPassword').value;
-            const msgEl = document.getElementById('authMessage');
-            const btn = document.getElementById('authSubmitBtn');
-
-            msgEl.innerText = '';
-            btn.innerText = 'لطفا صبر کنید...';
-            btn.disabled = true;
-
-            // 1. چک کردن طول رمز عبور (حداقل ۸ کاراکتر)
-            if (password.length < 8) {
-                msgEl.style.color = 'var(--red)';
-                msgEl.innerText = '❌ رمز عبور باید حداقل ۸ کاراکتر باشد.';
-                btn.innerText = isLoginMode ? 'ورود به حساب' : 'ساخت حساب جدید';
-                btn.disabled = false;
-                return;
-            }
-
-            // 2. چک کردن دامنه ایمیل
-            const allowedDomains = ['gmail.com', 'yahoo.com', 'outlook.com', 'hotmail.com', 'icloud.com'];
-            const emailDomain = email.split('@')[1];
-            if (!allowedDomains.includes(emailDomain)) {
-                msgEl.style.color = 'var(--red)';
-                msgEl.innerText = '❌ لطفاً از یک ایمیل معتبر (مثل Gmail) استفاده کنید.';
-                btn.innerText = isLoginMode ? 'ورود به حساب' : 'ساخت حساب جدید';
-                btn.disabled = false;
-                return;
-            }
-
-            // 3. اتصال به ساباپیس
-            try {
-                if (isLoginMode) {
-                    const { data, error } = await _supabase.auth.signInWithPassword({ email, password });
-                    if (error) throw error;
-                    msgEl.style.color = 'var(--green)';
-                    msgEl.innerText = '✅ با موفقیت وارد شدید!';
-                    setTimeout(() => { updateLoginUI(data.user); showPage('dashboard'); }, 1000);
-                } else {
-                    const { data, error } = await _supabase.auth.signUp({ email, password });
-                    if (error) throw error;
-                    msgEl.style.color = 'var(--green)';
-                    msgEl.innerText = '✅ ثبت‌نام موفق! حالا می‌توانید وارد شوید.';
-                    isLoginMode = true;
-                    document.getElementById('authTitle').innerText = 'ورود به ایران گیم';
-                    document.getElementById('authSubmitBtn').innerText = 'ورود به حساب';
-                    document.getElementById('authToggleText').innerText = 'حساب کاربری ندارید؟';
-                    document.getElementById('authToggleLink').innerText = 'ثبت‌نام کنید';
-                }
-
-                    <!-- ================= کدهای یکپارچه بک‌اند و تکمیل سایت ================= -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script>
-        // 1. اتصال به ساباپیس
-        const supabaseUrl = 'https://einlxuhgruftfvptsoxs.supabase.co';
-        const supabaseKey = 'sb_publishable_3C7sEaSxjm25Jg4LSvU-CQ_Gg-L4IFk';
-        const _supabase = window.supabase.createClient(supabaseUrl, supabaseKey);
-
-        // 2. سیستم لاگین و ثبت‌نام
-        let isLoginMode = true;
-        document.addEventListener('DOMContentLoaded', () => {
-            const toggleLink = document.getElementById('authToggleLink');
-            const authForm = document.getElementById('authForm');
-
-            if (toggleLink) {
-                toggleLink.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    isLoginMode = !isLoginMode;
-                    document.getElementById('authTitle').innerText = isLoginMode ? 'ورود به ایران گیم' : 'ثبت‌نام در ایران گیم';
-                    document.getElementById('authSubmitBtn').innerText = isLoginMode ? 'ورود به حساب' : 'ساخت حساب جدید';
-                    document.getElementById('authToggleText').innerText = isLoginMode ? 'حساب کاربری ندارید؟' : 'قبلاً ثبت‌نام کرده‌اید؟';
-                    document.getElementById('authToggleLink').innerText = isLoginMode ? 'ثبت‌نام کنید' : 'وارد شوید';
-                    document.getElementById('authMessage').innerText = '';
-                });
-            }
-
-            if (authForm) {
-                authForm.addEventListener('submit', async (e) => {
-                    e.preventDefault();
-                    const email = document.getElementById('authEmail').value;
-                    const password = document.getElementById('authPassword').value;
-                    const msgEl = document.getElementById('authMessage');
-                    const btn = document.getElementById('authSubmitBtn');
-
-                    msgEl.innerText = ''; btn.innerText = 'صبر کنید...'; btn.disabled = true;
-
-                    if (password.length < 8) {
-                        msgEl.style.color = 'var(--red)'; msgEl.innerText = '❌ رمز عبور باید حداقل ۸ کاراکتر باشد.';
-                        btn.innerText = isLoginMode ? 'ورود' : 'ثبت‌نام'; btn.disabled = false; return;
-                    }
-
-                    try {
-                        if (isLoginMode) {
-                            const { data, error } = await _supabase.auth.signInWithPassword({ email, password });
-                            if (error) throw error;
-                            msgEl.style.color = 'var(--green)'; msgEl.innerText = '✅ با موفقیت وارد شدید!';
-                            setTimeout(() => { updateLoginUI(data.user); showPage('dashboard'); }, 1000);
-                        } else {
-                            const { data, error } = await _supabase.auth.signUp({ email, password });
-                            if (error) throw error;
-                            msgEl.style.color = 'var(--green)'; msgEl.innerText = '✅ ثبت‌نام موفق! حالا وارد شوید.';
-                            isLoginMode = true; document.getElementById('authTitle').innerText = 'ورود به ایران گیم';
-                            document.getElementById('authSubmitBtn').innerText = 'ورود به حساب';
-                        }
-                    } catch (error) {
-                        msgEl.style.color = 'var(--red)';
-                        msgEl.innerText = error.message.includes('Invalid login') ? '❌ ایمیل یا رمز اشتباه است.' : '❌ خطا: ' + error.message;
-                    } finally {
-                        if (msgEl.style.color !== 'var(--green)') btn.innerText = isLoginMode ? 'ورود' : 'ثبت‌نام';
-                        btn.disabled = false;
-                    }
-                });
-            }
-
-            _supabase.auth.getSession().then(({ data: { session } }) => {
-                updateLoginUI(session ? session.user : null);
-            });
-        });
-
-        function updateLoginUI(user) {
-            const loginBtn = document.getElementById('loginBtn');
-            if (loginBtn) {
-                if (user) {
-                    loginBtn.innerText = 'پروفایل کاربری'; loginBtn.onclick = () => showPage('dashboard');
-                    loginBtn.style.background = 'var(--green)'; loginBtn.style.color = 'white';
-                } else {
-                    loginBtn.innerText = 'ورود / ثبت‌نام'; loginBtn.onclick = () => showPage('login');
-                    loginBtn.style.background = 'transparent'; loginBtn.style.color = 'var(--primary)';
-                }
-            }
-        }
-
-        // 3. ثبت سفارش در دیتابیس
-        async function checkout() {
-            if (cart.length === 0) return showToast('سبد خرید شما خالی است!');
-            
-            const { data: { session } } = await _supabase.auth.getSession();
-            if (!session) {
-                showToast('برای ثبت سفارش، ابتدا وارد شوید.');
-                showPage('login');
-                return;
-            }
-
-            showToast('در حال ثبت سفارش...');
-            const trackingCode = 'IG-' + Math.random().toString(36).substring(2, 8).toUpperCase();
-            const totalPriceText = document.getElementById('totalPrice').innerText;
-
-            try {
-                const { error } = await _supabase.from('orders').insert({
-                    user_id: session.user.id,
-                    tracking_code: trackingCode,
-                    total_amount: totalPriceText,
-                    items: cart,
-                    status: 'در حال پردازش'
-                });
-
-                if (error) throw error;
-
-                cart = [];
-                localStorage.setItem('iranGameCart', JSON.stringify(cart));
-                updateCartCount();
-                appliedCoupon = null;
-                
-                triggerConfetti();
-                alert(`سفارش شما با موفقیت ثبت شد!\nکد رهگیری شما: ${trackingCode}`);
-                showPage('dashboard');
-                if(typeof renderOrders === 'function') renderOrders(); 
-                
-            } catch (error) {
-                alert('خطا در ثبت سفارش: ' + error.message);
-            }
-        }
-
-        // 4. توابع پنل کاربری و نمایش سفارشات
-        function switchDashTab(tabName, el) {
-            document.querySelectorAll('#page-dashboard .dashboard-tabs .dash-tab').forEach(t => t.classList.remove('active'));
-            if(el) el.classList.add('active');
-            document.querySelectorAll('#page-dashboard .dash-content').forEach(c => c.classList.add('hidden'));
-            const target = document.getElementById('dashTab-' + tabName);
-            if(target) target.classList.remove('hidden');
-            if (tabName === 'orders') renderOrders();
-        }
-
-        async function renderOrders() {
-            const list = document.getElementById('ordersList');
-            if(!list) return;
-            
-            list.innerHTML = 'در حال دریافت سفارشات...';
-            const { data: { session } } = await _supabase.auth.getSession();
-            if (!session) { list.innerHTML = 'ابتدا وارد شوید.'; return; }
-
-            const { data: orders, error } = await _supabase
-                .from('orders').select('*').eq('user_id', session.user.id).order('created_at', { ascending: false });
-
-            if (error || !orders || orders.length === 0) {
-                list.innerHTML = 'هنوز سفارشی ثبت نکرده‌اید.'; return;
-            }
-
-            list.innerHTML = orders.map(o => `
-                <div class="order-card">
-                    <div style="display:flex; justify-content:space-between; font-weight:bold;">
-                        <span>کد: ${o.tracking_code}</span>
-                        <span style="color:var(--green);">${o.total_amount}</span>
-                    </div>
-                    <div class="order-meta">تاریخ: ${new Date(o.created_at).toLocaleDateString('fa-IR')}</div>
-                    <div class="order-meta" style="color:var(--primary); margin-top:8px;">وضعیت: ${o.status}</div>
-                </div>
-            `).join('');
-        }
-
-        function trackOrder() {
-            const code = document.getElementById('trackInput').value.trim().toUpperCase();
-            if (!code) return showToast('کد رهگیری را وارد کنید.');
-            // (برای سادگی، پیگیری رو فعلا به همون لیست سفارشات ارجاع میدیم)
-            showToast('لطفا در لیست پایین وضعیت سفارش خود را ببینید.');
-        }
-
-        function accessAdmin() {
-            const pass = prompt('رمز عبور مدیریت را وارد کنید:');
-            if (pass === 'admin') {
-                showPage('admin');
-                if (typeof renderAdminOrders === 'function') renderAdminOrders();
-            } else if (pass !== null) {
-                alert('رمز عبور اشتباه است!');
-            }
-        }
-
-        // 5. توابع کمکی (مودال‌ها، علاقه‌مندی و...)
-        window.addToCartFromModal = function() {
-            if (!selectedPackage) { alert('لطفاً یک بسته را انتخاب کنید.'); return; }
-            const idInput = document.getElementById('playerId').value.trim();
-            if (!idInput) { alert('لطفاً آیدی بازیکن را وارد کنید.'); return; }
-            
-            saveGameId(currentGame, idInput);
-            const p = allProducts.find(x => x.id === selectedPackage);
-            if (p) {
-                const existing = cart.find(item => item.id === p.id && item.playerId === idInput);
-                if (existing) { existing.qty = (existing.qty || 1) + 1; }
-                else { cart.push({ id: p.id, game: p.game, name: p.name, price: finalPrice(p), playerId: idInput, qty: 1 }); }
-                
-                localStorage.setItem('iranGameCart', JSON.stringify(cart));
-                const totalQty = cart.reduce((sum, item) => sum + (item.qty || 1), 0);
-                const cartEl = document.getElementById('cartCount');
-                if (cartEl) cartEl.innerText = totalQty.toLocaleString('fa-IR');
-                
-                showToast('محصول به سبد خرید اضافه شد!');
-                document.getElementById('buyModal').classList.remove('active');
-                document.getElementById('playerId').value = ''; 
-            }
-        };
-
-        function toggleMore(type) {
-            if (type === 'faq') {
-                const el = document.getElementById('more-faqs');
-                const btn = document.getElementById('btn-faq');
-                if (el.style.display === 'none') { el.style.display = 'block'; btn.innerText = '- بستن سوالات -'; }
-                else { el.style.display = 'none'; btn.innerText = '- سوالات بیشتر -'; }
-            } else if (type === 'about') {
-                const el = document.getElementById('more-about');
-                const btn = document.getElementById('btn-about');
-                if (el.style.display === 'none') { el.style.display = 'block'; btn.innerText = '- بستن متن -'; }
-                else { el.style.display = 'none'; btn.innerText = '- ادامه متن درباره ما -'; }
-            }
-        }
-
-        window.toggleWishP = function(id) {
-            if(wishP.includes(id)) { wishP = wishP.filter(x => x !== id); showToast('بسته از علاقه‌مندی‌ها حذف شد'); }
-            else { wishP.push(id); showToast('بسته به علاقه‌مندی‌ها اضافه شد'); }
-            localStorage.setItem('iranGameWishP', JSON.stringify(wishP));
-            if(currentPage === 'home') renderProducts();
-            else if(currentPage === 'game' && currentGameSlug) renderGamePage(currentGameSlug);
-            renderWishlist();
-        };
-
-        window.goTo = function(id) {
-            const el = document.getElementById(id);
-            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            else { if (typeof showPage === 'function') showPage('home'); setTimeout(() => { const t = document.getElementById(id); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 100); }
-        };
-
-        window.switchAdminTab = function(tabId, el) {
-            document.querySelectorAll('#page-admin .dashboard-tabs .dash-tab').forEach(t => t.classList.remove('active'));
-            if(el) el.classList.add('active');
-            document.querySelectorAll('#page-admin .dash-content').forEach(c => c.classList.add('hidden'));
-            const target = document.getElementById('adminTab-' + tabId);
-            if(target) target.classList.remove('hidden');
-            if (tabId === 'admin-orders' && typeof renderAdminOrders === 'function') renderAdminOrders();
-        };
-    </script>
+    // ثبت سفارش
+    async function checkout() {
+        if (cart.length === 0) return showToast('سبد خالی است!');
+        const { data: { session } } = await _supabase.auth.getSession();
+        if (!session) { showToast('ابتدا وارد شوید.'); showPage('login'); return; }
+        
+        showToast('در حال ثبت...');
+        const trackingCode = 'IG-' + Math.random().toString(36).substring(2, 8).toUpperCase();
+        const totalPriceText = document.getElementById('totalPrice').innerText;
+        
+        try {
+            const { error } = await _supabase.from('orders').insert({ user_id: session.user.id, tracking_code: trackingCode, total_amount: totalPriceText, items: cart, status: 'در حال پردازش' });
+            if (error) throw error;
+            cart = []; localStorage.setItem('iranGameCart', JSON.stringify(cart)); updateCartCount(); appliedCoupon = null;
+            triggerConfetti(); alert(`سفارش ثبت شد!\nکد: ${trackingCode}`); showPage('dashboard'); renderOrders();
+        } catch (error) { alert('خطا در ثبت: ' + error.message); }
+    }
+</script>
 </body>
-</html>
-</body>
-</html>
+                        </html>
