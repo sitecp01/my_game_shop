@@ -1817,24 +1817,6 @@ function applyCoupon() {
             `).join('');
         }
 
-// ================= ورود کاربر و پروفایل =================
-function handleLogin(e) {
-    e.preventDefault();
-    const email = e.target.querySelector('input[type="email"]').value;
-    localStorage.setItem('iranGameUser', email);
-    
-    const loginBtn = document.getElementById('loginBtn');
-    if(loginBtn) {
-        loginBtn.innerText = 'پروفایل کاربری';
-        loginBtn.onclick = () => showPage('dashboard');
-        loginBtn.style.background = 'var(--green)';
-        loginBtn.style.color = 'white';
-    }
-    
-    showToast('با موفقیت وارد شدید! خوش آمدید.');
-    showPage('dashboard');
-}
-
 function switchDashTab(tabName, el) {
     document.querySelectorAll('.dashboard-tabs .dash-tab').forEach(t => t.classList.remove('active'));
     if(el) el.classList.add('active');
